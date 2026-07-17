@@ -1770,11 +1770,18 @@ export namespace OAuth2Token {
 	}
 }
 
-export interface Error extends Base<false, 400 | 401 | 404 | 408 | 409 | 410 | 422 | 425 | 429 | 500> {
-	/** The error message of request. */
-	message: string;
+export interface Error extends globalThis.Error {
+	/** The code status of request. */
+	status: 400 | 401 | 404 | 408 | 409 | 410 | 422 | 425 | 429 | 500;
+	/** The code status of request. */
+	ok: false;
 }
 export namespace Error {
+	export function makeFromGlobalError(error: globalThis.Error, status: Error["status"]): Error {
+		(error as Error).status = status;
+		(error as Error).ok = false;
+		return error as Error;
+	}
 	export interface OAuth2Validate<Token extends string = string> extends Error {
 		/** The access token you specified in first argument of `Request.OAuth2Validate` */
 		token: Token;

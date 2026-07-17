@@ -1867,7 +1867,7 @@ export namespace OAuth2Token {
 	 */
 	export async function AuthorizationCode<S extends Authorization.Scope[]>(client_id: string, client_secret: string, redirect_uri: string, code: string): Promise<ResponseBody.OAuth2Token.AuthorizationCode<S> | ResponseBody.Error> {
 		if (Options.twitchCLIMode) {
-			return {ok: false, status: 500, message: "authorization code grant flow is not supported when Options.twitchCLIMode is true"};
+			return ResponseBody.Error.makeFromGlobalError(new Error("authorization code grant flow is not supported when Options.twitchCLIMode is true"), 500);
 		}
 
 		try {
@@ -1900,7 +1900,7 @@ export namespace OAuth2Token {
 	 */
 	export async function RefreshToken<S extends Authorization.Scope[]>(client_id: string, client_secret: string, refresh_token: string): Promise<ResponseBody.OAuth2Token.AuthorizationCode<S> | ResponseBody.Error> {
 		if (Options.twitchCLIMode) {
-			return {ok: false, status: 500, message: "refreshing token is not supported when twitchCLIMode is true"};
+			return ResponseBody.Error.makeFromGlobalError(new Error("refreshing token is not supported when twitchCLIMode is true"), 500);
 		}
 
 		try {
@@ -1929,7 +1929,7 @@ export namespace OAuth2Token {
 	 */
 	export async function UserToken(client_id: string, client_secret: string, user_id: string, scopes: Authorization.Scope[]): Promise<ResponseBody.OAuth2Token.AuthorizationCode | ResponseBody.Error> {
 		if (!Options.twitchCLIMode) {
-			return {ok: false, status: 500, message: "user token is not supported when twitchCLIMode is false"};
+			return ResponseBody.Error.makeFromGlobalError(new Error("user token is not supported when twitchCLIMode is false"), 500);
 		}
 
 		try {
