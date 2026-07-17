@@ -1935,7 +1935,7 @@ export namespace OAuth2Token {
 		try {
 			const request = await new FetchBuilder(`${Options.idOAuth2Path}/authorize`, "POST").setHeaders({
 				"Content-Type": "x-www-form-urlencoded"
-			}).setSearch({ client_id, client_secret, user_id, grant_type: "user_token", scope: scopes }).fetch();
+			}).setSearch({ client_id, client_secret, user_id, grant_type: "user_token", scope: scopes.join(" ") }).fetch();
 			const response: any = await getResponse(request);
 			if (request.ok) {
 				if (response.scope) {

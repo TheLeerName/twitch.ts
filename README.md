@@ -4,7 +4,7 @@
 - run tests to see features
 
 # Install
-- `npm i --allow-git=all github:TheLeerName/twitch.ts#v1.6.5`
+- `npm i --allow-git=all github:TheLeerName/twitch.ts#v1.6.6`
 
 # Tests
 > [!NOTE]
