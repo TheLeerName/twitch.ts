@@ -1756,19 +1756,7 @@ export namespace OAuth2Token {
 		/** Type of token */
 		token_type: "bearer";
 	}
-	export interface AuthorizationCode<S extends Authorization.Scope[]> extends Base {
-		/** User access token gotten with authorization code grant flow */
-		access_token: string;
-		/** How long, in seconds, the access token is valid for */
-		expires_in: number;
-		/** Token to use in `Request.OAuth2Token.RefreshToken` when access token expires */
-		refresh_token: string;
-		/** Authorization scopes which contains this access token */
-		scopes: S;
-		/** Type of token */
-		token_type: "bearer";
-	}
-	export interface RefreshToken<S extends Authorization.Scope[]> extends Base {
+	export interface AuthorizationCode<S extends Authorization.Scope[] = Authorization.Scope[]> extends Base {
 		/** User access token gotten with authorization code grant flow */
 		access_token: string;
 		/** How long, in seconds, the access token is valid for */

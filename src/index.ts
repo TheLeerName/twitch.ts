@@ -6,6 +6,7 @@ export namespace Options {
 	export let eventSubWSPath = "wss://eventsub.wss.twitch.tv/ws";
 	/** Change this with `setTwitchCLIMode` */
 	export let twitchCLIMode = false;
+	/** https://dev.twitch.tv/docs/cli */
 	export function setTwitchCLIMode(twitchCLIMode: boolean) {
 		Options.twitchCLIMode = twitchCLIMode;
 		if (twitchCLIMode) {

@@ -1787,6 +1787,8 @@ export async function SendWhisper<S extends Authorization.Scope[]>(authorization
 }
 /**
  * Validates access token and if its valid, returns data of it. [Read More](https://dev.twitch.tv/docs/authentication/validate-tokens/#how-to-validate-a-token)
+ * 
+ * NOTE: will always return 200 status if `Options.twitchCLIMode` is `true`
  * @param authorization Access token data or token itself to validate
  */
 export async function OAuth2Validate<S extends Authorization.Scope[]>(token_data: Authorization<S>["token"] | Authorization<S>): Promise<ResponseBody.OAuth2Validate<S> | ResponseBody.Error.OAuth2Validate<Authorization<S>["token"]>> {
@@ -1818,6 +1820,8 @@ export async function OAuth2Validate<S extends Authorization.Scope[]>(token_data
 }
 /**
  * If your app no longer needs an access token, you can revoke it by this method. [Read More](https://dev.twitch.tv/docs/authentication/revoke-tokens/#revoking-access-token)
+ * 
+ * NOTE: will always return 200 status if `Options.twitchCLIMode` is `true`
  * @param authorization Access token data to revoke
  */
 export async function OAuth2Revoke(authorization: Authorization): Promise<ResponseBody.OAuth2Revoke | ResponseBody.Error> {
@@ -1854,6 +1858,8 @@ export namespace OAuth2Token {
 	 * User access token expires in **1-4 hours**
 	 * 
 	 * Refresh token expires in **30 days** (only if your app is **Public**)
+	 * 
+	 * NOTE: will always return 500 status if `Options.twitchCLIMode` is `true`
 	 * @param client_id Your app’s [registered](https://dev.twitch.tv/docs/authentication/register-app) client ID.
 	 * @param client_secret Your app’s [registered](https://dev.twitch.tv/docs/authentication/register-app) client secret.
 	 * @param redirect_uri Your app’s [registered](https://dev.twitch.tv/docs/authentication/register-app) redirect URI.
@@ -1861,7 +1867,7 @@ export namespace OAuth2Token {
 	 */
 	export async function AuthorizationCode<S extends Authorization.Scope[]>(client_id: string, client_secret: string, redirect_uri: string, code: string): Promise<ResponseBody.OAuth2Token.AuthorizationCode<S> | ResponseBody.Error> {
 		if (Options.twitchCLIMode) {
-			return {ok: false, status: 500, message: "authorization code grant flow is not supported when twitchCLIMode on"};
+			return {ok: false, status: 500, message: "authorization code grant flow is not supported when Options.twitchCLIMode is true"};
 		}
 
 		try {
@@ -1886,19 +1892,50 @@ export namespace OAuth2Token {
 	 * User access token expires in **1-4 hours**
 	 * 
 	 * Refresh token expires in **30 days** (only if your app is **Public**), also this method returns new refresh token, so save it too!
+	 * 
+	 * NOTE: will always return 500 status if `twitchCLIMode` is `true`
 	 * @param client_id Your app’s [registered](https://dev.twitch.tv/docs/authentication/register-app) client ID.
 	 * @param client_secret Your app’s [registered](https://dev.twitch.tv/docs/authentication/register-app) client secret.
 	 * @param refresh_token The refresh token issued to the client.
 	 */
-	export async function RefreshToken<S extends Authorization.Scope[]>(client_id: string, client_secret: string, refresh_token: string): Promise<ResponseBody.OAuth2Token.RefreshToken<S> | ResponseBody.Error> {
+	export async function RefreshToken<S extends Authorization.Scope[]>(client_id: string, client_secret: string, refresh_token: string): Promise<ResponseBody.OAuth2Token.AuthorizationCode<S> | ResponseBody.Error> {
 		if (Options.twitchCLIMode) {
-			return {ok: false, status: 500, message: "refreshing token is not supported when twitchCLIMode on"};
+			return {ok: false, status: 500, message: "refreshing token is not supported when twitchCLIMode is true"};
 		}
 
 		try {
 			const request = await new FetchBuilder(`${Options.idOAuth2Path}/token`, "POST").setHeaders({
 				"Content-Type": "x-www-form-urlencoded"
 			}).setSearch({ client_id, client_secret, refresh_token, grant_type: "refresh_token" }).fetch();
+			const response: any = await getResponse(request);
+			if (request.ok) {
+				if (response.scope) {
+					response.scopes = response.scope;
+					delete response.scope;
+				}
+				else
+					response.scopes = [];
+			}
+			return response;
+		} catch(e) { return getError(e) }
+	}
+	/**
+	 * https://dev.twitch.tv/docs/cli/mock-api-command/#getting-a-user-access-token
+	 * 
+	 * WARNING: will return 500 status if `twitchCLIMode` is `false`
+	 * @param client_id `Client-ID` printed when you used `twitch mock-api generate`
+	 * @param client_secret `Secret` printed when you used `twitch mock-api generate`
+	 * @param user_id `User ID` printed when you used `twitch mock-api generate`
+	 */
+	export async function UserToken(client_id: string, client_secret: string, user_id: string, scopes: Authorization.Scope[]): Promise<ResponseBody.OAuth2Token.AuthorizationCode | ResponseBody.Error> {
+		if (!Options.twitchCLIMode) {
+			return {ok: false, status: 500, message: "user token is not supported when twitchCLIMode is false"};
+		}
+
+		try {
+			const request = await new FetchBuilder(`${Options.idOAuth2Path}/authorize`, "POST").setHeaders({
+				"Content-Type": "x-www-form-urlencoded"
+			}).setSearch({ client_id, client_secret, user_id, grant_type: "user_token", scope: scopes }).fetch();
 			const response: any = await getResponse(request);
 			if (request.ok) {
 				if (response.scope) {
