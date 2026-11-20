@@ -111,7 +111,7 @@ async function main(token, broadcaster_id) {
 		console.log(`  ${message.metadata.subscription_type}: ${JSON.stringify(message.payload.event)}`);
 	});
 	ws.on("channel.chat.message", message => {
-		console.log(`  ${message.payload.event.broadcaster_user_name}: ${message.payload.event.message.text}`);
+		console.log(`  ${message.payload.event.chatter_user_name}: ${message.payload.event.message.text}`);
 	});
 	ws.on("revocation", message => {
 		if (message.payload.subscription.status === "authorization_revoked")
