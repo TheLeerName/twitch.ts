@@ -1,4 +1,5 @@
 import * as Main from "../../../..";
+import { Secrets } from "./get";
 
 export interface Authorization {
 	/**
@@ -26,20 +27,10 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains the newly added secrets. */
-	data: {
-		/** **Integer**. The version number that identifies this definition of the secret’s data. */
-		format_version: number;
-		/** The list of secrets. */
-		secrets: {
-			/** The raw secret that you use with JWT encoding. */
-			content: string;
-			/** The UTC date and time (in RFC3339 format) that you may begin using this secret to sign a JWT. */
-			active_at: string;
-			/** The UTC date and time (in RFC3339 format) that you must stop using this secret to decode a JWT. */
-			expires_at: string;
-		}[];
-	}[];
+	data: Secrets[];
 }
+
+export { Secrets };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

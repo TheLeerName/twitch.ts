@@ -28,19 +28,21 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of games or categories that match the query. The list is empty if there are no matches. */
-	data: {
-		/** A URL to an image of the game’s box art or streaming category. */
-		box_art_url: string;
-		/** The name of the game or category. */
-		name: string;
-		/** An ID that uniquely identifies the game or category. */
-		id: string;
-	}[];
+	data: Category[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read more](https://dev.twitch.tv/docs/api/guide#pagination). */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface Category {
+	/** A URL to an image of the game’s box art or streaming category. */
+	box_art_url: string;
+	/** The name of the game or category. */
+	name: string;
+	/** An ID that uniquely identifies the game or category. */
+	id: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

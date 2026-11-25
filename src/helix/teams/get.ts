@@ -26,34 +26,39 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains the single team that you requested. */
-	data: [{
-		/** The list of team members. */
-		users: object[];
-		/** An ID that identifies the team member. */
-		user_id: string;
-		/** The team member’s login name. */
-		user_login: string;
-		/** The team member’s display name. */
-		user_name: string;
-		/** A URL to the team’s background image. This field is **null** if the team does not have a background image set. */
-		background_image_url: string | null;
-		/** A URL to the team’s banner. This field is **null** if the team does not have a banner image set. */
-		banner: string | null;
-		/** The UTC date and time (in RFC3339 format) of when the team was created. */
-		created_at: string;
-		/** The UTC date and time (in RFC3339 format) of the last time the team was updated. */
-		updated_at: string;
-		/** The team’s description. The description may contain formatting such as Markdown, HTML, newline (\n) characters, etc. */
-		info: string;
-		/** A URL to a thumbnail image of the team’s logo. */
-		thumbnail_url: string;
-		/** The team’s name. */
-		team_name: string;
-		/** The team’s display name. */
-		team_display_name: string;
-		/** An ID that identifies the team. */
-		id: string;
-	}];
+	data: [Team];
+}
+
+export interface Team {
+	/** The list of team members. */
+	users: TeamMember[];
+	/** A URL to the team’s background image. This field is **null** if the team does not have a background image set. */
+	background_image_url: string | null;
+	/** A URL to the team’s banner. This field is **null** if the team does not have a banner image set. */
+	banner: string | null;
+	/** The UTC date and time (in RFC3339 format) of when the team was created. */
+	created_at: string;
+	/** The UTC date and time (in RFC3339 format) of the last time the team was updated. */
+	updated_at: string;
+	/** The team’s description. The description may contain formatting such as Markdown, HTML, newline (\n) characters, etc. */
+	info: string;
+	/** A URL to a thumbnail image of the team’s logo. */
+	thumbnail_url: string;
+	/** The team’s name. */
+	team_name: string;
+	/** The team’s display name. */
+	team_display_name: string;
+	/** An ID that identifies the team. */
+	id: string;
+}
+
+export interface TeamMember {
+	/** An ID that identifies the team member. */
+	user_id: string;
+	/** The team member’s login name. */
+	user_login: string;
+	/** The team member’s display name. */
+	user_name: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

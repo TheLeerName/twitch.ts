@@ -28,16 +28,18 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list containing the created clip. */
-	data: [{
-		/** An ID that uniquely identifies the clip. */
-		id: string;
-		/**
-		 * A URL that you can use to edit the clip’s title, identify the part of the clip to publish, and publish the clip. [Learn More](https://help.twitch.tv/s/article/how-to-use-clips)
+	data: CreatedClip[];
+}
 
-		 * The URL is valid for up to 24 hours or until the clip is published, whichever comes first.
-		 */
-		edit_url: string;
-	}];
+export interface CreatedClip {
+	/** An ID that uniquely identifies the clip. */
+	id: string;
+	/**
+	 * A URL that you can use to edit the clip’s title, identify the part of the clip to publish, and publish the clip. [Learn More](https://help.twitch.tv/s/article/how-to-use-clips)
+
+		* The URL is valid for up to 24 hours or until the clip is published, whichever comes first.
+		*/
+	edit_url: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

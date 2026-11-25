@@ -26,16 +26,18 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains the single marker that you added. */
-	data: [{
-		/** An ID that identifies this marker. */
-		id: string;
-		/** The UTC date and time (in RFC3339 format) of when the user created the marker. */
-		created_at: string;
-		/** **Integer**. The relative offset (in seconds) of the marker from the beginning of the stream. */
-		position_seconds: number;
-		/** A description that the user gave the marker to help them remember why they marked the location. */
-		description: string;
-	}];
+	data: [Marker];
+}
+
+export interface Marker {
+	/** An ID that identifies this marker. */
+	id: string;
+	/** The UTC date and time (in RFC3339 format) of when the user created the marker. */
+	created_at: string;
+	/** **Integer**. The relative offset (in seconds) of the marker from the beginning of the stream. */
+	position_seconds: number;
+	/** A description that the user gave the marker to help them remember why they marked the location. */
+	description: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

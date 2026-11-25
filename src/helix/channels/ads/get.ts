@@ -24,20 +24,22 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains information related to the channel’s ad schedule. */
-	data: [{
-		/** **Integer**. The number of snoozes available for the broadcaster. */
-		snooze_count: number;
-		/** The UTC timestamp when the broadcaster will gain an additional snooze, in RFC3339 format. */
-		snooze_refresh_at: string;
-		/** The UTC timestamp of the broadcaster’s next scheduled ad, in RFC3339 format. Empty if the channel has no ad scheduled or is not live. */
-		next_ad_at: string;
-		/** **Integer**. The length in seconds of the scheduled upcoming ad break. */
-		duration: number;
-		/** The UTC timestamp of the broadcaster’s last ad-break, in RFC3339 format. Empty if the channel has not run an ad or is not live. */
-		last_ad_at: string;
-		/** **Integer**. The amount of pre-roll free time remaining for the channel in seconds. Returns 0 if they are currently not pre-roll free. */
-		preroll_free_time: number;
-	}];
+	data: [Schedule];
+}
+
+export interface Schedule {
+	/** **Integer**. The number of snoozes available for the broadcaster. */
+	snooze_count: number;
+	/** The UTC timestamp when the broadcaster will gain an additional snooze, in RFC3339 format. */
+	snooze_refresh_at: string;
+	/** The UTC timestamp of the broadcaster’s next scheduled ad, in RFC3339 format. Empty if the channel has no ad scheduled or is not live. */
+	next_ad_at: string;
+	/** **Integer**. The length in seconds of the scheduled upcoming ad break. */
+	duration: number;
+	/** The UTC timestamp of the broadcaster’s last ad-break, in RFC3339 format. Empty if the channel has not run an ad or is not live. */
+	last_ad_at: string;
+	/** **Integer**. The amount of pre-roll free time remaining for the channel in seconds. Returns 0 if they are currently not pre-roll free. */
+	preroll_free_time: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

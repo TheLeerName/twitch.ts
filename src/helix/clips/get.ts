@@ -41,51 +41,53 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of video clips. For clips returned by `game_id` or `broadcaster_id`, the list is in descending order by view count. For lists returned by `id`, the list is in the same order as the input IDs. */
-	data: {
-		/** An ID that uniquely identifies the clip. */
-		id: string;
-		/** A URL to the clip. */
-		url: string;
-		/** A URL that you can use in an iframe to embed the clip (see [Embedding Video and Clips](https://dev.twitch.tv/docs/embed/video-and-clips/)). */
-		embed_url: string;
-		/** An ID that identifies the broadcaster that the video was clipped from. */
-		broadcaster_id: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** An ID that identifies the user that created the clip. */
-		creator_id: string;
-		/** The user’s display name. */
-		creator_name: string;
-		/** An ID that identifies the video that the clip came from. This field contains an empty string if the video is not available. */
-		video_id: string;
-		/** The ID of the game that was being played when the clip was created. */
-		game_id: string;
-		/** The ISO 639-1 two-letter language code that the broadcaster broadcasts in. For example, `en` for English. The value is `other` if the broadcaster uses a language that Twitch doesn’t support. */
-		language: string;
-		/** The title of the clip. */
-		title: string;
-		/** **Integer**. The number of times the clip has been viewed. */
-		view_count: number;
-		/** The date and time of when the clip was created. The date and time is in RFC3339 format. */
-		created_at: string;
-		/** A URL to a thumbnail image of the clip. */
-		thumbnail_url: string;
-		/** The length of the clip, in seconds. Precision is 0.1. */
-		duration: number;
-		/**
-		 * **Integer**. The zero-based offset, in seconds, to where the clip starts in the video (VOD). Is **null** if the video is not available or hasn’t been created yet from the live stream (see `video_id`).
-
-		 * Note that there’s a delay between when a clip is created during a broadcast and when the offset is set. During the delay period, `vod_offset` is **null**. The delay is indeterminant but is typically minutes long.
-		 */
-		vod_offset: number | null;
-		/** A Boolean value that indicates if the clip is featured or not. */
-		is_featured: boolean;
-	}[];
+	data: Clip[];
 	/** The information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Set the request’s `after` or `before` query parameter to this value depending on whether you’re paging forwards or backwards. */
 		cursor?: string;
 	};
+}
+
+export interface Clip {
+	/** An ID that uniquely identifies the clip. */
+	id: string;
+	/** A URL to the clip. */
+	url: string;
+	/** A URL that you can use in an iframe to embed the clip (see [Embedding Video and Clips](https://dev.twitch.tv/docs/embed/video-and-clips/)). */
+	embed_url: string;
+	/** An ID that identifies the broadcaster that the video was clipped from. */
+	broadcaster_id: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** An ID that identifies the user that created the clip. */
+	creator_id: string;
+	/** The user’s display name. */
+	creator_name: string;
+	/** An ID that identifies the video that the clip came from. This field contains an empty string if the video is not available. */
+	video_id: string;
+	/** The ID of the game that was being played when the clip was created. */
+	game_id: string;
+	/** The ISO 639-1 two-letter language code that the broadcaster broadcasts in. For example, `en` for English. The value is `other` if the broadcaster uses a language that Twitch doesn’t support. */
+	language: string;
+	/** The title of the clip. */
+	title: string;
+	/** **Integer**. The number of times the clip has been viewed. */
+	view_count: number;
+	/** The date and time of when the clip was created. The date and time is in RFC3339 format. */
+	created_at: string;
+	/** A URL to a thumbnail image of the clip. */
+	thumbnail_url: string;
+	/** The length of the clip, in seconds. Precision is 0.1. */
+	duration: number;
+	/**
+	 * **Integer**. The zero-based offset, in seconds, to where the clip starts in the video (VOD). Is **null** if the video is not available or hasn’t been created yet from the live stream (see `video_id`).
+
+	 * Note that there’s a delay between when a clip is created during a broadcast and when the offset is set. During the delay period, `vod_offset` is **null**. The delay is indeterminant but is typically minutes long.
+	 */
+	vod_offset: number | null;
+	/** A Boolean value that indicates if the clip is featured or not. */
+	is_featured: boolean;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

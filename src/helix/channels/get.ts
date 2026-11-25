@@ -24,35 +24,37 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains information about the specified channels. The list is empty if the specified channels weren’t found. */
-	data: {
-		/** An ID that uniquely identifies the broadcaster. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The broadcaster’s preferred language. The value is an ISO 639-1 two-letter language code (for example, `en` for English). The value is set to “other” if the language is not a Twitch supported language. */
-		broadcaster_language: string;
-		/** The name of the game that the broadcaster is playing or last played. The value is an empty string if the broadcaster has never played a game. */
-		game_name: string;
-		/** An ID that uniquely identifies the game that the broadcaster is playing or last played. The value is an empty string if the broadcaster has never played a game. */
-		game_id: string;
-		/** The title of the stream that the broadcaster is currently streaming or last streamed. The value is an empty string if the broadcaster has never streamed. */
-		title: string;
-		/**
-		 * **Unsigned Integer**. The value of the broadcaster’s stream delay setting, in seconds. This field’s value defaults to zero unless:
-		 * - the request specifies a user access token
-		 * - the ID in the `broadcaster_id` query parameter matches the user ID in the access token
-		 * - the broadcaster has partner status and they set a non-zero stream delay value
-		 */
-		delay: number;
-		/** The tags applied to the channel. */
-		tags: string[];
-		/** The CCLs applied to the channel. */
-		content_classification_labels: string[];
-		/** Boolean flag indicating if the channel has branded content. */
-		is_branded_content: boolean;
-	}[];
+	data: Channel[];
+}
+
+export interface Channel {
+	/** An ID that uniquely identifies the broadcaster. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The broadcaster’s preferred language. The value is an ISO 639-1 two-letter language code (for example, `en` for English). The value is set to “other” if the language is not a Twitch supported language. */
+	broadcaster_language: string;
+	/** The name of the game that the broadcaster is playing or last played. The value is an empty string if the broadcaster has never played a game. */
+	game_name: string;
+	/** An ID that uniquely identifies the game that the broadcaster is playing or last played. The value is an empty string if the broadcaster has never played a game. */
+	game_id: string;
+	/** The title of the stream that the broadcaster is currently streaming or last streamed. The value is an empty string if the broadcaster has never streamed. */
+	title: string;
+	/**
+	 * **Unsigned Integer**. The value of the broadcaster’s stream delay setting, in seconds. This field’s value defaults to zero unless:
+	 * - the request specifies a user access token
+	 * - the ID in the `broadcaster_id` query parameter matches the user ID in the access token
+	 * - the broadcaster has partner status and they set a non-zero stream delay value
+	 */
+	delay: number;
+	/** The tags applied to the channel. */
+	tags: string[];
+	/** The CCLs applied to the channel. */
+	content_classification_labels: string[];
+	/** Boolean flag indicating if the channel has branded content. */
+	is_branded_content: boolean;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

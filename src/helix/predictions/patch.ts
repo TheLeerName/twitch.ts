@@ -43,6 +43,8 @@ export interface ResponseBody {
 	data: [Prediction];
 }
 
+export { Prediction };
+
 export type ResponseBodyError = Main.ResponseBodyError;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {

@@ -40,37 +40,43 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of markers grouped by the user that created the marks. */
-	data: {
-		/** The ID of the user that created the marker. */
-		user_id: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** A list of videos that contain markers. The list contains a single video. */
-		videos: [{
-			/** An ID that identifies this video. */
-			video_id: string;
-			/** The list of markers in this video. The list in ascending order by when the marker was created. */
-			markers: {
-				/** An ID that identifies this marker. */
-				id: string;
-				/** The UTC date and time (in RFC3339 format) of when the user created the marker. */
-				created_at: string;
-				/** The description that the user gave the marker to help them remember why they marked the location. Is an empty string if the user didn’t provide one. */
-				description: string;
-				/** **Integer**. The relative offset (in seconds) of the marker from the beginning of the stream. */
-				position_seconds: number;
-				/** A URL that opens the video in Twitch Highlighter. */
-				url: string;
-			}[];
-		}];
-	}[];
+	data: UserCreatedMarker[];
 	/** The information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Set the request’s `after` or `before` query parameter to this value depending on whether you’re paging forwards or backwards. */
 		cursor?: string;
 	};
+}
+
+export interface UserCreatedMarker {
+	/** The ID of the user that created the marker. */
+	user_id: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** A list of videos that contain markers. The list contains a single video. */
+	videos: [Video];
+}
+
+export interface Video {
+	/** An ID that identifies this video. */
+	video_id: string;
+	/** The list of markers in this video. The list in ascending order by when the marker was created. */
+	markers: Marker[];
+}
+
+export interface Marker {
+	/** An ID that identifies this marker. */
+	id: string;
+	/** The UTC date and time (in RFC3339 format) of when the user created the marker. */
+	created_at: string;
+	/** The description that the user gave the marker to help them remember why they marked the location. Is an empty string if the user didn’t provide one. */
+	description: string;
+	/** **Integer**. The relative offset (in seconds) of the marker from the beginning of the stream. */
+	position_seconds: number;
+	/** A URL that opens the video in Twitch Highlighter. */
+	url: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

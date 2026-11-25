@@ -24,14 +24,16 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list of users that are editors for the specified broadcaster. The list is empty if the broadcaster doesn’t have editors. */
-	data: {
-		/** An ID that uniquely identifies a user with editor permissions. */
-		user_id: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** The date and time, in RFC3339 format, when the user became one of the broadcaster’s editors. */
-		created_at: string;
-	}[];
+	data: Editor[];
+}
+
+export interface Editor {
+	/** An ID that uniquely identifies a user with editor permissions. */
+	user_id: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** The date and time, in RFC3339 format, when the user became one of the broadcaster’s editors. */
+	created_at: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

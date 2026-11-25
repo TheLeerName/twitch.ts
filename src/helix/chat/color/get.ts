@@ -28,16 +28,18 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of users and the color code they use for their name. */
-	data: {
-		/** An ID that uniquely identifies the user. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** The Hex color code that the user uses in chat for their name. If the user hasn’t specified a color in their settings, the string is empty. */
-		color: string;
-	}[];
+	data: UserWithChatColor[];
+}
+
+export interface UserWithChatColor {
+	/** An ID that uniquely identifies the user. */
+	user_id: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** The Hex color code that the user uses in chat for their name. If the user hasn’t specified a color in their settings, the string is empty. */
+	color: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

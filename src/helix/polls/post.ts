@@ -41,6 +41,8 @@ export interface ResponseBody {
 	data: [Poll];
 }
 
+export { Poll };
+
 export type ResponseBodyError = Main.ResponseBodyError;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {

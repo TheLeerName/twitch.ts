@@ -34,16 +34,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of users that follow the specified broadcaster. The list is in descending order by `followed_at` (with the most recent follower first). The list is empty if nobody follows the broadcaster, the specified `user_id` isn’t in the follower list, the user access token is missing the **moderator:read:followers** scope, or the user isn’t the broadcaster or moderator for the channel. */
-	data: {
-		/** The UTC timestamp when the user started following the broadcaster. */
-		followed_at: string;
-		/** An ID that uniquely identifies the user that’s following the broadcaster. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-	}[];
+	data: Follower[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read more](https://dev.twitch.tv/docs/api/guide#pagination). */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
@@ -51,6 +42,17 @@ export interface ResponseBody {
 	};
 	/** **Integer**. The total number of users that follow this broadcaster. As someone pages through the list, the number of users may change as users follow or unfollow the broadcaster. */
 	total: number;
+}
+
+export interface Follower {
+	/** The UTC timestamp when the user started following the broadcaster. */
+	followed_at: string;
+	/** An ID that uniquely identifies the user that’s following the broadcaster. */
+	user_id: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** The user’s display name. */
+	user_name: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

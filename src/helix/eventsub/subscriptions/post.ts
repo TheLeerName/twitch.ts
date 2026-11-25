@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { Subscription } from "./get";
 
 export interface Authorization {
 	/**
@@ -26,28 +27,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains the single subscription that you created. */
-	data: [{
-		/** An ID that identifies the subscription. */
-		id: string;
-		/**
-		 * The subscription’s status. The subscriber receives events only for enabled subscriptions. Possible values are:
-		 * - enabled — The subscription is enabled.
-		 * - webhook_callback_verification_pending — The subscription is pending verification of the specified callback URL (see [Responding to a challenge request](https://dev.twitch.tv/docs/eventsub/handling-webhook-events#responding-to-a-challenge-request)).
-		 */
-		status: "enabled" | "webhook_callback_verification_pending";
-		/** The subscription’s type. See [Subscription Types](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types#subscription-types). */
-		type: string;
-		/** The version number that identifies this definition of the subscription’s data. */
-		version: string;
-		/** The subscription’s parameter values. This is a string-encoded JSON object whose contents are determined by the subscription type. */
-		condition: object;
-		/** The date and time (in RFC3339 format) of when the subscription was created. */
-		created_at: string;
-		/** The transport details used to send the notifications. */
-		transport: Main.EventSub.Transport;
-		/** **Integer**. The amount that the subscription counts against your limit. [Learn More](https://dev.twitch.tv/docs/eventsub/manage-subscriptions/#subscription-limits) */
-		cost: number;
-	}];
+	data: [Subscription];
 	/** **Integer**. The total number of subscriptions you’ve created. */
 	total: number;
 	/** **Integer**. The sum of all of your subscription costs. [Learn More](https://dev.twitch.tv/docs/eventsub/manage-subscriptions/#subscription-limits) */

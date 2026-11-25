@@ -38,31 +38,33 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of entitlements. */
-	data: {
-		/** An ID that identifies the entitlement. */
-		id: string;
-		/** An ID that identifies the benefit (reward). */
-		benefit_id: string;
-		/** The UTC date and time (in RFC3339 format) of when the entitlement was granted. */
-		timestamp: string;
-		/** An ID that identifies the user who was granted the entitlement. */
-		user_id: string;
-		/** An ID that identifies the game the user was playing when the reward was entitled. */
-		game_id: string;
-		/**
-		 * The entitlement’s fulfillment status. Possible values are: 
-		 * - CLAIMED
-		 * - FULFILLED
-		 */
-		fulfillment_status: "CLAIMED" | "FULFILLED";
-		/** The UTC date and time (in RFC3339 format) of when the entitlement was last updated. */
-		last_updated: string;
-	}[];
+	data: Entitlement[];
 	/** The information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Set the request’s `after` query parameter to this value to page forward through the results. */
 		cursor?: string;
 	};
+}
+
+export interface Entitlement {
+	/** An ID that identifies the entitlement. */
+	id: string;
+	/** An ID that identifies the benefit (reward). */
+	benefit_id: string;
+	/** The UTC date and time (in RFC3339 format) of when the entitlement was granted. */
+	timestamp: string;
+	/** An ID that identifies the user who was granted the entitlement. */
+	user_id: string;
+	/** An ID that identifies the game the user was playing when the reward was entitled. */
+	game_id: string;
+	/**
+	 * The entitlement’s fulfillment status. Possible values are: 
+	 * - CLAIMED
+	 * - FULFILLED
+	 */
+	fulfillment_status: "CLAIMED" | "FULFILLED";
+	/** The UTC date and time (in RFC3339 format) of when the entitlement was last updated. */
+	last_updated: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

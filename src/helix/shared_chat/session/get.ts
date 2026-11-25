@@ -23,20 +23,22 @@ export interface RequestQueryParameters {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
 export interface ResponseBody {
-	data: [{
-		/** The unique identifier for the shared chat session. */
-		session_id: string;
-		/** The User ID of the host channel. */
-		host_broadcaster_id: string;
-		/** The list of participants in the session. */
-		participants: object[];
-		/** The User ID of the participant channel. */
-		broadcaster_id: string;
-		/** The UTC date and time (in RFC3339 format) for when the session was created. */
-		created_at: string;
-		/** The UTC date and time (in RFC3339 format) for when the session was last updated. */
-		updated_at: string;
-	}];
+	data: [Session];
+}
+
+export interface Session {
+	/** The unique identifier for the shared chat session. */
+	session_id: string;
+	/** The User ID of the host channel. */
+	host_broadcaster_id: string;
+	/** The list of participants in the session. */
+	participants: object[];
+	/** The User ID of the participant channel. */
+	broadcaster_id: string;
+	/** The UTC date and time (in RFC3339 format) for when the session was created. */
+	created_at: string;
+	/** The UTC date and time (in RFC3339 format) for when the session was last updated. */
+	updated_at: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

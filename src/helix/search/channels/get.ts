@@ -30,41 +30,43 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of channels that match the query. The list is empty if there are no matches. */
-	data: {
-		/** The ISO 639-1 two-letter language code of the language used by the broadcaster. For example, `en` for English. If the broadcaster uses a language not in the list of [supported stream languages](https://help.twitch.tv/s/article/languages-on-twitch#streamlang), the value is `other`. */
-		broadcaster_language: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		display_name: string;
-		/** The ID of the game that the broadcaster is playing or last played. */
-		game_id: string;
-		/** The name of the game that the broadcaster is playing or last played. */
-		game_name: string;
-		/** An ID that uniquely identifies the channel (this is the broadcaster’s ID). */
-		id: string;
-		/** A Boolean value that determines whether the broadcaster is streaming live. Is **true** if the broadcaster is streaming live; otherwise, **false**. */
-		is_live: boolean;
-		/**
-		 * **IMPORTANT** As of February 28, 2023, this field is deprecated and returns only an empty array. If you use this field, please update your code to use the `tags` field.
-
-		 * The list of tags that apply to the stream. The list contains IDs only when the channel is steaming live. For a list of possible tags, see [List of All Tags](https://www.twitch.tv/directory/all/tags). The list doesn’t include Category Tags.
-		 */
-		tag_ids: [];
-		/** The tags applied to the channel. */
-		tags: string[];
-		/** A URL to a thumbnail of the broadcaster’s profile image. */
-		thumbnail_url: string;
-		/** The stream’s title. Is an empty string if the broadcaster didn’t set it. */
-		title: string;
-		/** The UTC date and time (in RFC3339 format) of when the broadcaster started streaming. The string is empty if the broadcaster is not streaming live. */
-		started_at: string;
-	}[];
+	data: Channel[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read more](https://dev.twitch.tv/docs/api/guide#pagination). */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface Channel {
+	/** The ISO 639-1 two-letter language code of the language used by the broadcaster. For example, `en` for English. If the broadcaster uses a language not in the list of [supported stream languages](https://help.twitch.tv/s/article/languages-on-twitch#streamlang), the value is `other`. */
+	broadcaster_language: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	display_name: string;
+	/** The ID of the game that the broadcaster is playing or last played. */
+	game_id: string;
+	/** The name of the game that the broadcaster is playing or last played. */
+	game_name: string;
+	/** An ID that uniquely identifies the channel (this is the broadcaster’s ID). */
+	id: string;
+	/** A Boolean value that determines whether the broadcaster is streaming live. Is **true** if the broadcaster is streaming live; otherwise, **false**. */
+	is_live: boolean;
+	/**
+	 * **IMPORTANT** As of February 28, 2023, this field is deprecated and returns only an empty array. If you use this field, please update your code to use the `tags` field.
+
+	 * The list of tags that apply to the stream. The list contains IDs only when the channel is steaming live. For a list of possible tags, see [List of All Tags](https://www.twitch.tv/directory/all/tags). The list doesn’t include Category Tags.
+	 */
+	tag_ids: [];
+	/** The tags applied to the channel. */
+	tags: string[];
+	/** A URL to a thumbnail of the broadcaster’s profile image. */
+	thumbnail_url: string;
+	/** The stream’s title. Is an empty string if the broadcaster didn’t set it. */
+	title: string;
+	/** The UTC date and time (in RFC3339 format) of when the broadcaster started streaming. The string is empty if the broadcaster is not streaming live. */
+	started_at: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

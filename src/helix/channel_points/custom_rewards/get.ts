@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import type { Image, GlobalCooldownSetting } from "../../bits/custom_power_ups/get";
 
 export interface Authorization {
 	/**
@@ -32,78 +33,67 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list of custom rewards. The list is in ascending order by `id`. If the broadcaster hasn’t created custom rewards, the list is empty. */
-	data: {
-		/** The ID that uniquely identifies the broadcaster. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The ID that uniquely identifies this custom reward. */
-		id: string;
-		/** The title of the reward. */
-		title: string;
-		/** The prompt shown to the viewer when they redeem the reward if user input is required (see the `is_user_input_required` field). */
-		prompt: string;
-		/** **Integer**. The cost of the reward in Channel Points. */
-		cost: number;
-		/** A set of custom images for the reward. This field is **null** if the broadcaster didn’t upload images. */
-		image: {
-			/** The URL to a small version of the image. */
-			url_1x: string;
-			/** The URL to a medium version of the image. */
-			url_2x: string;
-			/** The URL to a large version of the image. */
-			url_4x: string;
-		} | null;
-		/** A set of default images for the reward. */
-		default_image: {
-			/** The URL to a small version of the image. */
-			url_1x: string;
-			/** The URL to a medium version of the image. */
-			url_2x: string;
-			/** The URL to a large version of the image. */
-			url_4x: string;
-		};
-		/** The background color to use for the reward. The color is in Hex format (for example, #00E5CB). */
-		background_color: string;
-		/** A Boolean value that determines whether the reward is enabled. Is **true** if enabled; otherwise, **false**. Disabled rewards aren’t shown to the user. */
-		is_enabled: boolean;
-		/** A Boolean value that determines whether the user must enter information when redeeming the reward. Is **true** if the user is prompted. */
-		is_user_input_required: boolean;
-		/** The settings used to determine whether to apply a maximum to the number of redemptions allowed per live stream. */
-		max_per_stream_setting: {
-			/** A Boolean value that determines whether the reward applies a limit on the number of redemptions allowed per live stream. Is **true** if the reward applies a limit. */
-			is_enabled: boolean;
-			/** **64-bit Integer**. The maximum number of redemptions allowed per live stream. */
-			max_per_stream: number;
-		};
-		/** The settings used to determine whether to apply a maximum to the number of redemptions allowed per user per live stream. */
-		max_per_user_per_stream_setting: {
-			/** A Boolean value that determines whether the reward applies a limit on the number of redemptions allowed per user per live stream. Is **true** if the reward applies a limit. */
-			is_enabled: boolean;
-			/** **64-bit Integer**. The maximum number of redemptions allowed per user per live stream. */
-			max_per_user_per_stream: number;
-		};
-		/** The settings used to determine whether to apply a cooldown period between redemptions and the length of the cooldown. */
-		global_cooldown_setting: {
-			/** A Boolean value that determines whether to apply a cooldown period. Is **true** if a cooldown period is enabled. */
-			is_enabled: boolean;
-			/** **64-bit Integer**. The cooldown period, in seconds. */
-			global_cooldown_seconds: number;
-		};
-		/** A Boolean value that determines whether the reward is currently paused. Is **true** if the reward is paused. Viewers can’t redeem paused rewards. */
-		is_paused: boolean;
-		/** A Boolean value that determines whether the reward is currently in stock. Is **true** if the reward is in stock. Viewers can’t redeem out of stock rewards. */
-		is_in_stock: boolean;
-		/** A Boolean value that determines whether redemptions should be set to FULFILLED status immediately when a reward is redeemed. If **false**, status is set to UNFULFILLED and follows the normal request queue process. */
-		should_redemptions_skip_request_queue: boolean;
-		/** **Integer**. The number of redemptions redeemed during the current live stream. The number counts against the `max_per_stream_setting` limit. This field is **null** if the broadcaster’s stream isn’t live or `max_per_stream_setting` isn’t enabled. */
-		redemptions_redeemed_current_stream: number | null;
-		/** The timestamp of when the cooldown period expires. Is **null** if the reward isn’t in a cooldown state. See the `global_cooldown_setting` field. */
-		cooldown_expires_at: string | null;
-	}[];
+	data: CustomReward[];
 }
+
+export interface CustomReward {
+	/** The ID that uniquely identifies the broadcaster. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The ID that uniquely identifies this custom reward. */
+	id: string;
+	/** The title of the reward. */
+	title: string;
+	/** The prompt shown to the viewer when they redeem the reward if user input is required (see the `is_user_input_required` field). */
+	prompt: string;
+	/** **Integer**. The cost of the reward in Channel Points. */
+	cost: number;
+	/** A set of custom images for the reward. This field is **null** if the broadcaster didn’t upload images. */
+	image: Image | null;
+	/** A set of default images for the reward. */
+	default_image: Image;
+	/** The background color to use for the reward. The color is in Hex format (for example, #00E5CB). */
+	background_color: string;
+	/** A Boolean value that determines whether the reward is enabled. Is **true** if enabled; otherwise, **false**. Disabled rewards aren’t shown to the user. */
+	is_enabled: boolean;
+	/** A Boolean value that determines whether the user must enter information when redeeming the reward. Is **true** if the user is prompted. */
+	is_user_input_required: boolean;
+	/** The settings used to determine whether to apply a maximum to the number of redemptions allowed per live stream. */
+	max_per_stream_setting: MaxPerStreamSetting;
+	/** The settings used to determine whether to apply a maximum to the number of redemptions allowed per user per live stream. */
+	max_per_user_per_stream_setting: MaxPerUserPerStreamSetting;
+	/** The settings used to determine whether to apply a cooldown period between redemptions and the length of the cooldown. */
+	global_cooldown_setting: GlobalCooldownSetting;
+	/** A Boolean value that determines whether the reward is currently paused. Is **true** if the reward is paused. Viewers can’t redeem paused rewards. */
+	is_paused: boolean;
+	/** A Boolean value that determines whether the reward is currently in stock. Is **true** if the reward is in stock. Viewers can’t redeem out of stock rewards. */
+	is_in_stock: boolean;
+	/** A Boolean value that determines whether redemptions should be set to FULFILLED status immediately when a reward is redeemed. If **false**, status is set to UNFULFILLED and follows the normal request queue process. */
+	should_redemptions_skip_request_queue: boolean;
+	/** **Integer**. The number of redemptions redeemed during the current live stream. The number counts against the `max_per_stream_setting` limit. This field is **null** if the broadcaster’s stream isn’t live or `max_per_stream_setting` isn’t enabled. */
+	redemptions_redeemed_current_stream: number | null;
+	/** The timestamp of when the cooldown period expires. Is **null** if the reward isn’t in a cooldown state. See the `global_cooldown_setting` field. */
+	cooldown_expires_at: string | null;
+}
+
+export interface MaxPerStreamSetting {
+	/** A Boolean value that determines whether the reward applies a limit on the number of redemptions allowed per live stream. Is **true** if the reward applies a limit. */
+	is_enabled: boolean;
+	/** **64-bit Integer**. The maximum number of redemptions allowed per live stream. */
+	max_per_stream: number;
+}
+
+export interface MaxPerUserPerStreamSetting {
+	/** A Boolean value that determines whether the reward applies a limit on the number of redemptions allowed per user per live stream. Is **true** if the reward applies a limit. */
+	is_enabled: boolean;
+	/** **64-bit Integer**. The maximum number of redemptions allowed per user per live stream. */
+	max_per_user_per_stream: number;
+}
+
+export { Image, GlobalCooldownSetting };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

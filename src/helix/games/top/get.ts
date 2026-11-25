@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { Game } from "../get";
 
 export interface Authorization {
 	/**
@@ -28,22 +29,15 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of broadcasts. The broadcasts are sorted by the number of viewers, with the most popular first. */
-	data: {
-		/** An ID that identifies the category or game. */
-		id: string;
-		/** The category’s or game’s name. */
-		name: string;
-		/** A URL to the category’s or game’s box art. You must replace the `{width}x{height}` placeholder with the size of image you want. */
-		box_art_url: string;
-		/** The ID that [IGDB](https://www.igdb.com/) uses to identify this game. If the IGDB ID is not available to Twitch, this field is set to an empty string. */
-		igdb_id: string;
-	}[];
+	data: Game[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` or `before` query parameter to get the next or previous page of results. */
 		cursor?: string;
 	};
 }
+
+export { Game };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

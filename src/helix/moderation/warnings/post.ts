@@ -33,16 +33,18 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains information about the warning. */
-	data: [{
-		/** The ID of the channel in which the warning will take effect. */
-		broadcaster_id: string;
-		/** The ID of the warned user. */
-		user_id: string;
-		/** The ID of the user who applied the warning. */
-		moderator_id: string;
-		/** The reason provided for warning. */
-		reason: string;
-	}];
+	data: [WarnedUser];
+}
+
+export interface WarnedUser {
+	/** The ID of the channel in which the warning will take effect. */
+	broadcaster_id: string;
+	/** The ID of the warned user. */
+	user_id: string;
+	/** The ID of the user who applied the warning. */
+	moderator_id: string;
+	/** The reason provided for warning. */
+	reason: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

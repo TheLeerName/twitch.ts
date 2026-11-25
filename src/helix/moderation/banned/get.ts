@@ -36,31 +36,33 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of users that were banned or put in a timeout. */
-	data: {
-		/** The ID of the banned user. */
-		user_id: string;
-		/** The banned user’s login name. */
-		user_login: string;
-		/** The banned user’s display name. */
-		user_name: string;
-		/** The UTC date and time (in RFC3339 format) of when the timeout expires, or an empty string if the user is permanently banned. */
-		expires_at: string;
-		/** The UTC date and time (in RFC3339 format) of when the user was banned. */
-		created_at: string;
-		/** The reason the user was banned or put in a timeout if the moderator provided one. */
-		reason: string;
-		/** The ID of the moderator that banned the user or put them in a timeout. */
-		moderator_id: string;
-		/** The moderator’s login name. */
-		moderator_login: string;
-		/** The moderator’s display name. */
-		moderator_name: string;
-	}[];
+	data: BannedUser[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface BannedUser {
+	/** The ID of the banned user. */
+	user_id: string;
+	/** The banned user’s login name. */
+	user_login: string;
+	/** The banned user’s display name. */
+	user_name: string;
+	/** The UTC date and time (in RFC3339 format) of when the timeout expires, or an empty string if the user is permanently banned. */
+	expires_at: string;
+	/** The UTC date and time (in RFC3339 format) of when the user was banned. */
+	created_at: string;
+	/** The reason the user was banned or put in a timeout if the moderator provided one. */
+	reason: string;
+	/** The ID of the moderator that banned the user or put them in a timeout. */
+	moderator_id: string;
+	/** The moderator’s login name. */
+	moderator_login: string;
+	/** The moderator’s display name. */
+	moderator_name: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

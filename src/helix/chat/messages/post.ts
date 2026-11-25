@@ -40,19 +40,23 @@ export interface RequestBody {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
 export interface ResponseBody {
-	data: [{
-		/** The message id for the message that was sent. */
-		message_id: string;
-		/** If the message passed all checks and was sent. */
-		is_sent: boolean;
-		/** The reason the message was dropped, if any. */
-		drop_reason?: {
-			/** Code for why the message was dropped. */
-			code: string;
-			/** Message for why the message was dropped. */
-			message: string;
-		};
-	}];
+	data: [];
+}
+
+export interface Message {
+	/** The message id for the message that was sent. */
+	message_id: string;
+	/** If the message passed all checks and was sent. */
+	is_sent: boolean;
+	/** The reason the message was dropped, if any. */
+	drop_reason?: DropReason;
+}
+
+export interface DropReason {
+	/** Code for why the message was dropped. */
+	code: string;
+	/** Message for why the message was dropped. */
+	message: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

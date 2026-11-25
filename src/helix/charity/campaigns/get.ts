@@ -24,46 +24,43 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains the charity campaign that the broadcaster is currently running. The list is empty if the broadcaster is not running a charity campaign; the campaign information is not available after the campaign ends. */
-	data: {
-		/** An ID that identifies the charity campaign. */
-		id: string;
-		/** An ID that identifies the broadcaster that’s running the campaign. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The charity’s name. */
-		charity_name: string;
-		/** A description of the charity. */
-		charity_description: string;
-		/** A URL to an image of the charity’s logo. The image’s type is PNG and its size is 100px X 100px. */
-		charity_logo: string;
-		/** A URL to the charity’s website. */
-		charity_website: string;
-		/** The current amount of donations that the campaign has received. */
-		current_amount: {
-			/** **Integer**. The monetary amount. The amount is specified in the currency’s minor unit. For example, the minor units for USD is cents, so if the amount is $5.50 USD, `value` is set to 550. */
-			value: number;
-			/**
-			 * **Integer**. The number of decimal places used by the currency. For example, USD uses two decimal places. Use this number to translate `value` from minor units to major units by using the formula:
+	data: CharityCampaign[];
+}
 
-			* `value / 10^decimal_places`
-			*/
-			decimal_places: number;
-			/** The ISO-4217 three-letter currency code that identifies the type of currency in `value`. */
-			currency: string;
-		};
-		/** The campaign’s fundraising goal. This field is **null** if the broadcaster has not defined a fundraising goal. */
-		target_amount: {
-			/** **Integer**. The monetary amount. The amount is specified in the currency’s minor unit. For example, the minor units for USD is cents, so if the amount is $5.50 USD, `value` is set to 550. */
-			value: number;
-			/** **Integer**. The number of decimal places used by the currency. For example, USD uses two decimal places. Use this number to translate `value` from minor units to major units by using the formula: `value / 10^decimal_places` */
-			decimal_places: number;
-			/** The ISO-4217 three-letter currency code that identifies the type of currency in `value`. */
-			currency: string;
-		} | null;
-	}[];
+export interface CharityCampaign {
+	/** An ID that identifies the charity campaign. */
+	id: string;
+	/** An ID that identifies the broadcaster that’s running the campaign. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The charity’s name. */
+	charity_name: string;
+	/** A description of the charity. */
+	charity_description: string;
+	/** A URL to an image of the charity’s logo. The image’s type is PNG and its size is 100px X 100px. */
+	charity_logo: string;
+	/** A URL to the charity’s website. */
+	charity_website: string;
+	/** The current amount of donations that the campaign has received. */
+	current_amount: Amount;
+	/** The campaign’s fundraising goal. This field is **null** if the broadcaster has not defined a fundraising goal. */
+	target_amount: Amount | null;
+}
+
+export interface Amount {
+	/** **Integer**. The monetary amount. The amount is specified in the currency’s minor unit. For example, the minor units for USD is cents, so if the amount is $5.50 USD, `value` is set to 550. */
+	value: number;
+	/**
+	 * **Integer**. The number of decimal places used by the currency. For example, USD uses two decimal places. Use this number to translate `value` from minor units to major units by using the formula:
+
+	* `value / 10^decimal_places`
+	*/
+	decimal_places: number;
+	/** The ISO-4217 three-letter currency code that identifies the type of currency in `value`. */
+	currency: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

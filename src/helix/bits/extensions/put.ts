@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import type { BitsProduct, BitsProductCost } from "./get";
 
 export interface Authorization {
 	/**
@@ -42,29 +43,10 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list of Bits products that the extension created. The list is in ascending SKU order. The list is empty if the extension hasn't created any products or they're all expired or disabled. */
-	data: {
-		/** The product's SKU. The SKU is unique across an extension's products. */
-		sku: string;
-		/** An object that contains the product's cost information. */
-		cost: {
-			/** **Integer**. The product's price. */
-			amount: number;
-			/**
-			 * The type of currency. Possible values are:
-			 * - bits
-			 */
-			type: string;
-		};
-		/** A Boolean value that indicates whether the product is in development. If **true**, the product is not available for public use. */
-		in_development: boolean;
-		/** The product's name as displayed in the extension. */
-		display_name: string;
-		/** The date and time, in RFC3339 format, when the product expires. */
-		expiration: string;
-		/** A Boolean value that determines whether Bits product purchase events are broadcast to all instances of an extension on a channel. The events are broadcast via the `onTransactionComplete` helper callback. Is **true** if the event is broadcast to all instances. */
-		is_broadcast: boolean;
-	}[];
+	data: BitsProduct[];
 }
+
+export { BitsProduct, BitsProductCost };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

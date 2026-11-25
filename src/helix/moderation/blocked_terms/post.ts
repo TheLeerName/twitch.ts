@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { BlockedTerm } from "./get";
 
 export interface Authorization {
 	/**
@@ -37,31 +38,10 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains the single blocked term that the broadcaster added. */
-	data: [{
-		/** The broadcaster that owns the list of blocked terms. */
-		broadcaster_id: string;
-		/** The moderator that blocked the word or phrase from being used in the broadcaster’s chat room. */
-		moderator_id: string;
-		/** An ID that identifies this blocked term. */
-		id: string;
-		/** The blocked word or phrase. */
-		text: string;
-		/** The UTC date and time (in RFC3339 format) that the term was blocked. */
-		created_at: string;
-		/**
-		 * The UTC date and time (in RFC3339 format) that the term was updated.
-
-		 * When the term is added, this timestamp is the same as `created_at`. The timestamp changes as AutoMod continues to deny the term.
-		 */
-		updated_at: string;
-		/**
-		 * The UTC date and time (in RFC3339 format) that the blocked term is set to expire. After the block expires, users may use the term in the broadcaster’s chat room.
-
-		 * This field is **null** if the term was added manually or was permanently blocked by AutoMod.
-		 */
-		expires_at: string | null;
-	}];
+	data: [BlockedTerm];
 }
+
+export { BlockedTerm };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

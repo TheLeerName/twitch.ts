@@ -30,35 +30,37 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of blocked terms. The list is in descending order of when they were created (see the `created_at` timestamp). */
-	data: {
-		/** The broadcaster that owns the list of blocked terms. */
-		broadcaster_id: string;
-		/** The moderator that blocked the word or phrase from being used in the broadcaster’s chat room. */
-		moderator_id: string;
-		/** An ID that identifies this blocked term. */
-		id: string;
-		/** The blocked word or phrase. */
-		text: string;
-		/** The UTC date and time (in RFC3339 format) that the term was blocked. */
-		created_at: string;
-		/**
-		 * The UTC date and time (in RFC3339 format) that the term was updated.
-
-		 * When the term is added, this timestamp is the same as `created_at`. The timestamp changes as AutoMod continues to deny the term.
-		 */
-		updated_at: string;
-		/**
-		 * The UTC date and time (in RFC3339 format) that the blocked term is set to expire. After the block expires, users may use the term in the broadcaster’s chat room.
-
-		 * This field is **null** if the term was added manually or was permanently blocked by AutoMod.
-		 */
-		expires_at: string | null;
-	}[];
+	data: [BlockedTerm];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface BlockedTerm {
+	/** The broadcaster that owns the list of blocked terms. */
+	broadcaster_id: string;
+	/** The moderator that blocked the word or phrase from being used in the broadcaster’s chat room. */
+	moderator_id: string;
+	/** An ID that identifies this blocked term. */
+	id: string;
+	/** The blocked word or phrase. */
+	text: string;
+	/** The UTC date and time (in RFC3339 format) that the term was blocked. */
+	created_at: string;
+	/**
+	 * The UTC date and time (in RFC3339 format) that the term was updated.
+
+	 * When the term is added, this timestamp is the same as `created_at`. The timestamp changes as AutoMod continues to deny the term.
+	 */
+	updated_at: string;
+	/**
+	 * The UTC date and time (in RFC3339 format) that the blocked term is set to expire. After the block expires, users may use the term in the broadcaster’s chat room.
+
+	 * This field is **null** if the term was added manually or was permanently blocked by AutoMod.
+	 */
+	expires_at: string | null;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

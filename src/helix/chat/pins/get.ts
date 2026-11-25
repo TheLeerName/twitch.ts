@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { MessageFragmentCheermote, MessageFragmentEmote, MessageFragmentMention, MessageFragmentText } from "../../../eventsub/channel/chat/message";
 
 export interface Authorization {
 	/**
@@ -27,111 +28,42 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** Pinned messages. Empty if none pinned. */
-	data: {
-		/** The ID of the pinned chat message. */
-		message_id: string;
-		/** The ID of the broadcaster. */
-		broadcaster_id: string;
-		/** The ID of the user who sent the pinned message. */
-		sender_user_id: string;
-		/** The login of the user who sent the pinned message. */
-		sender_user_login: string;
-		/** The display name of the user who sent the pinned message. */
-		sender_user_name: string;
-		/** The ID of the user who pinned the message. */
-		pinned_by_user_id: string;
-		/** The login of the user who pinned the message. */
-		pinned_by_user_login: string;
-		/** The display name of the user who pinned the message. */
-		pinned_by_user_name: string;
-		/** The pinned message content. */
-		message: {
-			/** Plain text of the message. */
-			text: string;
-			/** Ordered list of message fragments. */
-			fragments: {
-				/**
-				 * The fragment type. Possible values: 
-				 * - text
-				 * - emote
-				 * - cheermote
-				 * - mention
-				 */
-				type: "text";
-				/** Fragment text. */
-				text: string;
-			} | {
-				/**
-				 * The fragment type. Possible values: 
-				 * - text
-				 * - emote
-				 * - cheermote
-				 * - mention
-				 */
-				type: "emote";
-				/** Fragment text. */
-				text: string;
-				/** Emote metadata. Null if not an emote fragment. */
-				emote: {
-					/** The emote ID. */
-					id: string;
-					/** The emote set ID. */
-					emote_set_id: string;
-					/** The ID of the emote owner. */
-					owner_id: string;
-					/** The emote formats available. */
-					format: string[];
-				};
-			} | {
-				/**
-				 * The fragment type. Possible values: 
-				 * - text
-				 * - emote
-				 * - cheermote
-				 * - mention
-				 */
-				type: "cheermote";
-				/** Fragment text. */
-				text: string;
-				/** Cheermote metadata. Null if not a cheermote fragment. */
-				cheermote: {
-					/** The cheermote prefix. */
-					prefix: string;
-					/** **Integer**. The number of bits cheered. */
-					bits: number;
-					/** **Integer**. The cheermote tier. */
-					tier: number;
-				};
-			} | {
-				/**
-				 * The fragment type. Possible values: 
-				 * - text
-				 * - emote
-				 * - cheermote
-				 * - mention
-				 */
-				type: "mention";
-				/** Fragment text. */
-				text: string;
-				/** Mention metadata. Null if not a mention fragment. */
-				mention: {
-					/** The mentioned user’s ID. */
-					user_id: string;
-					/** The mentioned user’s login. */
-					user_login: string;
-					/** The mentioned user’s display name. */
-					user_name: string;
-				};
-			}[];
-		};
-		/** RFC3339 timestamp of when the message was pinned. */
-		starts_at: string;
-		/** RFC3339 expiry timestamp. Null if pinned until stream ends. */
-		ends_at: string;
-		/** RFC3339 timestamp of last update. */
-		updated_at: string;
-	}[];
+	data: PinnedMessage[];
 }
+
+export interface PinnedMessage {
+	/** The ID of the pinned chat message. */
+	message_id: string;
+	/** The ID of the broadcaster. */
+	broadcaster_id: string;
+	/** The ID of the user who sent the pinned message. */
+	sender_user_id: string;
+	/** The login of the user who sent the pinned message. */
+	sender_user_login: string;
+	/** The display name of the user who sent the pinned message. */
+	sender_user_name: string;
+	/** The ID of the user who pinned the message. */
+	pinned_by_user_id: string;
+	/** The login of the user who pinned the message. */
+	pinned_by_user_login: string;
+	/** The display name of the user who pinned the message. */
+	pinned_by_user_name: string;
+	/** The pinned message content. */
+	message: {
+		/** Plain text of the message. */
+		text: string;
+		/** Ordered list of message fragments. */
+		fragments: (MessageFragmentText | MessageFragmentEmote | MessageFragmentCheermote | MessageFragmentMention)[];
+	};
+	/** RFC3339 timestamp of when the message was pinned. */
+	starts_at: string;
+	/** RFC3339 expiry timestamp. Null if pinned until stream ends. */
+	ends_at: string;
+	/** RFC3339 timestamp of last update. */
+	updated_at: string;
+}
+
+export { MessageFragmentCheermote, MessageFragmentEmote, MessageFragmentMention, MessageFragmentText };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

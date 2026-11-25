@@ -55,26 +55,30 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list of reports. The reports are returned in no particular order; however, the data within each report is in ascending order by date (newest first). The report contains one row of data per day of the reporting window; the report contains rows for only those days that the extension was used. The array is empty if there are no reports. */
-	data: {
-		/** An ID that identifies the extension that the report was generated for. */
-		extension_id: string;
-		/** The URL that you use to download the report. The URL is valid for 5 minutes. */
-		URL: string;
-		/** The type of report. */
-		type: string;
-		/** The reporting window’s start and end dates, in RFC3339 format. */
-		date_range: {
-			/** The reporting window’s start date. */
-			started_at: string;
-			/** The reporting window’s end date. */
-			ended_at: string;
-		};
-	}[];
+	data: ExtensionReport[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface ExtensionReport {
+	/** An ID that identifies the extension that the report was generated for. */
+	extension_id: string;
+	/** The URL that you use to download the report. The URL is valid for 5 minutes. */
+	URL: string;
+	/** The type of report. */
+	type: string;
+	/** The reporting window’s start and end dates, in RFC3339 format. */
+	date_range: DateRange;
+}
+
+export interface DateRange {
+	/** The reporting window’s start date. */
+	started_at: string;
+	/** The reporting window’s end date. */
+	ended_at: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

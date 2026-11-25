@@ -30,59 +30,65 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of transactions. */
-	data: {
-		/** An ID that identifies the transaction. */
-		id: string;
-		/** The UTC date and time (in RFC3339 format) of the transaction. */
-		timestamp: string;
-		/** The ID of the broadcaster that owns the channel where the transaction occurred. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The ID of the user that purchased the digital product. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-		/**
-		 * The type of transaction. Possible values are:
-		 * - BITS_IN_EXTENSION
-		 */
-		product_type: "BITS_IN_EXTENSION";
-		/** Contains details about the digital product. */
-		product_data: {
-			/** An ID that identifies the digital product. */
-			sku: string;
-			/** Set to `twitch.ext.` + `<the extension's ID>`. */
-			domain: string;
-			/** Contains details about the digital product’s cost. */
-			cost: {
-				/** **Integer**. The amount exchanged for the digital product. */
-				amount: number;
-				/**
-				 * The type of currency exchanged. Possible values are:
-				 * - bits
-				 */
-				type: "bits";
-			};
-			/** A Boolean value that determines whether the product is in development. Is **true** if the digital product is in development and cannot be exchanged. */
-			inDevelopment: boolean;
-			/** The name of the digital product. */
-			displayName: string;
-			/** This field is always empty since you may purchase only unexpired products. */
-			expiration: "";
-			/** A Boolean value that determines whether the data was broadcast to all instances of the extension. Is **true** if the data was broadcast to all instances. */
-			broadcast: boolean;
-		};
-	}[];
+	data: [];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface Transaction {
+	/** An ID that identifies the transaction. */
+	id: string;
+	/** The UTC date and time (in RFC3339 format) of the transaction. */
+	timestamp: string;
+	/** The ID of the broadcaster that owns the channel where the transaction occurred. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The ID of the user that purchased the digital product. */
+	user_id: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** The user’s display name. */
+	user_name: string;
+	/**
+	 * The type of transaction. Possible values are:
+	 * - BITS_IN_EXTENSION
+	 */
+	product_type: "BITS_IN_EXTENSION";
+	/** Contains details about the digital product. */
+	product_data: Product;
+}
+
+export interface Product {
+	/** An ID that identifies the digital product. */
+	sku: string;
+	/** Set to `twitch.ext.` + `<the extension's ID>`. */
+	domain: string;
+	/** Contains details about the digital product’s cost. */
+	cost: Cost;
+	/** A Boolean value that determines whether the product is in development. Is **true** if the digital product is in development and cannot be exchanged. */
+	inDevelopment: boolean;
+	/** The name of the digital product. */
+	displayName: string;
+	/** This field is always empty since you may purchase only unexpired products. */
+	expiration: "";
+	/** A Boolean value that determines whether the data was broadcast to all instances of the extension. Is **true** if the data was broadcast to all instances. */
+	broadcast: boolean;
+}
+
+export interface Cost {
+	/** **Integer**. The amount exchanged for the digital product. */
+	amount: number;
+	/**
+	 * The type of currency exchanged. Possible values are:
+	 * - bits
+	 */
+	type: "bits";
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

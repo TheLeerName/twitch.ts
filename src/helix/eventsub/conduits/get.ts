@@ -19,12 +19,14 @@ export type RequestParameters = Main.RequestParameters & Authorization;
 
 export interface ResponseBody {
 	/** List of information about the client’s conduits. */
-	data: {
-		/** Conduit ID. */
-		id: string;
-		/** **Integer**. Number of shards associated with this conduit. */
-		shard_count: number;
-	}[];
+	data: Conduit[];
+}
+
+export interface Conduit {
+	/** Conduit ID. */
+	id: string;
+	/** **Integer**. Number of shards associated with this conduit. */
+	shard_count: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

@@ -49,7 +49,7 @@ export interface RequestBody {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters & RequestBody;
 
 export interface ResponseBody {
-	/** The broadcaster’s streaming scheduled. */
+	/** The broadcaster’s streaming schedule. */
 	data: {
 		/** A list that contains the single broadcast segment that you updated. */
 		segments: [Segment];

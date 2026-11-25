@@ -26,29 +26,31 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains a single object with information about the user’s subscription. */
-	data: [{
-		/** An ID that identifies the broadcaster. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The ID of the user that gifted the subscription. The object includes this field only if `is_gift` is **true**. */
-		gifter_id: string;
-		/** The gifter’s login name. The object includes this field only if `is_gift` is **true**. */
-		gifter_login: string;
-		/** The gifter’s display name. The object includes this field only if `is_gift` is **true**. */
-		gifter_name: string;
-		/** A Boolean value that determines whether the subscription is a gift subscription. Is **true** if the subscription was gifted. */
-		is_gift: boolean;
-		/**
-		 * The type of subscription. Possible values are:
-		 * - 1000 — Tier 1
-		 * - 2000 — Tier 2
-		 * - 3000 — Tier 3
-		 */
-		tier: "1000" | "2000" | "3000";
-	}];
+	data: [Subscription];
+}
+
+export interface Subscription {
+	/** An ID that identifies the broadcaster. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The ID of the user that gifted the subscription. The object includes this field only if `is_gift` is **true**. */
+	gifter_id: string;
+	/** The gifter’s login name. The object includes this field only if `is_gift` is **true**. */
+	gifter_login: string;
+	/** The gifter’s display name. The object includes this field only if `is_gift` is **true**. */
+	gifter_name: string;
+	/** A Boolean value that determines whether the subscription is a gift subscription. Is **true** if the subscription was gifted. */
+	is_gift: boolean;
+	/**
+	 * The type of subscription. Possible values are:
+	 * - 1000 — Tier 1
+	 * - 2000 — Tier 2
+	 * - 3000 — Tier 3
+	 */
+	tier: "1000" | "2000" | "3000";
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

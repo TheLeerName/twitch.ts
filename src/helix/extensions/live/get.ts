@@ -28,20 +28,22 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of broadcasters that are streaming live and that have installed or activated the extension. */
-	data: {
-		/** The ID of the broadcaster that is streaming live and has installed or activated the extension. */
-		broadcaster_id: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The name of the category or game being streamed. */
-		game_name: string;
-		/** The ID of the category or game being streamed. */
-		game_id: string;
-		/** The title of the broadcaster’s stream. May be an empty string if not specified. */
-		title: string;
-	}[];
+	data: LiveBroadcaster[];
 	/** This field contains the cursor used to page through the results. The field is empty if there are no more pages left to page through. Note that this field is a string compared to other endpoints that use a **Pagination** object. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: string;
+}
+
+export interface LiveBroadcaster {
+	/** The ID of the broadcaster that is streaming live and has installed or activated the extension. */
+	broadcaster_id: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The name of the category or game being streamed. */
+	game_name: string;
+	/** The ID of the category or game being streamed. */
+	game_id: string;
+	/** The title of the broadcaster’s stream. May be an empty string if not specified. */
+	title: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

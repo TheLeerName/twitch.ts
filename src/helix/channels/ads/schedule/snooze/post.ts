@@ -24,14 +24,16 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains information about the channel’s snoozes and next upcoming ad after successfully snoozing. */
-	data: [{
-		/** **Integer**. The number of snoozes available for the broadcaster. */
-		snooze_count: number;
-		/** The UTC timestamp when the broadcaster will gain an additional snooze, in RFC3339 format. */
-		snooze_refresh_at: string;
-		/** The UTC timestamp of the broadcaster’s next scheduled ad, in RFC3339 format. */
-		next_ad_at: string;
-	}];
+	data: [Snooze];
+}
+
+export interface Snooze {
+	/** **Integer**. The number of snoozes available for the broadcaster. */
+	snooze_count: number;
+	/** The UTC timestamp when the broadcaster will gain an additional snooze, in RFC3339 format. */
+	snooze_refresh_at: string;
+	/** The UTC timestamp of the broadcaster’s next scheduled ad, in RFC3339 format. */
+	next_ad_at: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

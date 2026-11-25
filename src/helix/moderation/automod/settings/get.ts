@@ -26,30 +26,32 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of AutoMod settings. The list contains a single object that contains all the AutoMod settings. */
-	data: [{
-		/** The broadcaster’s ID. */
-		broadcaster_id: string;
-		/** The moderator’s ID. */
-		moderator_id: string;
-		/** **Integer**. The default AutoMod level for the broadcaster. This field is **null** if the broadcaster has set one or more of the individual settings. */
-		overall_level: number | null;
-		/** **Integer**. The Automod level for discrimination against disability. */
-		disability: number;
-		/** **Integer**. The Automod level for hostility involving aggression. */
-		aggression: number;
-		/** **Integer**. The AutoMod level for discrimination based on sexuality, sex, or gender. */
-		sexuality_sex_or_gender: number;
-		/** **Integer**. The Automod level for discrimination against women. */
-		misogyny: number;
-		/** **Integer**. The Automod level for hostility involving name calling or insults. */
-		bullying: number;
-		/** **Integer**. The Automod level for profanity. */
-		swearing: number;
-		/** **Integer**. The Automod level for racial discrimination. */
-		race_ethnicity_or_religion: number;
-		/** **Integer**. The Automod level for sexual content. */
-		sex_based_terms: number;
-	}];
+	data: [AutoModSettings];
+}
+
+export interface AutoModSettings {
+	/** The broadcaster’s ID. */
+	broadcaster_id: string;
+	/** The moderator’s ID. */
+	moderator_id: string;
+	/** **Integer**. The default AutoMod level for the broadcaster. This field is **null** if the broadcaster has set one or more of the individual settings. */
+	overall_level: number | null;
+	/** **Integer**. The Automod level for discrimination against disability. */
+	disability: number;
+	/** **Integer**. The Automod level for hostility involving aggression. */
+	aggression: number;
+	/** **Integer**. The AutoMod level for discrimination based on sexuality, sex, or gender. */
+	sexuality_sex_or_gender: number;
+	/** **Integer**. The Automod level for discrimination against women. */
+	misogyny: number;
+	/** **Integer**. The Automod level for hostility involving name calling or insults. */
+	bullying: number;
+	/** **Integer**. The Automod level for profanity. */
+	swearing: number;
+	/** **Integer**. The Automod level for racial discrimination. */
+	race_ethnicity_or_religion: number;
+	/** **Integer**. The Automod level for sexual content. */
+	sex_based_terms: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

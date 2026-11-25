@@ -34,12 +34,14 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of messages and whether Twitch would approve them for chat. */
-	data: {
-		/** The caller-defined ID passed in the request. */
-		msg_id: string;
-		/** A Boolean value that indicates whether Twitch would approve the message for chat or hold it for moderator review or block it from chat. Is **true** if Twitch would approve the message; otherwise, **false** if Twitch would hold the message for moderator review or block it from chat. */
-		is_permitted: boolean;
-	}[];
+	data: Message[];
+}
+
+export interface Message {
+	/** The caller-defined ID passed in the request. */
+	msg_id: string;
+	/** A Boolean value that indicates whether Twitch would approve the message for chat or hold it for moderator review or block it from chat. Is **true** if Twitch would approve the message; otherwise, **false** if Twitch would hold the message for moderator review or block it from chat. */
+	is_permitted: boolean;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

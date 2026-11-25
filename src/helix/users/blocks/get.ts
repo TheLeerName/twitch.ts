@@ -28,19 +28,21 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of blocked users. The list is in descending order by when the user was blocked. */
-	data: {
-		/** An ID that identifies the blocked user. */
-		user_id: string;
-		/** The blocked user’s login name. */
-		user_login: string;
-		/** The blocked user’s display name. */
-		display_name: string;
-	}[];
+	data: BlockedUser[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read more](https://dev.twitch.tv/docs/api/guide#pagination). */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface BlockedUser {
+	/** An ID that identifies the blocked user. */
+	user_id: string;
+	/** The blocked user’s login name. */
+	user_login: string;
+	/** The blocked user’s display name. */
+	display_name: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

@@ -1,4 +1,6 @@
 import * as Main from "../../..";
+import type { TransportConduit, TransportWebHook } from "../../../eventsub";
+import type { PayloadEventTransportWebSocket } from "../../../eventsub/conduit/shard/disabled";
 
 export interface Authorization {
 	/**
@@ -76,58 +78,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of subscriptions. The list is ordered by the oldest subscription first. The list is empty if the client hasn't created subscriptions or there are no subscriptions that match the specified filter criteria. */
-	data: {
-		/** An ID that identifies the subscription. */
-		id: string;
-		/**
-		 * The subscription's status. The subscriber receives events only for **enabled** subscriptions. Possible values are:
-		 * - enabled — The subscription is enabled.
-		 * - webhook_callback_verification_pending — The subscription is pending verification of the specified callback URL.
-		 * - webhook_callback_verification_failed — The specified callback URL failed verification.
-		 * - notification_failures_exceeded — The notification delivery failure rate was too high.
-		 * - authorization_revoked — The authorization was revoked for one or more users specified in the **Condition** object.
-		 * - moderator_removed — The moderator that authorized the subscription is no longer one of the broadcaster's moderators.
-		 * - user_removed — One of the users specified in the **Condition** object was removed.
-		 * - version_removed — The subscription to subscription type and version is no longer supported.
-		 * - beta_maintenance — The subscription to the beta subscription type was removed due to maintenance.
-		 * - websocket_disconnected — The client closed the connection.
-		 * - websocket_failed_ping_pong — The client failed to respond to a ping message.
-		 * - websocket_received_inbound_traffic — The client sent a non-pong message. Clients may only send pong messages (and only in response to a ping message).
-		 * - websocket_connection_unused — The client failed to subscribe to events within the required time.
-		 * - websocket_internal_error — The Twitch WebSocket server experienced an unexpected error.
-		 * - websocket_network_timeout — The Twitch WebSocket server timed out writing the message to the client.
-		 * - websocket_network_error — The Twitch WebSocket server experienced a network error writing the message to the client.
-		 */
-		status:
-		| "enabled"
-		| "webhook_callback_verification_pending"
-		| "webhook_callback_verification_failed"
-		| "notification_failures_exceeded"
-		| "authorization_revoked"
-		| "moderator_removed"
-		| "user_removed"
-		| "version_removed"
-		| "beta_maintenance"
-		| "websocket_disconnected"
-		| "websocket_failed_ping_pong"
-		| "websocket_received_inbound_traffic"
-		| "websocket_connection_unused"
-		| "websocket_internal_error"
-		| "websocket_network_timeout"
-		| "websocket_network_error";
-		/** The subscription's type. See [Subscription Types](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types#subscription-types). */
-		type: string;
-		/** The version number that identifies this definition of the subscription's data. */
-		version: string;
-		/** The subscription's parameter values. This is a string-encoded JSON object whose contents are determined by the subscription type. */
-		condition: object;
-		/** The date and time (in RFC3339 format) of when the subscription was created. */
-		created_at: string;
-		/** The transport details used to send the notifications. */
-		transport: Main.EventSub.Transport;
-		/** **Integer**. The amount that the subscription counts against your limit. [Learn More](https://dev.twitch.tv/docs/eventsub/manage-subscriptions/#subscription-limits) */
-		cost: number;
-	}[];
+	data: Subscription[];
 	/** **Integer**. The total number of subscriptions that you've created. */
 	total: number;
 	/** **Integer**. The sum of all of your subscription costs. [Learn More](https://dev.twitch.tv/docs/eventsub/manage-subscriptions/#subscription-limits) */
@@ -139,6 +90,59 @@ export interface ResponseBody {
 		/** The cursor value that you set the `after` query parameter to. */
 		cursor?: string;
 	};
+}
+
+export interface Subscription {
+	/** An ID that identifies the subscription. */
+	id: string;
+	/**
+	 * The subscription's status. The subscriber receives events only for **enabled** subscriptions. Possible values are:
+	 * - enabled — The subscription is enabled.
+	 * - webhook_callback_verification_pending — The subscription is pending verification of the specified callback URL.
+	 * - webhook_callback_verification_failed — The specified callback URL failed verification.
+	 * - notification_failures_exceeded — The notification delivery failure rate was too high.
+	 * - authorization_revoked — The authorization was revoked for one or more users specified in the **Condition** object.
+	 * - moderator_removed — The moderator that authorized the subscription is no longer one of the broadcaster's moderators.
+	 * - user_removed — One of the users specified in the **Condition** object was removed.
+	 * - version_removed — The subscription to subscription type and version is no longer supported.
+	 * - beta_maintenance — The subscription to the beta subscription type was removed due to maintenance.
+	 * - websocket_disconnected — The client closed the connection.
+	 * - websocket_failed_ping_pong — The client failed to respond to a ping message.
+	 * - websocket_received_inbound_traffic — The client sent a non-pong message. Clients may only send pong messages (and only in response to a ping message).
+	 * - websocket_connection_unused — The client failed to subscribe to events within the required time.
+	 * - websocket_internal_error — The Twitch WebSocket server experienced an unexpected error.
+	 * - websocket_network_timeout — The Twitch WebSocket server timed out writing the message to the client.
+	 * - websocket_network_error — The Twitch WebSocket server experienced a network error writing the message to the client.
+	 */
+	status:
+	| "enabled"
+	| "webhook_callback_verification_pending"
+	| "webhook_callback_verification_failed"
+	| "notification_failures_exceeded"
+	| "authorization_revoked"
+	| "moderator_removed"
+	| "user_removed"
+	| "version_removed"
+	| "beta_maintenance"
+	| "websocket_disconnected"
+	| "websocket_failed_ping_pong"
+	| "websocket_received_inbound_traffic"
+	| "websocket_connection_unused"
+	| "websocket_internal_error"
+	| "websocket_network_timeout"
+	| "websocket_network_error";
+	/** The subscription's type. See [Subscription Types](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types#subscription-types). */
+	type: string;
+	/** The version number that identifies this definition of the subscription's data. */
+	version: string;
+	/** The subscription's parameter values. This is a string-encoded JSON object whose contents are determined by the subscription type. */
+	condition: object;
+	/** The date and time (in RFC3339 format) of when the subscription was created. */
+	created_at: string;
+	/** The transport details used to send the notifications. */
+	transport: TransportConduit | TransportWebHook | PayloadEventTransportWebSocket;
+	/** **Integer**. The amount that the subscription counts against your limit. [Learn More](https://dev.twitch.tv/docs/eventsub/manage-subscriptions/#subscription-limits) */
+	cost: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

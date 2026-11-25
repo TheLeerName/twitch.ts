@@ -99,57 +99,61 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of published videos that match the filter criteria. */
-	data: {
-		/** An ID that identifies the video. */
-		id: string;
-		/** The ID of the stream that the video originated from if the video's type is "archive"; otherwise, **null**. */
-		stream_id: string | null;
-		/** The ID of the broadcaster that owns the video. */
-		user_id: string;
-		/** The broadcaster's login name. */
-		user_login: string;
-		/** The broadcaster's display name. */
-		user_name: string;
-		/** The video's title. */
-		title: string;
-		/** The video's description. */
-		description: string;
-		/** The date and time, in UTC, of when the video was created. The timestamp is in RFC3339 format. */
-		created_at: string;
-		/** The date and time, in UTC, of when the video was published. The timestamp is in RFC3339 format. */
-		published_at: string;
-		/** The video's URL. */
-		url: string;
-		/** A URL to a thumbnail image of the video. Before using the URL, you must replace the `%{width}` and `%{height}` placeholders with the width and height of the thumbnail you want returned. Due to current limitations, `${width}` must be 320 and `${height}` must be 180. */
-		thumbnail_url: string;
-		/** The video's viewable state. Always set to **public**. */
-		viewable: "public";
-		/** **Integer**. The number of times that users have watched the video. */
-		view_count: number;
-		/** The ISO 639-1 two-letter language code that the video was broadcast in. For example, the language code is DE if the video was broadcast in German. For a list of supported languages, see [Supported Stream Language](https://help.twitch.tv/s/article/languages-on-twitch#streamlang). The language value is "other" if the video was broadcast in a language not in the list of supported languages. */
-		language: string;
-		/**
-		 * The video's type. Possible values are:
-		 * - archive — An on-demand video (VOD) of one of the broadcaster's past streams.
-		 * - highlight — A highlight reel of one of the broadcaster's past streams. See [Creating Highlights](https://help.twitch.tv/s/article/creating-highlights-and-stream-markers).
-		 * - upload — A video that the broadcaster uploaded to their video library. See Upload under [Video Producer](https://help.twitch.tv/s/article/video-on-demand?language=en_US#videoproducer).
-		 */
-		type: "archive" | "highlight" | "upload";
-		/** The video's length in ISO 8601 duration format. For example, 3m21s represents 3 minutes, 21 seconds. */
-		duration: string;
-		/** The segments that Twitch Audio Recognition muted; otherwise, **null**. */
-		muted_segments: {
-			/** **Integer**. The duration of the muted segment, in seconds. */
-			duration: number;
-			/** **Integer**. The offset, in seconds, from the beginning of the video to where the muted segment begins. */
-			offset: number;
-		}[] | null;
-	}[];
+	data: Video[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request's `after` or `before` query parameter depending on whether you're paging forwards or backwards through the results. */
 		cursor?: string;
 	};
+}
+
+export interface Video {
+	/** An ID that identifies the video. */
+	id: string;
+	/** The ID of the stream that the video originated from if the video's type is "archive"; otherwise, **null**. */
+	stream_id: string | null;
+	/** The ID of the broadcaster that owns the video. */
+	user_id: string;
+	/** The broadcaster's login name. */
+	user_login: string;
+	/** The broadcaster's display name. */
+	user_name: string;
+	/** The video's title. */
+	title: string;
+	/** The video's description. */
+	description: string;
+	/** The date and time, in UTC, of when the video was created. The timestamp is in RFC3339 format. */
+	created_at: string;
+	/** The date and time, in UTC, of when the video was published. The timestamp is in RFC3339 format. */
+	published_at: string;
+	/** The video's URL. */
+	url: string;
+	/** A URL to a thumbnail image of the video. Before using the URL, you must replace the `%{width}` and `%{height}` placeholders with the width and height of the thumbnail you want returned. Due to current limitations, `${width}` must be 320 and `${height}` must be 180. */
+	thumbnail_url: string;
+	/** The video's viewable state. Always set to **public**. */
+	viewable: "public";
+	/** **Integer**. The number of times that users have watched the video. */
+	view_count: number;
+	/** The ISO 639-1 two-letter language code that the video was broadcast in. For example, the language code is DE if the video was broadcast in German. For a list of supported languages, see [Supported Stream Language](https://help.twitch.tv/s/article/languages-on-twitch#streamlang). The language value is "other" if the video was broadcast in a language not in the list of supported languages. */
+	language: string;
+	/**
+	 * The video's type. Possible values are:
+	 * - archive — An on-demand video (VOD) of one of the broadcaster's past streams.
+	 * - highlight — A highlight reel of one of the broadcaster's past streams. See [Creating Highlights](https://help.twitch.tv/s/article/creating-highlights-and-stream-markers).
+	 * - upload — A video that the broadcaster uploaded to their video library. See Upload under [Video Producer](https://help.twitch.tv/s/article/video-on-demand?language=en_US#videoproducer).
+	 */
+	type: "archive" | "highlight" | "upload";
+	/** The video's length in ISO 8601 duration format. For example, 3m21s represents 3 minutes, 21 seconds. */
+	duration: string;
+	/** The segments that Twitch Audio Recognition muted; otherwise, **null**. */
+	muted_segments: MutedSegment[] | null;
+}
+
+export interface MutedSegment {
+	/** **Integer**. The duration of the muted segment, in seconds. */
+	duration: number;
+	/** **Integer**. The offset, in seconds, from the beginning of the video to where the muted segment begins. */
+	offset: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

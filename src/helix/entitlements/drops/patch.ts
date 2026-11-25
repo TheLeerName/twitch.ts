@@ -30,19 +30,21 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that indicates which entitlements were successfully updated and those that weren’t. */
-	data: {
-		/**
-		 * A string that indicates whether the status of the entitlements in the `ids` field were successfully updated. Possible values are:
-		 * - INVALID_ID — The entitlement IDs in the `ids` field are not valid.
-		 * - NOT_FOUND — The entitlement IDs in the `ids` field were not found.
-		 * - SUCCESS — The status of the entitlements in the `ids` field were successfully updated.
-		 * - UNAUTHORIZED — The user or organization identified by the user access token is not authorized to update the entitlements.
-		 * - UPDATE_FAILED — The update failed. These are considered transient errors and the request should be retried later.
-		 */
-		status: "INVALID_ID" | "NOT_FOUND" | "SUCCESS" | "UNAUTHORIZED" | "UPDATE_FAILED";
-		/** The list of entitlements that the status in the `status` field applies to. */
-		ids: string[];
-	}[];
+	data: EntitlementUpdateStatuses[];
+}
+
+export interface EntitlementUpdateStatuses {
+	/**
+	 * A string that indicates whether the status of the entitlements in the `ids` field were successfully updated. Possible values are:
+	 * - INVALID_ID — The entitlement IDs in the `ids` field are not valid.
+	 * - NOT_FOUND — The entitlement IDs in the `ids` field were not found.
+	 * - SUCCESS — The status of the entitlements in the `ids` field were successfully updated.
+	 * - UNAUTHORIZED — The user or organization identified by the user access token is not authorized to update the entitlements.
+	 * - UPDATE_FAILED — The update failed. These are considered transient errors and the request should be retried later.
+	 */
+	status: "INVALID_ID" | "NOT_FOUND" | "SUCCESS" | "UNAUTHORIZED" | "UPDATE_FAILED";
+	/** The list of entitlements that the status in the `status` field applies to. */
+	ids: string[];
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

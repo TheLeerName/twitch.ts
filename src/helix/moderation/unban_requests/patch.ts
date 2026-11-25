@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { UnbanRequest } from "./get";
 
 export interface Authorization {
 	/**
@@ -35,42 +36,7 @@ export interface RequestQueryParameters {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
 export interface ResponseBody {
-	data: [{
-		/** Unban request ID. */
-		id: string;
-		/** User ID of broadcaster whose channel is receiving the unban request. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** User ID of moderator who approved/denied the request. */
-		moderator_id: string;
-		/** The moderator’s login name. */
-		moderator_login: string;
-		/** The moderator’s display name. */
-		moderator_name: string;
-		/** User ID of the requestor who is asking for an unban. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** Text of the request from the requesting user. */
-		text: string;
-		/**
-		 * Status of the request. One of: 
-		 * - approved
-		 * - denied
-		 */
-		status: "approved" | "denied";
-		/** Timestamp of when the unban request was created. */
-		created_at: string;
-		/** Timestamp of when moderator/broadcaster approved or denied the request. */
-		resolved_at: string;
-		/** Text input by the resolver (moderator) of the unban request. */
-		resolution_text: string;
-	}];
+	data: [UnbanRequest];
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

@@ -30,14 +30,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of users that are connected to the broadcaster’s chat room. The list is empty if no users are connected to the chat room. */
-	data: {
-		/** The ID of a user that’s connected to the broadcaster’s chat room. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-	}[];
+	data: Chatter[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
@@ -45,6 +38,15 @@ export interface ResponseBody {
 	};
 	/** **Integer**. The total number of users that are connected to the broadcaster’s chat room. As you page through the list, the number of users may change as users join and leave the chat room. */
 	total: number;
+}
+
+export interface Chatter {
+	/** The ID of a user that’s connected to the broadcaster’s chat room. */
+	user_id: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** The user’s display name. */
+	user_name: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

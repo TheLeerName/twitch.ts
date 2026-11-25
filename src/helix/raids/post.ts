@@ -26,16 +26,18 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains a single object with information about the pending raid. */
-	data: [{
-		/** The UTC date and time, in RFC3339 format, of when the raid was requested. */
-		created_at: string;
-		/**
-		 * **IMPORTANT** This field is deprecated and returns only `false`.
+	data: [PendingRaid];
+}
 
-		 * A Boolean value that indicates whether the channel being raided contains mature content.
-		 */
-		is_mature: boolean;
-	}];
+export interface PendingRaid {
+	/** The UTC date and time, in RFC3339 format, of when the raid was requested. */
+	created_at: string;
+	/**
+	 * **IMPORTANT** This field is deprecated and returns only `false`.
+
+		* A Boolean value that indicates whether the channel being raided contains mature content.
+		*/
+	is_mature: boolean;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

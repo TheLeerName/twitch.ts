@@ -24,29 +24,33 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of chat badges. The list is sorted in ascending order by `set_id`, and within a set, the list is sorted in ascending order by `id`. */
-	data: {
-		/** An ID that identifies this set of chat badges. For example, Bits or Subscriber. */
-		set_id: string;
-		/** The list of chat badges in this set. */
-		versions: {
-			/** An ID that identifies this version of the badge. The ID can be any value. For example, for Bits, the ID is the Bits tier level, but for World of Warcraft, it could be Alliance or Horde. */
-			id: string;
-			/** A URL to the small version (18px x 18px) of the badge. */
-			image_url_1x: string;
-			/** A URL to the medium version (36px x 36px) of the badge. */
-			image_url_2x: string;
-			/** A URL to the large version (72px x 72px) of the badge. */
-			image_url_4x: string;
-			/** The title of the badge. */
-			title: string;
-			/** The description of the badge. */
-			description: string;
-			/** The action to take when clicking on the badge. Set to `null` if no action is specified. */
-			click_action: string | null;
-			/** The URL to navigate to when clicking on the badge. Set to `null` if no URL is specified. */
-			click_url: string | null;
-		}[];
-	}[];
+	data: BadgeSet[];
+}
+
+export interface BadgeSet {
+	/** An ID that identifies this set of chat badges. For example, Bits or Subscriber. */
+	set_id: string;
+	/** The list of chat badges in this set. */
+	versions: Badge[];
+}
+
+export interface Badge {
+	/** An ID that identifies this version of the badge. The ID can be any value. For example, for Bits, the ID is the Bits tier level, but for World of Warcraft, it could be Alliance or Horde. */
+	id: string;
+	/** A URL to the small version (18px x 18px) of the badge. */
+	image_url_1x: string;
+	/** A URL to the medium version (36px x 36px) of the badge. */
+	image_url_2x: string;
+	/** A URL to the large version (72px x 72px) of the badge. */
+	image_url_4x: string;
+	/** The title of the badge. */
+	title: string;
+	/** The description of the badge. */
+	description: string;
+	/** The action to take when clicking on the badge. Set to `null` if no action is specified. */
+	click_action: string | null;
+	/** The URL to navigate to when clicking on the badge. Set to `null` if no URL is specified. */
+	click_url: null;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

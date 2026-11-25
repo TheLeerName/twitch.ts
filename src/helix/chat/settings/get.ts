@@ -32,62 +32,64 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of chat settings. The list contains a single object with all the settings. */
-	data: [{
-		/** The ID of the broadcaster specified in the request. */
-		broadcaster_id: string;
-		/** A Boolean value that determines whether chat messages must contain only emotes. Is **true** if chat messages may contain only emotes; otherwise, **false**. */
-		emote_mode: boolean;
-		/**
-		 * A Boolean value that determines whether the broadcaster restricts the chat room to followers only.
+	data: [ChatSettings];
+}
 
-		 * Is **true** if the broadcaster restricts the chat room to followers only; otherwise, **false**.
+export interface ChatSettings {
+	/** The ID of the broadcaster specified in the request. */
+	broadcaster_id: string;
+	/** A Boolean value that determines whether chat messages must contain only emotes. Is **true** if chat messages may contain only emotes; otherwise, **false**. */
+	emote_mode: boolean;
+	/**
+	 * A Boolean value that determines whether the broadcaster restricts the chat room to followers only.
 
-		 * See the `follower_mode_duration` field for how long users must follow the broadcaster before being able to participate in the chat room.
-		 */
-		follower_mode: boolean;
-		/** **Integer**. The length of time, in minutes, that users must follow the broadcaster before being able to participate in the chat room. Is **null** if `follower_mode` is **false**. */
-		follower_mode_duration: number | null;
-		/** The moderator’s ID. The response includes this field only if the request specifies a user access token that includes the  **moderator:read:chat_settings** scope. */
-		moderator_id?: string;
-		/**
-		 * A Boolean value that determines whether the broadcaster adds a short delay before chat messages appear in the chat room. This gives chat moderators and bots a chance to remove them before viewers can see the message. See the `non_moderator_chat_delay_duration` field for the length of the delay. Is **true** if the broadcaster applies a delay; otherwise, **false**.
+	 * Is **true** if the broadcaster restricts the chat room to followers only; otherwise, **false**.
 
-		 * The response includes this field only if the request specifies a user access token that includes the  **moderator:read:chat_settings** scope and the user in the `moderator_id` query parameter is one of the broadcaster’s moderators.
-		 */
-		non_moderator_chat_delay?: boolean;
-		/**
-		 * **Integer**. The amount of time, in seconds, that messages are delayed before appearing in chat. Is **null** if `non_moderator_chat_delay` is **false**.
+	 * See the `follower_mode_duration` field for how long users must follow the broadcaster before being able to participate in the chat room.
+	 */
+	follower_mode: boolean;
+	/** **Integer**. The length of time, in minutes, that users must follow the broadcaster before being able to participate in the chat room. Is **null** if `follower_mode` is **false**. */
+	follower_mode_duration: number | null;
+	/** The moderator’s ID. The response includes this field only if the request specifies a user access token that includes the  **moderator:read:chat_settings** scope. */
+	moderator_id?: string;
+	/**
+	 * A Boolean value that determines whether the broadcaster adds a short delay before chat messages appear in the chat room. This gives chat moderators and bots a chance to remove them before viewers can see the message. See the `non_moderator_chat_delay_duration` field for the length of the delay. Is **true** if the broadcaster applies a delay; otherwise, **false**.
 
-		 * The response includes this field only if the request specifies a user access token that includes the  **moderator:read:chat_settings** scope and the user in the `moderator_id` query parameter is one of the broadcaster’s moderators.
-		 */
-		non_moderator_chat_delay_duration?: number;
-		/**
-		 * A Boolean value that determines whether the broadcaster limits how often users in the chat room are allowed to send messages.
+	 * The response includes this field only if the request specifies a user access token that includes the  **moderator:read:chat_settings** scope and the user in the `moderator_id` query parameter is one of the broadcaster’s moderators.
+	 */
+	non_moderator_chat_delay?: boolean;
+	/**
+	 * **Integer**. The amount of time, in seconds, that messages are delayed before appearing in chat. Is **null** if `non_moderator_chat_delay` is **false**.
 
-		 * Is **true** if the broadcaster applies a delay; otherwise, **false**.
+	 * The response includes this field only if the request specifies a user access token that includes the  **moderator:read:chat_settings** scope and the user in the `moderator_id` query parameter is one of the broadcaster’s moderators.
+	 */
+	non_moderator_chat_delay_duration?: number;
+	/**
+	 * A Boolean value that determines whether the broadcaster limits how often users in the chat room are allowed to send messages.
 
-		 * See the `slow_mode_wait_time` field for the delay.
-		 */
-		slow_mode: boolean;
-		/**
-		 * **Integer**. The amount of time, in seconds, that users must wait between sending messages.
+	 * Is **true** if the broadcaster applies a delay; otherwise, **false**.
 
-		 * Is **null** if slow_mode is **false**.
-		 */
-		slow_mode_wait_time: number | null;
-		/**
-		 * A Boolean value that determines whether only users that subscribe to the broadcaster’s channel may talk in the chat room.
+	 * See the `slow_mode_wait_time` field for the delay.
+	 */
+	slow_mode: boolean;
+	/**
+	 * **Integer**. The amount of time, in seconds, that users must wait between sending messages.
 
-		 * Is **true** if the broadcaster restricts the chat room to subscribers only; otherwise, **false**.
-		 */
-		subscriber_mode: boolean;
-		/**
-		 * A Boolean value that determines whether the broadcaster requires users to post only unique messages in the chat room.
+	 * Is **null** if slow_mode is **false**.
+	 */
+	slow_mode_wait_time: number | null;
+	/**
+	 * A Boolean value that determines whether only users that subscribe to the broadcaster’s channel may talk in the chat room.
 
-		 * Is **true** if the broadcaster requires unique messages only; otherwise, **false**.
-		 */
-		unique_chat_mode: boolean;
-	}];
+	 * Is **true** if the broadcaster restricts the chat room to subscribers only; otherwise, **false**.
+	 */
+	subscriber_mode: boolean;
+	/**
+	 * A Boolean value that determines whether the broadcaster requires users to post only unique messages in the chat room.
+
+	 * Is **true** if the broadcaster requires unique messages only; otherwise, **false**.
+	 */
+	unique_chat_mode: boolean;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

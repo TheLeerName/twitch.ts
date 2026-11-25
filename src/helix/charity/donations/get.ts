@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { Amount } from "../campaigns/get";
 
 export interface Authorization {
 	/**
@@ -28,32 +29,30 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains the donations that users have made to the broadcaster’s charity campaign. The list is empty if the broadcaster is not currently running a charity campaign; the donation information is not available after the campaign ends. */
-	data: {
-		/** An ID that identifies the donation. The ID is unique across campaigns. */
-		id: string;
-		/** An ID that identifies the charity campaign that the donation applies to. */
-		campaign_id: string;
-		/** An ID that identifies a user that donated money to the campaign. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** An object that contains the amount of money that the user donated. */
-		amount: object;
-		/** **Integer**. The monetary amount. The amount is specified in the currency’s minor unit. For example, the minor units for USD is cents, so if the amount is $5.50 USD, `value` is set to 550. */
-		value: number;
-		/** **Integer**. The number of decimal places used by the currency. For example, USD uses two decimal places. Use this number to translate `value` from minor units to major units by using the formula: `value / 10^decimal_places` */
-		decimal_places: number;
-		/** The ISO-4217 three-letter currency code that identifies the type of currency in `value`. */
-		currency: string;
-	}[];
+	data: CharityDonation[];
 	/** An object that contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
 }
+
+export interface CharityDonation {
+	/** An ID that identifies the donation. The ID is unique across campaigns. */
+	id: string;
+	/** An ID that identifies the charity campaign that the donation applies to. */
+	campaign_id: string;
+	/** An ID that identifies a user that donated money to the campaign. */
+	user_id: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** An object that contains the amount of money that the user donated. */
+	amount: Amount;
+}
+
+export { Amount };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

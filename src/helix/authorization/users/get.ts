@@ -24,18 +24,20 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** List of users and their authorized scopes. */
-	data: {
-		/** The user’s ID. */
-		user_id: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** An array of all the scopes the user has granted to the client ID. */
-		scopes: string[];
-		/** A boolean indicating whether or not the specified user has authorized this application. */
-		has_authorized: boolean;
-	}[];
+	data: AuthorizedUser[];
+}
+
+export interface AuthorizedUser {
+	/** The user’s ID. */
+	user_id: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** An array of all the scopes the user has granted to the client ID. */
+	scopes: string[];
+	/** A boolean indicating whether or not the specified user has authorized this application. */
+	has_authorized: boolean;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

@@ -55,48 +55,53 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of redemptions for the specified reward. The list is empty if there are no redemptions that match the redemption criteria. */
-	data: object[];
-		/** The ID that uniquely identifies the broadcaster. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The ID that uniquely identifies this redemption. */
-		id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The ID that uniquely identifies the user that redeemed the reward. */
-		user_id: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** The text the user entered at the prompt when they redeemed the reward; otherwise, an empty string if user input was not required. */
-		user_input: string;
-		/**
-		 * The state of the redemption. Possible values are:
-		 * - CANCELED
-		 * - FULFILLED
-		 * - UNFULFILLED
-		 */
-		status: "CANCELED" | "FULFILLED" | "UNFULFILLED";
-		/** The date and time of when the reward was redeemed, in RFC3339 format. */
-		redeemed_at: string;
-		/** The reward that the user redeemed. */
-		reward: {
-			/** The ID that uniquely identifies the redeemed reward. */
-			id: string;
-			/** The reward’s title. */
-			title: string;
-			/** The prompt displayed to the viewer if user input is required. */
-			prompt: string;
-			/** **64-bit Integer**. The reward’s cost, in Channel Points. */
-			cost: number;
-		};
+	data: RewardRedemption[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read more](https://dev.twitch.tv/docs/api/guide#pagination). */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface RewardRedemption {
+	/** The ID that uniquely identifies the broadcaster. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The ID that uniquely identifies this redemption. */
+	id: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** The ID that uniquely identifies the user that redeemed the reward. */
+	user_id: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** The text the user entered at the prompt when they redeemed the reward; otherwise, an empty string if user input was not required. */
+	user_input: string;
+	/**
+	 * The state of the redemption. Possible values are:
+	 * - CANCELED
+	 * - FULFILLED
+	 * - UNFULFILLED
+	 */
+	status: "CANCELED" | "FULFILLED" | "UNFULFILLED";
+	/** The date and time of when the reward was redeemed, in RFC3339 format. */
+	redeemed_at: string;
+	/** The reward that the user redeemed. */
+	reward: Reward;
+}
+
+export interface Reward {
+	/** The ID that uniquely identifies the redeemed reward. */
+	id: string;
+	/** The reward’s title. */
+	title: string;
+	/** The prompt displayed to the viewer if user input is required. */
+	prompt: string;
+	/** **64-bit Integer**. The reward’s cost, in Channel Points. */
+	cost: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

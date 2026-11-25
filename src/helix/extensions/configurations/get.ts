@@ -35,21 +35,23 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of requested configuration segments. The list is returned in the same order that you specified the list of segments in the request. */
-	data: {
+	data: Segment[];
+}
+
+export interface Segment {
 		/**
 		 * The type of segment. Possible values are: 
 		 * - broadcaster
 		 * - developer
 		 * - global
 		 */
-		segment: "broadcaster" | "developer" | "global";
-		/** The ID of the broadcaster that installed the extension. The object includes this field only if the `segment` query parameter is set to developer or broadcaster. */
-		broadcaster_id: string;
-		/** The contents of the segment. This string may be a plain-text string or a string-encoded JSON object. */
-		content: string;
-		/** The version number that identifies this definition of the segment’s data. */
-		version: string;
-	}[];
+	segment: "broadcaster" | "developer" | "global";
+	/** The ID of the broadcaster that installed the extension. The object includes this field only if the `segment` query parameter is set to developer or broadcaster. */
+	broadcaster_id: string;
+	/** The contents of the segment. This string may be a plain-text string or a string-encoded JSON object. */
+	content: string;
+	/** The version number that identifies this definition of the segment’s data. */
+	version: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

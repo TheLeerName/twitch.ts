@@ -26,18 +26,20 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains a single object with the broadcaster’s Shield Mode status. */
-	data: [{
-		/** A Boolean value that determines whether Shield Mode is active. Is **true** if the broadcaster activated Shield Mode; otherwise, **false**. */
-		is_active: boolean;
-		/** An ID that identifies the moderator that last activated Shield Mode. Is an empty string if Shield Mode hasn’t been previously activated. */
-		moderator_id: string;
-		/** The moderator’s login name. Is an empty string if Shield Mode hasn’t been previously activated. */
-		moderator_login: string;
-		/** The moderator’s display name. Is an empty string if Shield Mode hasn’t been previously activated. */
-		moderator_name: string;
-		/** The UTC timestamp (in RFC3339 format) of when Shield Mode was last activated. Is an empty string if Shield Mode hasn’t been previously activated. */
-		last_activated_at: string;
-	}];
+	data: [ShieldModeStatus];
+}
+
+export interface ShieldModeStatus {
+	/** A Boolean value that determines whether Shield Mode is active. Is **true** if the broadcaster activated Shield Mode; otherwise, **false**. */
+	is_active: boolean;
+	/** An ID that identifies the moderator that last activated Shield Mode. Is an empty string if Shield Mode hasn’t been previously activated. */
+	moderator_id: string;
+	/** The moderator’s login name. Is an empty string if Shield Mode hasn’t been previously activated. */
+	moderator_login: string;
+	/** The moderator’s display name. Is an empty string if Shield Mode hasn’t been previously activated. */
+	moderator_name: string;
+	/** The UTC timestamp (in RFC3339 format) of when Shield Mode was last activated. Is an empty string if Shield Mode hasn’t been previously activated. */
+	last_activated_at: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import type { DateRange } from "../../analytics/extensions/get";
 
 export interface Authorization {
 	/**
@@ -43,28 +44,27 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list of leaderboard leaders. The leaders are returned in rank order by how much they’ve cheered. The array is empty if nobody has cheered bits. */
-	data: {
-		/** An ID that identifies a user on the leaderboard. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** **Integer**. The user’s position on the leaderboard. */
-		rank: number;
-		/** **Integer**. The number of Bits the user has cheered. */
-		score: number;
-	}[];
+	data: LeaderboardLeader[];
 	/** The reporting window’s start and end dates, in RFC3339 format. The dates are calculated by using the `started_at` and `period` query parameters. If you don’t specify the `started_at` query parameter, the fields contain empty strings. */
-	date_range: {
-		/** The reporting window’s start date. */
-		started_at: string;
-		/** The reporting window’s end date. */
-		ended_at: string;
-	};
+	date_range: DateRange;
 	/** **Integer**. The number of ranked users in `data`. This is the value in the `count` query parameter or the total number of entries on the leaderboard, whichever is less. */
 	total: number;
 }
+
+export interface LeaderboardLeader {
+	/** An ID that identifies a user on the leaderboard. */
+	user_id: string;
+	/** The user’s login name. */
+	user_login: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** **Integer**. The user’s position on the leaderboard. */
+	rank: number;
+	/** **Integer**. The number of Bits the user has cheered. */
+	score: number;
+}
+
+export { DateRange };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

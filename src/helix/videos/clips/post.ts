@@ -34,12 +34,14 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list containing the created clip. */
-	data: [{
-		/** An ID that uniquely identifies the clip. */
-		id: string;
-		/** A URL you can use to edit the clip’s title, feature the clip, create a portrait version of the clip, download the clip media, and share the clip directly to third-party platforms. */
-		edit_url: string;
-	}];
+	data: [CreatedClip];
+}
+
+export interface CreatedClip {
+	/** An ID that uniquely identifies the clip. */
+	id: string;
+	/** A URL you can use to edit the clip’s title, feature the clip, create a portrait version of the clip, download the clip media, and share the clip directly to third-party platforms. */
+	edit_url: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

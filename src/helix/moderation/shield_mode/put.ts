@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { ShieldModeStatus } from "./get";
 
 export interface Authorization {
 	/**
@@ -31,18 +32,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains a single object with the broadcaster’s updated Shield Mode status. */
-	data: [{
-		/** A Boolean value that determines whether Shield Mode is active. Is **true** if Shield Mode is active; otherwise, **false**. */
-		is_active: boolean;
-		/** An ID that identifies the moderator that last activated Shield Mode. */
-		moderator_id: string;
-		/** The moderator’s login name. */
-		moderator_login: string;
-		/** The moderator’s display name. */
-		moderator_name: string;
-		/** The UTC timestamp (in RFC3339 format) of when Shield Mode was last activated. */
-		last_activated_at: string;
-	}];
+	data: [ShieldModeStatus];
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

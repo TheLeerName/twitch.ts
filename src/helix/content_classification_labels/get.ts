@@ -54,14 +54,16 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** A list that contains information about the available content classification labels. */
-	data: {
-		/** Unique identifier for the CCL. */
-		id: string;
-		/** Localized description of the CCL. */
-		description: string;
-		/** Localized name of the CCL. */
-		name: string;
-	}[];
+	data: ContentClassificationLabel[];
+}
+
+export interface ContentClassificationLabel {
+	/** Unique identifier for the CCL. */
+	id: string;
+	/** Localized description of the CCL. */
+	description: string;
+	/** Localized name of the CCL. */
+	name: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

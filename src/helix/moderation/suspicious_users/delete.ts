@@ -28,20 +28,22 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** An array with one object containing information about the suspicious user action. */
-	data: [{
-		/** The ID of the user having the suspicious status removed. */
-		user_id: string;
-		/** The user ID of the broadcaster indicating in which channel the status is being removed. */
-		broadcaster_id: string;
-		/** The user ID of the moderator who modified the last status. */
-		moderator_id: string;
-		/** The timestamp of the last time this user’s status was updated. */
-		updated_at: string;
-		/** The type of suspicious status. Possible values are: NO_TREATMENT */
-		status: "NO_TREATMENT";
-		/** An array of strings representing the type(s) of suspicious user this is. Possible values are: MANUALLY_ADDED, DETECTED_BAN_EVADER, DETECTED_SUS_CHATTER, BANNED_IN_SHARED_CHANNEL */
-		types: ("MANUALLY_ADDED" | "DETECTED_BAN_EVADER" | "DETECTED_SUS_CHATTER" | "BANNED_IN_SHARED_CHANNEL")[];
-	}];
+	data: [SuspiciousUser];
+}
+
+export interface SuspiciousUser {
+	/** The ID of the user having the suspicious status removed. */
+	user_id: string;
+	/** The user ID of the broadcaster indicating in which channel the status is being removed. */
+	broadcaster_id: string;
+	/** The user ID of the moderator who modified the last status. */
+	moderator_id: string;
+	/** The timestamp of the last time this user’s status was updated. */
+	updated_at: string;
+	/** The type of suspicious status. Possible values are: NO_TREATMENT */
+	status: "NO_TREATMENT";
+	/** An array of strings representing the type(s) of suspicious user this is. Possible values are: MANUALLY_ADDED, DETECTED_BAN_EVADER, DETECTED_SUS_CHATTER, BANNED_IN_SHARED_CHANNEL */
+	types: ("MANUALLY_ADDED" | "DETECTED_BAN_EVADER" | "DETECTED_SUS_CHATTER" | "BANNED_IN_SHARED_CHANNEL")[];
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

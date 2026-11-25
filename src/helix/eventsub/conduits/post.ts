@@ -1,4 +1,5 @@
 import * as Main from "../../..";
+import { Conduit } from "./get";
 
 export interface Authorization {
 	/**
@@ -24,13 +25,10 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** List of information about the client’s conduits. */
-	data: {
-		/** Conduit ID. */
-		id: string;
-		/** **Integer**. Number of shards created for this conduit. */
-		shard_count: number;
-	}[];
+	data: Conduit[];
 }
+
+export { Conduit };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

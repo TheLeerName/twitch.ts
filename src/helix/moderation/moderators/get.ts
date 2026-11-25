@@ -34,20 +34,22 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of moderators. */
-	data: {
-		/** The ID of the user that has permission to moderate the broadcaster’s channel. */
-		user_id: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** The user’s display name. */
-		user_name: string;
-	}[];
+	data: Moderator[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
 		cursor?: string;
 	};
 }
+
+export interface Moderator {
+		/** The ID of the user that has permission to moderate the broadcaster’s channel. */
+		user_id: string;
+		/** The user’s login name. */
+		user_login: string;
+		/** The user’s display name. */
+		user_name: string;
+	}
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

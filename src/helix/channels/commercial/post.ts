@@ -26,14 +26,16 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** An array that contains a single object with the status of your start commercial request. */
-	data: [{
-		/** **Integer**. The length of the commercial you requested. If you request a commercial that’s longer than 180 seconds, the API uses 180 seconds. */
-		length: number;
-		/** A message that indicates whether Twitch was able to serve an ad. */
-		message: string;
-		/** **Integer**. The number of seconds you must wait before running another commercial. */
-		retry_after: number;
-	}];
+	data: [Commercial];
+}
+
+export interface Commercial {
+	/** **Integer**. The length of the commercial you requested. If you request a commercial that’s longer than 180 seconds, the API uses 180 seconds. */
+	length: number;
+	/** A message that indicates whether Twitch was able to serve an ad. */
+	message: string;
+	/** **Integer**. The number of seconds you must wait before running another commercial. */
+	retry_after: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

@@ -32,19 +32,21 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of channels that the user has moderator privileges in. */
-	data: {
-		/** An ID that uniquely identifies the channel this user can moderate. */
-		broadcaster_id: string;
-		/** The channel’s login name. */
-		broadcaster_login: string;
-		/** The channels’ display name. */
-		broadcaster_name: string;
-	}[];
+	data: ModeratedChannel[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s after query parameter. */
 		cursor?: string;
 	};
+}
+
+export interface ModeratedChannel {
+	/** An ID that uniquely identifies the channel this user can moderate. */
+	broadcaster_id: string;
+	/** The channel’s login name. */
+	broadcaster_login: string;
+	/** The channels’ display name. */
+	broadcaster_name: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

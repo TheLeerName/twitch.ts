@@ -1,4 +1,5 @@
 import * as Main from "../../../..";
+import type { RewardRedemption, Reward } from "./get";
 
 export interface Authorization {
 	/**
@@ -39,45 +40,10 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list contains the single redemption that you updated. */
-	data: [{
-		/** The ID that uniquely identifies the broadcaster. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The ID that uniquely identifies this redemption.. */
-		id: string;
-		/** The ID of the user that redeemed the reward. */
-		user_id: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** The user’s login name. */
-		user_login: string;
-		/** An object that describes the reward that the user redeemed. */
-		reward: {
-			/** The ID that uniquely identifies the reward. */
-			id: string;
-			/** The reward’s title. */
-			title: string;
-			/** The prompt displayed to the viewer if user input is required. */
-			prompt: string;
-			/** **64-bit Integer**. The reward’s cost, in Channel Points. */
-			cost: number;
-		};
-		/** The text that the user entered at the prompt when they redeemed the reward; otherwise, an empty string if user input was not required. */
-		user_input: string;
-		/**
-		 * The state of the redemption. Possible values are:
-		 * - CANCELED
-		 * - FULFILLED
-		 * - UNFULFILLED
-		 */
-		status: "CANCELED" | "FULFILLED" | "UNFULFILLED";
-		/** The date and time of when the reward was redeemed, in RFC3339 format. */
-		redeemed_at: string;
-	}];
+	data: [RewardRedemption];
 }
+
+export { RewardRedemption, Reward };
 
 export type ResponseBodyError = Main.ResponseBodyError;
 

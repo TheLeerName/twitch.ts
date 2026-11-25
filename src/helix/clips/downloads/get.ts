@@ -28,14 +28,16 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** List of clips and their download URLs. */
-	data: {
-		/** An ID that uniquely identifies the clip. */
-		clip_id: string;
-		/** The landscape URL to download the clip. This field is `null` if the URL is not available. */
-		landscape_download_url: string | null;
-		/** The portrait URL to download the clip. This field is `null` if the URL is not available. */
-		portrait_download_url: string | null;
-	}[];
+	data: ClipWithDownloadURL[];
+}
+
+export interface ClipWithDownloadURL {
+	/** An ID that uniquely identifies the clip. */
+	clip_id: string;
+	/** The landscape URL to download the clip. This field is `null` if the URL is not available. */
+	landscape_download_url: string | null;
+	/** The portrait URL to download the clip. This field is `null` if the URL is not available. */
+	portrait_download_url: string | null;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

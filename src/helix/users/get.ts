@@ -66,8 +66,8 @@ export interface User {
 	/**
 	 * The user’s verified email address. The object includes this field only if the user access token includes the **user:read:email** scope.
 
-		* If the request contains more than one user, only the user associated with the access token that provided consent will include an email address — the email address for all other users will be empty.
-		*/
+	 * If the request contains more than one user, only the user associated with the access token that provided consent will include an email address — the email address for all other users will be empty.
+	 */
 	email?: string;
 	/** The UTC date and time that the user’s account was created. The timestamp is in RFC3339 format. */
 	created_at: string;

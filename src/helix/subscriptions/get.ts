@@ -32,37 +32,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of users that subscribe to the broadcaster. The list is empty if the broadcaster has no subscribers. */
-	data: {
-		/** An ID that identifies the broadcaster. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** The ID of the user that gifted the subscription to the user. Is an empty string if `is_gift` is **false**. */
-		gifter_id: string;
-		/** The gifter’s login name. Is an empty string if `is_gift` is **false**. */
-		gifter_login: string;
-		/** The gifter’s display name. Is an empty string if `is_gift` is **false**. */
-		gifter_name: string;
-		/** A Boolean value that determines whether the subscription is a gift subscription. Is **true** if the subscription was gifted. */
-		is_gift: boolean;
-		/** The name of the subscription. */
-		plan_name: string;
-		/**
-		 * The type of subscription. Possible values are:
-		 * - 1000 — Tier 1
-		 * - 2000 — Tier 2
-		 * - 3000 — Tier 3
-		 */
-		tier: "1000" | "2000" | "3000";
-		/** An ID that identifies the subscribing user. */
-		user_id: string;
-		/** The user’s display name. */
-		user_name: string;
-		/** The user’s login name. */
-		user_login: string;
-	}[];
+	data: Subscriber[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next or previous page of results. Use the cursor to set the request’s `after` or `before` query parameter depending on whether you’re paging forwards or backwards. */
@@ -80,6 +50,38 @@ export interface ResponseBody {
 	 * If the `user_id` query parameter is used, this field will be null.
 	 */
 	total: number | null;
+}
+
+export interface Subscriber {
+	/** An ID that identifies the broadcaster. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** The ID of the user that gifted the subscription to the user. Is an empty string if `is_gift` is **false**. */
+	gifter_id: string;
+	/** The gifter’s login name. Is an empty string if `is_gift` is **false**. */
+	gifter_login: string;
+	/** The gifter’s display name. Is an empty string if `is_gift` is **false**. */
+	gifter_name: string;
+	/** A Boolean value that determines whether the subscription is a gift subscription. Is **true** if the subscription was gifted. */
+	is_gift: boolean;
+	/** The name of the subscription. */
+	plan_name: string;
+	/**
+	 * The type of subscription. Possible values are:
+	 * - 1000 — Tier 1
+	 * - 2000 — Tier 2
+	 * - 3000 — Tier 3
+	 */
+	tier: "1000" | "2000" | "3000";
+	/** An ID that identifies the subscribing user. */
+	user_id: string;
+	/** The user’s display name. */
+	user_name: string;
+	/** The user’s login name. */
+	user_login: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

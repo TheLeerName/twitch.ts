@@ -24,32 +24,34 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface ResponseBody {
 	/** The list of teams that the broadcaster is a member of. Returns an empty array if the broadcaster is not a member of a team. */
-	data: {
-		/** An ID that identifies the broadcaster. */
-		broadcaster_id: string;
-		/** The broadcaster’s login name. */
-		broadcaster_login: string;
-		/** The broadcaster’s display name. */
-		broadcaster_name: string;
-		/** A URL to the team’s background image. This field is **null** if the team does not have a background image set. */
-		background_image_url: string | null;
-		/** A URL to the team’s banner. This field is **null** if the team does not have a banner set. */
-		banner: string | null;
-		/** The UTC date and time (in RFC3339 format) of when the team was created. */
-		created_at: string;
-		/** The UTC date and time (in RFC3339 format) of the last time the team was updated. */
-		updated_at: string;
-		/** The team’s description. The description may contain formatting such as Markdown, HTML, newline (\n) characters, etc. */
-		info: string;
-		/** A URL to a thumbnail image of the team’s logo. */
-		thumbnail_url: string;
-		/** The team’s name. */
-		team_name: string;
-		/** The team’s display name. */
-		team_display_name: string;
-		/** An ID that identifies the team. */
-		id: string;
-	}[];
+	data: [];
+}
+
+export interface Team {
+	/** An ID that identifies the broadcaster. */
+	broadcaster_id: string;
+	/** The broadcaster’s login name. */
+	broadcaster_login: string;
+	/** The broadcaster’s display name. */
+	broadcaster_name: string;
+	/** A URL to the team’s background image. This field is **null** if the team does not have a background image set. */
+	background_image_url: string | null;
+	/** A URL to the team’s banner. This field is **null** if the team does not have a banner set. */
+	banner: string | null;
+	/** The UTC date and time (in RFC3339 format) of when the team was created. */
+	created_at: string;
+	/** The UTC date and time (in RFC3339 format) of the last time the team was updated. */
+	updated_at: string;
+	/** The team’s description. The description may contain formatting such as Markdown, HTML, newline (\n) characters, etc. */
+	info: string;
+	/** A URL to a thumbnail image of the team’s logo. */
+	thumbnail_url: string;
+	/** The team’s name. */
+	team_name: string;
+	/** The team’s display name. */
+	team_display_name: string;
+	/** An ID that identifies the team. */
+	id: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;
