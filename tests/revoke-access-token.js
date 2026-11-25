@@ -1,10 +1,8 @@
 // @ts-check
 
-const { getEnvVariables, Counter } = require(".");
+const { setupRetryAxios, getEnvVariables, Counter } = require(".");
 const Twitch = require("../dist");
 const readline = require("readline/promises");
-const axios = require("axios");
-const axiosRetry = require("axios-retry");
 
 /**
  * 
@@ -41,7 +39,7 @@ module.exports = {
 };
 
 if (process.argv[1] === __filename) {
-	axiosRetry.default(axios, {retryDelay: axiosRetry.exponentialDelay});
+	setupRetryAxios();
 	const env = getEnvVariables();
 	main(env.CLIENT_ID, process.argv[2]).catch(console.error);
 }

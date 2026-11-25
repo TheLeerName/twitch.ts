@@ -2,10 +2,8 @@
 // Getting app access token via Client credentials grant flow
 // https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/#client-credentials-grant-flow
 
-const { getEnvVariables, Counter } = require(".");
+const { setupRetryAxios, getEnvVariables, Counter } = require(".");
 const Twitch = require("../dist");
-const axios = require("axios");
-const axiosRetry = require("axios-retry");
 
 /**
  * 
@@ -33,7 +31,7 @@ module.exports = {
 };
 
 if (process.argv[1] === __filename) {
-	axiosRetry.default(axios, {retryDelay: axiosRetry.exponentialDelay});
+	setupRetryAxios();
 	const env = getEnvVariables();
 	main(env.CLIENT_ID, env.CLIENT_SECRET).catch(console.error);
 }

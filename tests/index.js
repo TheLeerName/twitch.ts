@@ -3,9 +3,17 @@
 const dotenv = require("dotenv");
 const readline = require("readline/promises");
 const { z } = require("zod");
-const axios = require("axios");
-const axiosRetry = require("axios-retry");
+const rax = require("retry-axios");
 const Twitch = require("../dist");
+
+function setupRetryAxios() {
+	Twitch.axiosInstance.defaults.raxConfig = {
+		backoffType: 'exponential',
+		maxRetryDelay: 5000,
+		retry: 10,
+	};
+	rax.attach(Twitch.axiosInstance);
+}
 
 function getEnvVariables() {
 	const envSchema = z.object({
@@ -106,13 +114,14 @@ async function main(env) {
 }
 
 module.exports = {
+	setupRetryAxios,
 	options,
 	getEnvVariables,
 	Counter,
 };
 
 if (process.argv[1] === __filename) {
-	axiosRetry.default(axios, {retryDelay: axiosRetry.exponentialDelay});
+	setupRetryAxios();
 	const env = getEnvVariables();
 	main(env).catch(console.error);
 }

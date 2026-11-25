@@ -34,12 +34,14 @@ export interface ResponseBodyError extends Pick<axios.AxiosResponse, "headers" |
 	message: string;
 }
 
+export const axiosInstance = axios.create();
+
 export type Response<TData, TError extends ResponseBodyError> = 
 | (TData & {ok: true; status: number; headers: axios.AxiosResponse["headers"];})
 | (TError & {ok: false;});
 export async function axiosRequest<TData, TError extends ResponseBodyError>(config: AxiosRequestConfig): Promise<Response<TData, TError>> {
 	try {
-		const response = await axios<TData>(config);
+		const response = await axiosInstance<TData>(config);
 		return {ok: true, status: response.status, headers: response.headers, ...response.data};
 	}
 	catch(error) {

@@ -1,10 +1,10 @@
 # twitch.ts
 - contains every endpoint of Twitch Helix and EventSub API (with comments and types of response)
-- using axios to do http requests, it is recommended to use axios-retry to retry connection when no internet
-- using ReconnectingWebSocket to do WebSocket connections
+- using [axios](https://github.com/axios/axios) to do http requests, also library supports [retry-axios](https://github.com/JustinBeckwith/retry-axios), check examples for implementing this
+- using [ReconnectingWebSocket](https://github.com/joewalnes/reconnecting-websocket) to do WebSocket connections
 
 ## Install
-- `npm i --allow-git=all github:TheLeerName/twitch.ts#v2.0.7`
+- `npm i --allow-git=all github:TheLeerName/twitch.ts#v2.0.8`
 
 ## Examples
 - Getting data of current livestream on ironmouse channel
@@ -67,6 +67,18 @@ ws.on("channel.chat.message", message => {
 	// here we are getting messages
 	console.log(`${event.chatter_user_name}: ${event.message.text}`);
 });
+```
+- Using [retry-axios](https://github.com/JustinBeckwith/retry-axios) library for retrying connection
+```js
+import * as Twitch from "twitch.ts";
+import * as rax from "retry-axios";
+
+Twitch.axiosInstance.defaults.raxConfig = {
+	backoffType: 'exponential',
+	maxRetryDelay: 5000,
+	retry: 10,
+};
+rax.attach(Twitch.axiosInstance);
 ```
 
 ## [Tests](tests.md)
