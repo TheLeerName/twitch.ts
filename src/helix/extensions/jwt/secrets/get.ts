@@ -32,7 +32,7 @@ export interface Secrets {
 	format_version: number;
 	/** The list of secrets. */
 	secrets: {
-		/** The raw secret that you use with JWT encoding. */
+		/** The secret, base64-encoded. Decode it to get the key that you use to sign and verify JWTs. */
 		content: string;
 		/** The UTC date and time (in RFC3339 format) that you may begin using this secret to sign a JWT. */
 		active_at: string;
@@ -70,6 +70,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 400 Bad Request|The `extension_id` query parameter is required.
  * 401 Unauthorized|The Authorization header is required and must specify a JWT token.
  * ㅤ|The JWT token is not valid.
+ * ㅤ|The `user_id` field in the JWT must contain the ID of the user that owns the extension.
  * ㅤ|The Client-Id header is required.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

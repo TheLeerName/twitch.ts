@@ -66,10 +66,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `to_broadcaster_id` query parameter is required.
  * ㅤ|The ID in the `to_broadcaster_id` query parameter is not valid.
  * ㅤ|The broadcaster may not give themselves a Shoutout.
- * ㅤ|The broadcaster is not streaming live or does not have one or more viewers.
+ * ㅤ|The broadcaster is not streaming live.
  * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:manage:shoutouts** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:shoutouts** and **user:bot** scopes.
+ * ㅤ|If you use an app access token, the user in `from_broadcaster_id` must have authorized your app with the **channel:bot** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user in `moderator_id` is not one of the broadcaster's moderators.

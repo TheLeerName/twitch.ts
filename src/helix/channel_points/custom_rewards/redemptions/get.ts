@@ -26,11 +26,11 @@ export interface RequestQueryParameters {
 	 * - FULFILLED
 	 * - UNFULFILLED
 
-	 * **NOTE:** This field is required only if you don’t specify the `id` query parameter.
+	 * **NOTE:** This field is required only if you don’t specify the `id` query parameter, if you specify `id`, it's ignored.
 
 	 * **NOTE:** Canceled and fulfilled redemptions are returned for only a few days after they’re canceled or fulfilled.
 	 */
-	status: "CANCELED" | "FULFILLED" | "UNFULFILLED";
+	status?: "CANCELED" | "FULFILLED" | "UNFULFILLED";
 	/**
 	 * A list of IDs to filter the redemptions by. You may specify a maximum of 50 IDs.
 
@@ -141,8 +141,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `status` query parameter is required if you didn't specify the `id` query parameter.
  * ㅤ|The value in the `status` query parameter is not valid.
  * ㅤ|The value in the `sort` query parameter is not valid.
+ * ㅤ|The value in the `first` query parameter is greater than 50.
+ * ㅤ|The request exceeds the maximum number of `id` query parameters that you may specify.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The Authorization header is required and must specify a user access token.
- * ㅤ|The user access token must include the **channel:read:redemptions** scope.
+ * ㅤ|The user access token must include the **channel:read:redemptions** or **channel:manage:redemptions** scope.
+ * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|The ID in the Client-Id header must match the client ID used to create the custom reward.

@@ -39,8 +39,8 @@ export interface Goal {
 	/**
 	 * The type of goal. Possible values are: 
 	 * - follower — The goal is to increase followers.
-	 * - subscription — The goal is to increase subscriptions. This type shows the net increase or decrease in tier points associated with the subscriptions.
-	 * - subscription_count — The goal is to increase subscriptions. This type shows the net increase or decrease in the number of subscriptions.
+	 * - subscription — The goal is to increase subscriptions. This type shows the broadcaster's total tier points from subscriptions, which increase and decrease as users subscribe and unsubscribe.
+	 * - subscription_count — The goal is to increase subscriptions. This type shows the broadcaster's total number of subscriptions, which increases and decreases as users subscribe and unsubscribe.
 	 * - new_subscription — The goal is to increase subscriptions. This type shows only the net increase in tier points associated with the subscriptions (it does not account for users that unsubscribed since the goal started).
 	 * - new_subscription_count — The goal is to increase subscriptions. This type shows only the net increase in the number of subscriptions (it does not account for users that unsubscribed since the goal started).
 	 * - new_bit — The goal is to increase the amount of Bits used on the channel.
@@ -95,6 +95,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the broadcaster’s goals.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The ID in the broadcaster_id query parameter is not valid.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:read:goals** scope.
  * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.

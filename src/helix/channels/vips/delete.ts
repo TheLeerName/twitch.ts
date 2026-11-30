@@ -62,9 +62,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the `broadcaster_id` query parameter must match the user ID in the access token, unless the user ID in the access token is removing themselves as a VIP.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.
- * 403 Forbidden|The user in `broadcaster_id` doesn't have permission to remove the user's VIP status.
  * 404 Not Found|The ID in `broadcaster_id` was not found.
- * ㅤ|The ID in `user_id` was not found.
  * 422 Unprocessable Entity|The user in `user_id` is not a VIP in the broadcaster's channel.
  * 429 Too Many Requests|The broadcaster exceeded the number of VIPs that they may remove within a 10-second window. See Rate Limits for this endpoint above.
  */

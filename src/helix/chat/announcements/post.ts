@@ -85,19 +85,21 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ### Response Codes
  * Code|Description
  * -|-
- * 204 No Content|Successfully sent the announcement.
+ * 204 No Content|Twitch accepted the announcement, though it may still be dropped before it appears in chat (for example, if AutoMod blocks it).
  * 400 Bad Request|The `message` field in the request's body is required.
  * ㅤ|The `message` field may not contain an empty string.
  * ㅤ|The string in the `message` field failed review.
  * ㅤ|The specified color is not valid.
  * ㅤ|Cannot set `for_source_only` if User Access Token is used.
  * 401 Unauthorized|The Authorization header is required and must contain an access token.
+ * ㅤ|The ID in `moderator_id` must match the user ID in the user access token.
  * ㅤ|The user access token is missing the **moderator:manage:announcements** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.
  * ㅤ|The sender must have authorized the app with the **moderator:manage:announcements** and **user:bot** scopes.
  * ㅤ|The broadcaster must have authorized the app with the **channel:bot** scope.
- * 429 Too Many Requests|The sender has exceeded the number of announcements they may send to this **broadcaster_id** within a given window.
+ * 403 Forbidden|The user in `moderator_id` does not have permission to send announcements in the broadcaster's chat room.
+ * 429 Too Many Requests|The broadcaster's chat room exceeded the number of announcements it may receive within a given window, no matter who sent them.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

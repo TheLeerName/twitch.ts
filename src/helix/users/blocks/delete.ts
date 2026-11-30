@@ -49,8 +49,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 204 No Content|Successfully removed the block.
  * 400 Bad Request|The `target_user_id` query parameter is required.
+ * ㅤ|The ID in `target_user_id` cannot be the same as the user ID in the access token.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
- * ㅤ|The user access token must include the **user:read:blocked_users** scope.
+ * ㅤ|The user access token must include the **user:manage:blocked_users** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID specified in the Client-Id header does not match the client ID specified in the access token.
  */

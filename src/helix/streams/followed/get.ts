@@ -28,7 +28,7 @@ export interface RequestQueryParameters {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
 export interface ResponseBody {
-	/** The list of live streams of broadcasters that the specified user follows. The list is in descending order by the number of viewers watching the stream. Because viewers come and go during a stream, it’s possible to find duplicate or missing streams in the list as you page through the results. The list is empty if none of the followed broadcasters are streaming live. */
+	/** The list of live streams of broadcasters that the specified user follows. The list is in descending order by the number of viewers watching the stream. Because viewers come and go during a stream, it's possible to find duplicate or missing streams in the list as you page through the results. The list is empty if none of the followed broadcasters are streaming live. If the user follows more than 2,000 broadcasters, the list includes only streams from the first 2,000 broadcasters that the user followed. */
 	data: Stream[];
 	/** The information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
@@ -66,6 +66,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the list of broadcasters that the user follows and that are streaming live.
  * 400 Bad Request|The `user_id` query parameter is required.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The ID in `user_id` must match the user ID found in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **user:read:follows** scope.

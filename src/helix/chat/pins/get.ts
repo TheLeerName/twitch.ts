@@ -94,8 +94,11 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved pinned message(s).
  * 400 Bad Request|A required query parameter is missing.
  * 401 Unauthorized|The Authorization header is required and must specify a user access token or app access token.
- * ㅤ|The access token must include the **moderator:manage:chat_messages** or **moderator:read:chat_messages** scope.
- * 403 Forbidden|The user does not have permission to moderate the broadcaster’s chat room.
+ * ㅤ|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **moderator:manage:chat_messages** or **moderator:read:chat_messages** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **user:bot** scope and either the **moderator:manage:chat_messages** or **moderator:read:chat_messages** scope.
+ * ㅤ|If you use an app access token, the user in `broadcaster_id` must have authorized your app with the **channel:bot** scope.
+ * 403 Forbidden|The user in `moderator_id` doesn't have permission to pin messages in the broadcaster's chat room.
  * 500 Internal Server Error|An unexpected error occurred.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

@@ -81,7 +81,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Description
  * -|-
  * 200 OK|Successfully requested the updates. Check the response to determine which updates succeeded.
- * 400 Bad Request|The value in the `fulfillment_status` field is not valid.
+ * 400 Bad Request|The `entitlement_ids` field is required and can only contain a maximum of 100 IDs.
+ * ㅤ|The value in the `fulfillment_status` field is not valid.
  * ㅤ|The client in the access token is not associated with a known organization.
  * ㅤ|The owner of the client in the access token is not a member of the organization.
  * 401 Unauthorized|The Authorization header is required and must specify an app access token or user access token.

@@ -116,11 +116,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * ㅤ|The ID in the `id` query parameter is not valid.
  * ㅤ|The format of the date and time in the `start_time` query parameter is not valid.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The Authorization header is required and must specify a valid app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the access token.
- * 403 Forbidden|Only partners and affiliates may add non-recurring broadcast segments.
  * 404 Not Found|The broadcaster has not created a streaming schedule.
+ * ㅤ|The broadcaster's streaming schedule doesn't contain any broadcast segments.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

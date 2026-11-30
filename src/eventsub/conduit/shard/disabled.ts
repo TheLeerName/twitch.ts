@@ -2,10 +2,16 @@ import * as Main from "../../..";
 
 /**
  * ## [conduit.shard.disabled](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#conduitsharddisabled)
- * Sends a notification when EventSub disables a shard due to the status of the underlying transport changing.
+ * Sends a notification when a conduit shard that was enabled changes to any other status, for example when the shard's WebSocket session disconnects or its webhook callback fails too many notifications.
+
+ * You also will receive it when using {@link Main.Helix.UpdateConduitShards | Update Conduit Shards} to assign a webhook to an enabled shard. In this case, the shard's status will become **webhook_callback_verification_pending**, and no further notification is sent if the callback then fails verification.
+
+ * This event is not received for shards that weren't enabled (for example, a newly assigned webhook that fails callback verification), or for shards removed because you reduced the conduit's shard count or deleted the conduit.
+
+ * **NOTE:** You can't create this subscription with the WebSocket transport.
 
  * ### Authorization
- * App access token where the client ID matches the client ID in the condition. If `conduit_id` is specified, the client must be the owner of the conduit.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The Client ID in the token must match the `client_id` specified in the condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "conduit.shard.disabled";
@@ -26,10 +32,16 @@ export interface Condition {
 
 /**
  * ## [conduit.shard.disabled](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#conduitsharddisabled)
- * Sends a notification when EventSub disables a shard due to the status of the underlying transport changing.
+ * Sends a notification when a conduit shard that was enabled changes to any other status, for example when the shard's WebSocket session disconnects or its webhook callback fails too many notifications.
+
+ * You also will receive it when using {@link Main.Helix.UpdateConduitShards | Update Conduit Shards} to assign a webhook to an enabled shard. In this case, the shard's status will become **webhook_callback_verification_pending**, and no further notification is sent if the callback then fails verification.
+
+ * This event is not received for shards that weren't enabled (for example, a newly assigned webhook that fails callback verification), or for shards removed because you reduced the conduit's shard count or deleted the conduit.
+
+ * **NOTE:** You can't create this subscription with the WebSocket transport.
 
  * ### Authorization
- * App access token where the client ID matches the client ID in the condition. If `conduit_id` is specified, the client must be the owner of the conduit.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The Client ID in the token must match the `client_id` specified in the condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

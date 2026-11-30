@@ -9,7 +9,9 @@ import * as Main from "../../..";
  * To get donation information, subscribe to the {@link Main.EventSub.ChannelCharityCampaignDonate | channel.charity_campaign.donate} event.
 
  * ### Authorization
- * Requires the `channel:read:charity` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:charity` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:charity` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.charity_campaign.progress";
@@ -35,7 +37,9 @@ export interface Condition {
  * To get donation information, subscribe to the {@link Main.EventSub.ChannelCharityCampaignDonate | channel.charity_campaign.donate} event.
 
  * ### Authorization
- * Requires the `channel:read:charity` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:charity` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:charity` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -55,11 +59,11 @@ export interface PayloadEvent {
 	/** An ID that identifies the charity campaign. */
 	id: string;
 	/** An ID that identifies the broadcaster that’s running the campaign. */
-	broadcaster_id: string;
+	broadcaster_user_id: string;
 	/** The broadcaster’s login name. */
-	broadcaster_login: string;
+	broadcaster_user_login: string;
 	/** The broadcaster’s display name. */
-	broadcaster_name: string;
+	broadcaster_user_name: string;
 	/** The charity’s name. */
 	charity_name: string;
 	/** A description of the charity. */

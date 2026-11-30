@@ -63,9 +63,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `user_id` field is required.
  * ㅤ|The `msg_id` field is required.
  * ㅤ|The `action` field is required.
+ * ㅤ|The message was already allowed or denied, or it can't be allowed (for example, because it expired).
+ * ㅤ|The message's status was changed by another request at the same time.
  * 401 Unauthorized|The ID in `user_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:manage:automod** scope.
+ * ㅤ|If you use an app access token, the user in `user_id` must have authorized your app with the **moderator:manage:automod** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user in `user_id` is not one of the broadcaster's moderators.

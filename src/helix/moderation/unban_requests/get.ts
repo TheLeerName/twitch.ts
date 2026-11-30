@@ -134,6 +134,10 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * ㅤ|The `moderator_id` query parameter is required.
  * ㅤ|The ID in the `moderator_id` query parameter is not valid.
+ * ㅤ|The ID in the `user_id` query parameter is not valid.
+ * ㅤ|The `status` query parameter is required.
+ * ㅤ|The value in the `status` query parameter is not valid.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
  * ㅤ|The pagination cursor is not valid.
  * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.

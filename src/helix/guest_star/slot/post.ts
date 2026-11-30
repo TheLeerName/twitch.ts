@@ -65,10 +65,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|Missing `guest_id` 
  * ㅤ|Missing or invalid `session_id` 
  * ㅤ|Missing or invalid `slot_id`
- * 401 Unauthorized|`moderator_id` is not a guest star moderator
- * 403 Forbidden|Cannot assign host slot 
- * ㅤ|Guest not invited to session 
- * ㅤ|Guest already assigned to slot 
+ * 401 Unauthorized|The ID in moderator_id must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:manage:guest_star** scope if it doesn't.
+ * ㅤ|`moderator_id` is not a guest star moderator
+ * ㅤ|Cannot assign host slot
+ * 403 Forbidden|Guest not invited to session
+ * ㅤ|Guest already assigned to slot
  * ㅤ|Guest is not ready to join
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {

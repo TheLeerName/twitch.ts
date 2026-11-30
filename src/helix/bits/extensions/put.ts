@@ -84,13 +84,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The value in the `sku` field is not valid. The SKU may contain only alphanumeric characters, dashes (-), underscores (_), and periods (.).
  * ㅤ|The `cost` object's `amount` field is required.
  * ㅤ|The value in the `cost` object's `amount` field is not valid.
- * ㅤ|The <cost>cost</cost> object's `type` field is required.
+ * ㅤ|The `cost` object's `type` field is required.
  * ㅤ|The value in the `cost` object's `type` field is not valid.
  * ㅤ|The `display_name` field is required.
+ * ㅤ|The value in the `display_name` field is not valid. The name must be valid UTF-8 and may contain a maximum of 255 bytes.
+ * ㅤ|The value in the `expiration` field is not valid. The date and time must be in RFC3339 format.
  * ㅤ|The ID in the Client-Id header must belong to the extension.
  * 401 Unauthorized|The Authorization header is required and must specify an app access token; you may not specify a user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
+ * 429 Too Many Requests|The extension already has the maximum amount of products. You may update the existing products, but you may not add new ones.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

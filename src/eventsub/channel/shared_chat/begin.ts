@@ -2,7 +2,7 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.shared_chat.begin](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelshared_chatbegin)
- * Sends a notification when a channel becomes active in an active shared chat session.
+ * Sends a notification when the channel in the subscription condition becomes active in an active shared chat session: when the session it hosts starts, or when it joins a session, including the join that starts the session. Channels that are already active in the session aren't notified when another channel joins; they receive a {@link Main.EventSub.ChannelSharedChatUpdate | channel.shared_chat.update} notification instead.
 
  * ### Authorization
  * No authorization required.
@@ -24,7 +24,7 @@ export interface Condition {
 
 /**
  * ## [channel.shared_chat.begin](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelshared_chatbegin)
- * Sends a notification when a channel becomes active in an active shared chat session.
+ * Sends a notification when the channel in the subscription condition becomes active in an active shared chat session: when the session it hosts starts, or when it joins a session, including the join that starts the session. Channels that are already active in the session aren't notified when another channel joins; they receive a {@link Main.EventSub.ChannelSharedChatUpdate | channel.shared_chat.update} notification instead.
 
  * ### Authorization
  * No authorization required.

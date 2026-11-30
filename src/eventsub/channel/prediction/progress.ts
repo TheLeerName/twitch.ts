@@ -1,12 +1,13 @@
 import * as Main from "../../..";
-import { OutcomeWithoutPredictions } from "./begin";
 
 /**
  * ## [channel.prediction.progress](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelpredictionprogress)
  * Sends a notification when users participate in a Prediction on the specified channel.
 
  * ### Authorization
- * Must have `channel:read:predictions` or `channel:manage:predictions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:predictions` or `channel:manage:predictions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:predictions` or `channel:manage:predictions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.prediction.progress";
@@ -28,7 +29,9 @@ export interface Condition {
  * Sends a notification when users participate in a Prediction on the specified channel.
 
  * ### Authorization
- * Must have `channel:read:predictions` or `channel:manage:predictions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:predictions` or `channel:manage:predictions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:predictions` or `channel:manage:predictions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -64,12 +67,18 @@ export interface PayloadEvent {
 }
 
 /** An outcome object for a particular Channel Points Prediction. Each Prediction’s event payload includes an outcomes array. The outcomes array contains an object that describes each outcome and, if applicable, the number of users who selected that outcome, the number of Channel Points for that outcome, and an array of {@link TopPredictor}. */
-export interface Outcome extends OutcomeWithoutPredictions {
-	/** **Integer**. The number of users who used Channel Points on this outcome. */
+export interface Outcome {
+	/** The outcome ID. */
+	id: string;
+	/** The outcome title. */
+	title: string;
+	/** The color for the outcome. Valid values are `blue` and `pink`. If the Prediction has two outcomes, one is `blue` and the other is `pink`. If it has more than two outcomes, all of them are `blue`. */
+	color: "pink" | "blue";
+	/** **Integer**. The number of users who chose this outcome. This includes viewers who took part without spending Channel Points, which happens where Channel Points can't be used on Predictions. */
 	users: number;
 	/** **Integer**. The total number of Channel Points used on this outcome. */
 	channel_points: number;
-	/** An array of users who used the most Channel Points on this outcome. */
+	/** An array of the users who used the most Channel Points on this outcome, highest first. A viewer who took part without spending Channel Points can appear with a `channel_points_used` of **0**. */
 	top_predictors: TopPredictor[];
 }
 

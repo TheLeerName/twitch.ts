@@ -66,8 +66,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ### Response Codes
  * Code|Description
  * -|-
- * 200 OK|Successfully retrieved the shared chat session. Returns an empty array if the broadcaster_id in the request isn’t in a shared chat session.
+ * 200 OK|Successfully retrieved the shared chat session. Returns an empty array if the `broadcaster_id` in the request isn’t in a shared chat session.
  * 400 Bad Request|The ID in the `broadcaster_id` query parameter is not valid.
+ * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * 401 Unauthorized|The OAuth token is not valid.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * 500 Internal Error|Internal Server Error.

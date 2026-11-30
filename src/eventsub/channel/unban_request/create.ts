@@ -5,7 +5,9 @@ import * as Main from "../../..";
  * Sends a notification when a user creates an unban request.
 
  * ### Authorization
- * Must have `moderator:read:unban_requests` or `moderator:manage:unban_requests` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:unban_requests` or `moderator:manage:unban_requests` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:unban_requests` or `moderator:manage:unban_requests` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.unban_request.create";
@@ -29,7 +31,9 @@ export interface Condition {
  * Sends a notification when a user creates an unban request.
 
  * ### Authorization
- * Must have `moderator:read:unban_requests` or `moderator:manage:unban_requests` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:unban_requests` or `moderator:manage:unban_requests` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:unban_requests` or `moderator:manage:unban_requests` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

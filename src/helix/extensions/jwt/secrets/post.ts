@@ -63,6 +63,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The delay specified in the `delay` query parameter is too short.
  * 401 Unauthorized|The Authorization header is required and must specify a JWT token.
  * ㅤ|The JWT token is not valid.
+ * ㅤ|The `user_id` field in the JWT must contain the ID of the user that owns the extension.
  * ㅤ|The Client-Id header is required.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

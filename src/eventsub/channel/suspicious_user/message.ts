@@ -3,14 +3,12 @@ import { MessageFragment } from "../chat/message";
 
 /**
  * ## [channel.suspicious_user.message](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsuspicious_usermessage)
- * Sends a notification when a chat message has been sent from a suspicious user.
+ * Sends a notification when a suspicious user sends a chat message in the broadcaster's channel. Only users whose status is **active_monitoring** or **restricted** trigger the notification. The notification is sent even when the message doesn't appear in chat: a **restricted** user's messages are withheld from chat, and AutoMod may hold the message for review. In a shared chat session, the notification is sent only for the channel where the user sent the message. If AutoMod holds the message and a moderator allows it, you may receive a second notification for the allowed message, with a different `message_id`.
 
  * ### Authorization
- * Requires the `moderator:read:suspicious_users` scope.
-
- * If you use webhooks, the user in `moderator_user_id` must have granted your app (client ID) one of the above permissions prior to your app subscribing to this subscription type.
-
- * If you use WebSockets, the ID in `moderator_user_id` must match the user ID in the user access token.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:suspicious_users` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:suspicious_users` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.suspicious_user.message";
@@ -31,14 +29,12 @@ export interface Condition {
 
 /**
  * ## [channel.suspicious_user.message](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsuspicious_usermessage)
- * Sends a notification when a chat message has been sent from a suspicious user.
+ * Sends a notification when a suspicious user sends a chat message in the broadcaster's channel. Only users whose status is **active_monitoring** or **restricted** trigger the notification. The notification is sent even when the message doesn't appear in chat: a **restricted** user's messages are withheld from chat, and AutoMod may hold the message for review. In a shared chat session, the notification is sent only for the channel where the user sent the message. If AutoMod holds the message and a moderator allows it, you may receive a second notification for the allowed message, with a different `message_id`.
 
  * ### Authorization
- * Requires the `moderator:read:suspicious_users` scope.
-
- * If you use webhooks, the user in `moderator_user_id` must have granted your app (client ID) one of the above permissions prior to your app subscribing to this subscription type.
-
- * If you use WebSockets, the ID in `moderator_user_id` must match the user ID in the user access token.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:suspicious_users` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:suspicious_users` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -67,8 +63,8 @@ export interface PayloadEvent {
 	user_name: string;
 	/** The user login of the user that sent the message. */
 	user_login: string;
-	/** The status set for the suspicious user. Can be the following: `none`, `active_monitoring`, or `restricted`. */
-	low_trust_status: "none" | "active_monitoring" | "restricted";
+	/** The status set for the suspicious user. Can be the following: `active_monitoring`, or `restricted`. */
+	low_trust_status: "active_monitoring" | "restricted";
 	/** A list of channel IDs where the suspicious user is also banned. */
 	shared_ban_channel_ids: string[];
 	/** User types (if any) that apply to the suspicious user, can be `manually_added`, `ban_evader`, or `banned_in_shared_channel`. */

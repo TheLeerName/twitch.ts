@@ -69,7 +69,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 400 Bad Request|Request is malformed - invalid parameters or missing parameters.
  * 401 Unauthorized|The access token is not valid.
  * ㅤ|Authorization header is required and must specify an app access token.
- * 403 Forbidden|The client-id in the header must match the client ID in the access token.
+ * ㅤ|The ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 500 Internal Error|Internal Server Error.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

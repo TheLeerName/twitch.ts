@@ -4,12 +4,12 @@ import { TextBoundary } from "./hold";
 
 /**
  * ## [automod.message.update V2](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#automodmessageupdate-v2)
- * Sends notification when a message in the automod queue has its status changed. Only public blocked terms trigger notifications, not private ones.
+ * Sends a notification when the broadcaster or a moderator approves or denies a message that AutoMod held for review. No notification is sent when a held message expires. A message can still be denied after it expires, and that sends a notification with `status` set to **denied**. Messages that match any of the channel's private blocked terms or blocked links don't trigger a notification, even if they also match public ones.
 
  * ### Authorization
- * Requires a user access token that includes the `moderator:manage:automod` scope. The ID in the `moderator_user_id` condition parameter must match the user ID in the access token. If app access token used, then additionally requires the `moderator:manage:automod` scope for the moderator.
-
- * The moderator must be a moderator or broadcaster for the specified broadcaster.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:manage:automod` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:manage:automod` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "automod.message.update";
@@ -30,12 +30,12 @@ export interface Condition {
 
 /**
  * ## [automod.message.update V2](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#automodmessageupdate-v2)
- * Sends notification when a message in the automod queue has its status changed. Only public blocked terms trigger notifications, not private ones.
+ * Sends a notification when the broadcaster or a moderator approves or denies a message that AutoMod held for review. No notification is sent when a held message expires. A message can still be denied after it expires, and that sends a notification with `status` set to **denied**. Messages that match any of the channel's private blocked terms or blocked links don't trigger a notification, even if they also match public ones.
 
  * ### Authorization
- * Requires a user access token that includes the `moderator:manage:automod` scope. The ID in the `moderator_user_id` condition parameter must match the user ID in the access token. If app access token used, then additionally requires the `moderator:manage:automod` scope for the moderator.
-
- * The moderator must be a moderator or broadcaster for the specified broadcaster.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:manage:automod` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:manage:automod` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -51,7 +51,7 @@ export type Metadata = Main.EventSub.MetadataWithSubscription<"notification", Pa
 
 export type Payload = Main.EventSub.Payload<Main.EventSub.PayloadSubscription<RequestBody>, PayloadEvent>;
 export type PayloadSubscription = Main.EventSub.PayloadSubscription<RequestBody>;
-export type PayloadEvent = PayloadEventAutomod | PayloadEventBlockedTermOrLink;
+export type PayloadEvent = PayloadEventAutomod | PayloadEventBlockedTermOrLink | PayloadEventUnknown;
 /** Used only for extending by interfaces. */
 export interface _PayloadEvent {
 	/** The ID of the broadcaster specified in the request. */
@@ -82,10 +82,10 @@ export interface _PayloadEvent {
 		fragments: MessageFragment[];
 	};
 	/** The message’s status. */
-	status: "Approved" | "Denied" | "Expired";
+	status: "approved" | "denied" | "expired";
 	/** The timestamp of when automod saved the message. */
 	held_at: string;
-	/** The reason why the message was caught. */
+	/** The reason why the message was caught. `unknown` - AutoMod held the message for a reason that isn't listed here. */
 	reason: string;
 }
 export interface PayloadEventAutomod extends _PayloadEvent {
@@ -94,7 +94,7 @@ export interface PayloadEventAutomod extends _PayloadEvent {
 	automod: {
 		/** The category of the caught message. */
 		category: string;
-		/** **Integer**. The level of severity (1-4). */
+		/** **Integer**. The level of severity, from 1 to 4, where 1 is the most severe. AutoMod holds a message when its level is at or below the channel's AutoMod level for that category. Is 0 if AutoMod couldn't determine the category. */
 		level: 1 | 2 | 3 | 4;
 		/** The bounds of the text that caused the message to be caught. */
 		boundaries: TextBoundary[];
@@ -118,4 +118,8 @@ export interface PayloadEventBlockedTermOrLink extends _PayloadEvent {
 			owner_broadcaster_user_name: string;
 		}[];
 	};
+}
+export interface PayloadEventUnknown extends _PayloadEvent {
+	/** AutoMod held the message for a reason that isn't listed here. */
+	reason: "unknown";
 }

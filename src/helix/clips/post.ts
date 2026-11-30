@@ -77,7 +77,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 202 Accepted|Successfully started the clip process.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
- * ㅤ|The ID in the `broadcaster_id` query parameter was not found.
  * ㅤ|The category is not clippable.
  * ㅤ|The title did not pass AutoMod checks.
  * 401 Unauthorized|The Authorization header is required and must specify user access token.
@@ -87,7 +86,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 403 Forbidden|The broadcaster has restricted the ability to capture clips to followers and/or subscribers only.
  * ㅤ|The specified broadcaster has not enabled clips on their channel.
  * ㅤ|The user is banned or timed out from the broadcaster’s channel.
- * 404 Not Found|The broadcaster in the `broadcaster_id` query parameter must be broadcasting live.
+ * 404 Not Found|The broadcaster in the `broadcaster_id` query parameter must be broadcasting live. This error is also returned if `broadcaster_id` doesn't identify an existing broadcaster.
+ * ㅤ|The broadcaster is banned.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

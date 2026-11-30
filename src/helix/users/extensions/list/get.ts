@@ -8,7 +8,7 @@ export interface Authorization {
 	 */
 	client_id: string;
 	/**
-	 * An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes scopes `user:read:broadcast` or `user:edit:broadcast`. It must belong to [developer app](https://dev.twitch.tv/docs/authentication/register-app/) specified in {@link client_id}. To include inactive extensions, you must include the `user:edit:broadcast` scope.
+	 * An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes scopes `user:read:broadcast` or `user:edit:broadcast` or `channel:manage:extensions`. It must belong to [developer app](https://dev.twitch.tv/docs/authentication/register-app/) specified in {@link client_id}. To include inactive extensions, you must include the `user:edit:broadcast` scope.
 
 	 * For example: `"cfabdegwdoklmawdzdo98xt2fo512y"`
 	 */
@@ -63,7 +63,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the user's installed extensions.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
- * ㅤ|The user access token must include the **user:read:broadcast** scope.
+ * ㅤ|The user access token must include the `user:read:broadcast` or `user:edit:broadcast` or `channel:manage:extensions` scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID specified in the Client-Id header does not match the client ID specified in the access token.
  */

@@ -2,10 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.goal.end](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelgoalend)
- * Notifies the subscriber when the specified broadcaster ends a goal.
+ * Notifies the subscriber when the specified broadcaster, or one of the broadcaster's editors, ends a goal.
 
  * ### Authorization
- * Requires a user OAuth access token with scope set to `channel:read:goals`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:goals` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:goals` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.goal.end";
@@ -24,10 +26,12 @@ export interface Condition {
 
 /**
  * ## [channel.goal.end](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelgoalend)
- * Notifies the subscriber when the specified broadcaster ends a goal.
+ * Notifies the subscriber when the specified broadcaster, or one of the broadcaster's editors, ends a goal.
 
  * ### Authorization
- * Requires a user OAuth access token with scope set to `channel:read:goals`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:goals` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:goals` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

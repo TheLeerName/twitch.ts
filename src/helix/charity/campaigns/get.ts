@@ -92,13 +92,11 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved information about the broadcaster’s active charity campaign.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
- * ㅤ|The `broadcaster_id` query parameter is not valid.
  * 401 Unauthorized|The ID in the `broadcaster_id` query parameter must match the user ID in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:read:charity** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header must match the client ID specified in the access token.
- * 403 Forbidden|The broadcaster is not a partner or affiliate.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

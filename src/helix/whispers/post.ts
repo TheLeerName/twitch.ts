@@ -74,8 +74,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 204 No Content|Successfully sent the whisper message or the message was silently dropped.
  * 400 Bad Request|The ID in the `from_user_id` and `to_user_id` query parameters must be different.
  * ㅤ|The `message` field must not contain an empty string.
- * ㅤ|The user that you're sending the whisper to doesn't allow whisper messages (see the **Block Whispers from Strangers** setting in your [Security and Privacy](https://www.twitch.tv/settings/security) settings).
- * ㅤ|Whisper messages may not be sent to suspended users.
+ * ㅤ|The `message` contains words that Twitch's moderation settings block.
  * ㅤ|The ID in the `from_user_id` query parameter is not valid.
  * ㅤ|The ID in the `to_user_id` query parameter is not valid.
  * 401 Unauthorized|The user in the `from_user_id` query parameter must have a verified phone number.
@@ -84,9 +83,13 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The access token is not valid.
  * ㅤ|This ID in `from_user_id` must match the user ID in the user access token.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
- * 403 Forbidden|Suspended users may not send whisper messages.
+ * 403 Forbidden|The user that you're sending the whisper to doesn't accept whispers from the sender. For example, the user turned off whispers, blocked the sender, or blocks whispers from strangers (see the **Block Whispers from Strangers** setting in your [Security and Privacy](https://www.twitch.tv/settings/security) settings).
+ * ㅤ|Suspended users may not send whisper messages.
  * ㅤ|The account that's sending the message doesn't allow sending whispers.
+ * ㅤ|The sender is restricted from sending whispers.
  * 404 Not Found|The ID in `to_user_id` was not found.
+ * ㅤ|Whisper messages may not be sent to suspended users.
+ * ㅤ|The ID in `from_user_id` was not found.
  * 429 Too Many Requests|The sending user exceeded the number of whisper requests that they may make. See Rate Limits for this endpoint above.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {

@@ -2,10 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.channel_points_custom_reward_redemption.add](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchannel_points_custom_reward_redemptionadd)
- * Sends a notification when a viewer has redeemed a custom channel points reward on the specified channel.
+ * Sends a notification when a user redeems a custom channel points reward on the specified channel, including when broadcasters redeem their own rewards.
 
  * ### Authorization
- * Must have `channel:read:redemptions` or `channel:manage:redemptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:redemptions` or `channel:manage:redemptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:redemptions` or `channel:manage:redemptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.channel_points_custom_reward_redemption.add";
@@ -26,10 +28,12 @@ export interface Condition {
 
 /**
  * ## [channel.channel_points_custom_reward_redemption.add](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchannel_points_custom_reward_redemptionadd)
- * Sends a notification when a viewer has redeemed a custom channel points reward on the specified channel.
+ * Sends a notification when a user redeems a custom channel points reward on the specified channel, including when broadcasters redeem their own rewards.
 
  * ### Authorization
- * Must have `channel:read:redemptions` or `channel:manage:redemptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:redemptions` or `channel:manage:redemptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:redemptions` or `channel:manage:redemptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

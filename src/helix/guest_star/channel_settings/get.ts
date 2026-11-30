@@ -25,20 +25,25 @@ export interface RequestQueryParameters {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
 export interface ResponseBody {
-	/** Flag determining if Guest Star moderators have access to control whether a guest is live once assigned to a slot. */
+	data: [ChannelSettings];
+}
+
+export interface ChannelSettings {
+	/** Flag determining if [Guest Star moderators](https://help.twitch.tv/s/article/stream-together#settings:~:text=Stream%20Together%20mods%20can%20take%20actions%20like%20inviting%20guests%2C%20reporting%20guests%2C%20removing%20guests%2C%20muting%20guests%2C%20and%20turning%20off%20guests%20video.) can make a guest live once the guest is assigned to a slot. */
 	is_moderator_send_live_enabled: boolean;
 	/** **Integer**. Number of slots the Guest Star call interface will allow the host to add to a call. Required to be between 1 and 6. */
 	slot_count: number;
 	/** Flag determining if Browser Sources subscribed to sessions on this channel should output audio */
 	is_browser_source_audio_enabled: boolean;
 	/**
-	 * This setting determines how the guests within a session should be laid out within the browser source. Can be one of the following values: 
-	 * - `TILED_LAYOUT`: All live guests are tiled within the browser source with the same size. 
-	 * - `SCREENSHARE_LAYOUT`: All live guests are tiled within the browser source with the same size. If there is an active screen share, it is sized larger than the other guests.
+	 * This setting determines how the guests within a session should be laid out within the browser source. Layouts other than the ones listed here are reported as "TILED". Can be one of the following values:
+	 * Value|Description
+	 * `TILED`|All live guests are tiled within the browser source with the same size.
+	 * `SCREENSHARE`|All live guests are tiled within the browser source with the same size. If there is an active screen share, it is sized larger than the other guests.
 	 */
-	group_layout: "TILED_LAYOUT" | "SCREENSHARE_LAYOUT";
-	/** View only token to generate browser source URLs */
-	browser_source_token: string;
+	group_layout: "TILED" | "SCREENSHARE_LAYOUT";
+	/** View only token to generate browser source URLs. Is **null** if the user in `moderator_id` isn't the broadcaster. */
+	browser_source_token?: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;
@@ -70,7 +75,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved the Guest Star settings.
  * 400 Bad Request|Missing `broadcaster_id`
  * ㅤ|Missing `moderator_id`
- * 403 Forbidden|Insufficient authorization for viewing channel’s Guest Star settings
+ * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **channel:read:guest_star** or **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:read:guest_star** or **moderator:manage:guest_star** scope if it doesn't.
+ * 403 Forbidden|Insufficient authorization for viewing channel's Guest Star settings
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

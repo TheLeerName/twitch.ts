@@ -103,13 +103,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `moderator_id` query parameter is required.
  * ㅤ|The `user_id` field is required.
  * ㅤ|The text in the `reason` field is too long.
+ * ㅤ|The text in the `reason` field doesn't meet Twitch's moderation standards.
  * ㅤ|The value in the `duration` field is not valid.
+ * ㅤ|The user specified in the `user_id` field was not found.
  * ㅤ|The user specified in the `user_id` field may not be banned.
  * ㅤ|The user specified in the `user_id` field may not be put in a timeout.
  * ㅤ|The user specified in the `user_id` field is already banned.
  * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:manage:banned_users** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:banned_users** and **user:bot** scopes.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user in `moderator_id` is not one of the broadcaster's moderators.

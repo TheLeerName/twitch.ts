@@ -27,7 +27,7 @@ export interface RequestQueryParameters {
 	/** The slot ID representing the slot assignment to remove from the session. */
 	slot_id: string;
 	/** Flag signaling that the guest should be reinvited to the session, sending them back to the invite queue. */
-	should_reinvite_guest?: string;
+	should_reinvite_guest?: boolean;
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
@@ -66,10 +66,13 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 400 Bad Request|Missing `broadcaster_id` 
  * ㅤ|Missing `moderator_id` 
  * ㅤ|Missing or invalid `session_id` 
+ * ㅤ|Missing `guest_id` 
  * ㅤ|Missing or invalid `slot_id`
- * 403 Forbidden|`moderator_id` is not a Guest Star moderator 
+ * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:manage:guest_star** scope if it doesn't.
+ * 403 Forbidden|`moderator_id` is not a [Guest Star moderator](https://help.twitch.tv/s/article/stream-together#settings:~:text=Stream%20Together%20mods%20can%20take%20actions%20like%20inviting%20guests%2C%20reporting%20guests%2C%20removing%20guests%2C%20muting%20guests%2C%20and%20turning%20off%20guests%20video.)
  * ㅤ|The request is attempting to modify a restricted slot
- * 404 Not Found|`guest_id` or `slot_id` not found
+ * 404 Not Found|The user in `guest_id` doesn't have a slot in the session
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

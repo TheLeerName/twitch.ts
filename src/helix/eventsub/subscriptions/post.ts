@@ -21,6 +21,8 @@ export interface Authorization {
 export interface RequestBody {
 	/** The type of subscription to create. */
 	data: Main.EventSub.RequestBody;
+	/** Whether notifications are batched, so that a single notification can contain multiple events. Must be **true** for {@link Main.EventSubDropEntitlementGrant | drop.entitlement.grant} subscriptions, and **false** or omitted for all other subscription types. */
+	is_batching_enabled?: boolean;
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
@@ -48,7 +50,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 			authorization: `Bearer ${params.token}`,
 			"content-type": "application/json",
 		},
-		data: JSON.stringify(params.data),
+		data: JSON.stringify({...params.data, is_batching_enabled: params.is_batching_enabled}),
 		...params.config,
 	};
 }
@@ -74,14 +76,29 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `session_id` field is required if you specify the WebSocket transport method.
  * ㅤ|The combination of subscription type and version is not valid.
  * ㅤ|The `conduit_id` field is required if you specify the Conduit transport method.
- * 401 Unauthorized|The Authorization header is required and must specify an app access token if the transport method is webhook.
- * ㅤ|The Authorization header is required and must specify a user access token if the transport method is WebSocket.
+ * ㅤ|Do not specify the `session_id` field if you specify the webhook transport method.
+ * ㅤ|Do not specify the `callback` or `secret` fields if you specify the WebSocket transport method.
+ * ㅤ|Do not specify the `callback`, `secret`, or `session_id` fields if you specify the Conduit transport method.
+ * ㅤ|The subscription type and version combination is deprecated.
+ * ㅤ|The `is_batching_enabled` field must be **true** for {@link Main.EventSub.DropEntitlementGrant | drop.entitlement.grant} subscriptions and **false** or omitted for all other subscription types.
+ * ㅤ|The request must use an app access token if the transport method is `webhook` or `conduit`.
+ * ㅤ|The request must use a user access token if the transport method is `websocket`.
+ * ㅤ|The WebSocket session doesn't exist or has already disconnected.
+ * ㅤ|The WebSocket session already has subscriptions that a different user created.
+ * 401 Unauthorized|The Authorization header is required and must contain a user access token or an app access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
- * 403 Forbidden|The access token is missing the required scopes.
- * 409 Conflict|A subscription already exists for the specified event type and `condition` combination. The `id` value in the error response represents the existing EventSub subscription.
+ * 403 Forbidden|The user access token doesn't meet the subscription type's authorization requirements, such as the required scope.
+ * ㅤ|If you use an app access token, the user specified in the `condition` object must have authorized your app with the scope that the subscription type requires.
+ * 404 Not Found|The conduit specified in the `conduit_id` field was not found.
+ * ㅤ|The conduit's owner must match the client ID in the access token.
+ * 409 Conflict|A subscription with the same `type` and `condition` values and the same callback URL, WebSocket session, or conduit already exists and is enabled or pending verification. The `message` field in the error response contains the existing subscription's ID.
  * 410 Gone|The subscription type and version combination has been removed and can no longer be subscribed to.
- * 429 Too Many Requests|The request exceeds the number of subscriptions that you may create with the same combination of `type` and `condition` values.
+ * 429 Too Many Requests|The request exceeds the limit of 3 enabled or pending subscriptions with the same combination of `type` and `condition` values.
+ * ㅤ|The subscription would exceed your `max_total_cost` or the maximum number of subscriptions that you may create.
+ * ㅤ|The subscription would exceed the maximum of 3 WebSocket connections with enabled subscriptions.
+ * ㅤ|The WebSocket connection already has the maximum of 300 subscriptions.
+ * ㅤ|The subscription would exceed the WebSocket `max_total_cost` of **10**.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

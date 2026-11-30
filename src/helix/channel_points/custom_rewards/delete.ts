@@ -47,7 +47,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Delete Custom Reward](https://dev.twitch.tv/docs/api/reference/#delete-custom-reward)
  * Deletes a custom reward that the broadcaster created.
 
- * The app used to create the reward is the only app that may delete it. If the reward’s redemption status is UNFULFILLED at the time the reward is deleted, its redemption status is marked as FULFILLED.
+ * The app used to create the reward is the only app that may delete it. Deleting the reward starts an asynchronous update that marks the reward's UNFULFILLED redemptions as FULFILLED. The update doesn't start if a bulk update of the channel's redemptions, or of this reward's redemptions, is already in progress, but the reward is still deleted.
 
  * ### Response Codes
  * HTTP Code|Description
@@ -57,6 +57,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `id` query parameter is required.
  * 401 Unauthorized|The Authorization header is required and must specify a user access token.
  * ㅤ|The user access token must include the **channel:manage:redemptions** scope.
+ * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|The ID in the Client-Id header must match the client ID used to create the custom reward.

@@ -60,8 +60,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 204 No Content|Successfully updated the pinned message.
  * 400 Bad Request|A required query parameter is missing or invalid.
  * ㅤ|The `duration_seconds` value is invalid.
+ * ㅤ|The specified message must have been pinned by the broadcaster or a moderator.
  * 401 Unauthorized|The Authorization header is required and must specify a user access token or app access token.
- * ㅤ|The access token must include the **moderator:manage:chat_messages** scope.
+ * ㅤ|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **moderator:manage:chat_messages** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:chat_messages** and **user:bot** scopes.
+ * ㅤ|If you use an app access token, the user in `broadcaster_id` must have authorized your app with the **channel:bot** scope.
  * 403 Forbidden|The user does not have permission to update pinned messages in this channel.
  * 404 Not Found|The specified pinned message was not found.
  * 429 Too Many Requests|The rate limit for updating pinned messages has been exceeded.

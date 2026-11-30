@@ -69,7 +69,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Search Categories](https://dev.twitch.tv/docs/api/reference/#search-categories)
  * Gets the games or categories that match the specified query.
 
- * To match, the category’s name must contain all parts of the query string. For example, if the query string is 42, the response includes any category name that contains 42 in the title. If the query string is a phrase like `love computer`, the response includes any category name that contains the words love and computer anywhere in the name. The comparison is case insensitive.
+ * A category matches if its name or one of its alternative names begins with the query string, if any word in its name begins with the query string, or if each word in the query string matches the beginning of a word in its name. For example, if the query string is `love computer`, the response includes any category whose name contains words that begin with `love` and `computer`. The comparison is case insensitive, and close misspellings can also match.
 
  * ### Response Codes
  * Code|Description

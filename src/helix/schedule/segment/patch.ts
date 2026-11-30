@@ -31,7 +31,7 @@ export interface RequestBody {
 	 */
 	start_time?: string;
 	/** The length of time, in minutes, that the broadcast is scheduled to run. The duration must be in the range 30 through 1380 (23 hours). */
-	duration?: string;
+	duration?: number;
 	/** The ID of the category that best represents the broadcast’s content. To get the category ID, use the {@link Helix.SearchCategories | Search Categories} endpoint. */
 	category_id?: string;
 	/** The broadcast’s title. The title may contain a maximum of 140 characters. */
@@ -106,11 +106,17 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * ㅤ|The `id` query parameter is required.
  * ㅤ|The ID in the `id` query parameter is not valid.
+ * ㅤ|The request body doesn't contain any fields to update.
  * ㅤ|The format of the date and time in the `start_time` field is not valid.
+ * ㅤ|The date and time in the `start_time` field is in the past.
+ * ㅤ|The `start_time` field may not be set for a recurring segment.
+ * ㅤ|The `start_time` field may not be set for a non-recurring segment that has already started.
  * ㅤ|The value in the `timezone` field is not valid.
  * ㅤ|The value in the `duration` field is not valid.
  * ㅤ|The ID in the `category_id` field is not valid.
  * ㅤ|The string in the `title` field is too long.
+ * ㅤ|The `title` field failed AutoMod checks.
+ * ㅤ|The updated broadcast segment overlaps another segment in the broadcaster's schedule.
  * 401 Unauthorized|The ID in the `broadcaster_id` query parameter must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:schedule** scope.

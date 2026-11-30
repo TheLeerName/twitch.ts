@@ -53,15 +53,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
 /**
  * ## [End Guest Star Session](https://dev.twitch.tv/docs/api/reference/#end-guest-star-session)
- * Programmatically ends a Guest Star session on behalf of the broadcaster. Performs the same action as if the host clicked the “End Call” button in the Guest Star UI.
+ * Performs the same action as if the host clicked the "End Call" button in the Guest Star UI. Programmatically ends a Guest Star session on behalf of the broadcaster.
 
  * ### Response Codes
  * Code|Meaning
  * -|-
  * 200 OK|Successfully ended the Guest Star session.
- * 400 Bad Request|Missing or invalid `broadcaster_id` 
- * ㅤ|Missing or invalid `session_id` 
+ * 400 Bad Request|Missing `broadcaster_id`
+ * ㅤ|Missing or invalid `session_id`
  * ㅤ|Session has already been ended
+ * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
  * 403 Forbidden|Insufficient authorization for ending session
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

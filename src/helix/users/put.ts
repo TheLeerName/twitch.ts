@@ -61,6 +61,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully updated the specified user's information.
  * 400 Bad Request|The string in the `description` query parameter is too long.
+ * ㅤ|The text in the `description` query parameter doesn't meet Twitch's moderation standards.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **user:edit** scope.
  * ㅤ|The access token is not valid.

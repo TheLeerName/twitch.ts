@@ -81,9 +81,11 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the list of moderators.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The IDs in `broadcaster_id` and `user_id` must be positive integers.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID found in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
- * ㅤ|The user access token must include the **moderation:read** scope.
+ * ㅤ|The user access token must include the **moderation:read** or **channel:manage:moderators** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  */

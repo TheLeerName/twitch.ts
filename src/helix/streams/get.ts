@@ -132,6 +132,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the list of streams.
  * 400 Bad Request|The value in the `type` query parameter is not valid.
+ * ㅤ|The request may specify the `before` or `after` query parameter, but not both.
+ * ㅤ|The cursor specified in the `before` or `after` query parameter is not valid.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The request specified too many `user_id`, `user_login`, `game_id`, or `language` query parameters.
+ * ㅤ|A `user_id`, `user_login`, or `game_id` query parameter contains a comma-separated list. To specify multiple values, repeat the parameter (for example, 'user_id=1234&user_id=5678').
+ * ㅤ|A `user_id`, `user_login`, or `game_id` query parameter contains an empty string.
  * 401 Unauthorized|The Authorization header is required and must specify an app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the access token.

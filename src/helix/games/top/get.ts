@@ -21,8 +21,6 @@ export interface RequestQueryParameters {
 	first?: number;
 	/** The cursor used to get the next page of results. The **Pagination** object in the response contains the cursor’s value. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	after?: string;
-	/** The cursor used to get the previous page of results. The **Pagination** object in the response contains the cursor’s value. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
-	before?: string;
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
@@ -53,7 +51,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 		params: {
 			first: params.first,
 			after: params.after,
-			before: params.before,
 		},
 		...params.config,
 	};
@@ -68,10 +65,11 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the list of broadcasts.
  * 400 Bad Request|The value in the `first` query parameter is not valid.
- * ㅤ|The cursor in the `after` or `before` query parameter is not valid.
+ * ㅤ|The cursor in the `after` query parameter is not valid.
  * 401 Unauthorized|The Authorization header is required and must specify an app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
+ * 503 Service Unavailable|The list of games is temporarily unavailable.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

@@ -86,10 +86,13 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `user_id` query parameter is required.
  * ㅤ|The `reason` query parameter is required.
  * ㅤ|The text in the `reason` field is too long.
+ * ㅤ|The text in the `reason` field fails moderation standards.
+ * ㅤ|The ID in the `user_id` field is not valid.
  * ㅤ|The user specified in the `user_id` may not be warned.
  * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:manage:warnings** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:warnings** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user in `moderator_id` is not one of the broadcaster’s moderators.

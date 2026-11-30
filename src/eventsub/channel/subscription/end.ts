@@ -2,10 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.subscription.end](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscriptionend)
- * Sends a notification when a subscription to the specified channel expires.
+ * Sends a notification when a subscription to the specified channel ends. Most subscriptions end when their subscribed period runs out without being renewed, but a subscription can also end early, for example when it's refunded. The user may still be subscribed to the channel. For example, when a gift subscription is followed by a paid subscription, or when the user upgrades to a higher tier, the earlier subscription ends separately. To check whether the user is still subscribed, use {@link Main.Helix.GetBroadcasterSubscriptions | Get Broadcaster Subscriptions}.
 
  * ### Authorization
- * Must have `channel:read:subscriptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.subscription.end";
@@ -24,10 +26,12 @@ export interface Condition {
 
 /**
  * ## [channel.subscription.end](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscriptionend)
- * Sends a notification when a subscription to the specified channel expires.
+ * Sends a notification when a subscription to the specified channel ends. Most subscriptions end when their subscribed period runs out without being renewed, but a subscription can also end early, for example when it's refunded. The user may still be subscribed to the channel. For example, when a gift subscription is followed by a paid subscription, or when the user upgrades to a higher tier, the earlier subscription ends separately. To check whether the user is still subscribed, use {@link Main.Helix.GetBroadcasterSubscriptions | Get Broadcaster Subscriptions}.
 
  * ### Authorization
- * Must have `channel:read:subscriptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

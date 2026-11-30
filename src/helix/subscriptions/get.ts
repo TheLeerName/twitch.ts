@@ -41,15 +41,11 @@ export interface ResponseBody {
 	/**
 	 * **Integer**. The current number of subscriber points earned by this broadcaster. Points are based on the subscription tier of each user that subscribes to this broadcaster. For example, a Tier 1 subscription is worth 1 point, Tier 2 is worth 2 points, and Tier 3 is worth 6 points. The number of points determines the number of emote slots that are unlocked for the broadcaster (see [Subscriber Emote Slots](https://help.twitch.tv/s/article/subscriber-emote-guide#emoteslots)).
 
-	 * If the `user_id` query parameter is used, this field will be null.
+	 * The response doesn't include this field if you specify the `user_id` query parameter.
 	 */
-	points: number | null;
-	/**
-	 * **Integer**. The total number of users that subscribe to this broadcaster.
-
-	 * If the `user_id` query parameter is used, this field will be null.
-	 */
-	total: number | null;
+	points?: number;
+	/** **Integer**. The total number of users that subscribe to this broadcaster. The response doesn't include this field if you specify the `user_id` query parameter. */
+	total?: number;
 }
 
 export interface Subscriber {
@@ -115,6 +111,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the broadcaster’s list of subscribers.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The request may specify either the `before` or `after` query parameter but not both.
+ * ㅤ|The cursor specified in the `before` or `after` query parameter is not valid.
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID found in the request’s OAuth token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:read:subscriptions** scope.

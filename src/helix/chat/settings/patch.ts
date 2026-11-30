@@ -42,7 +42,7 @@ export interface RequestBody {
 	/**
 	 * A Boolean value that determines whether the broadcaster restricts the chat room to followers only.
 
-	 * Set to **true** if the broadcaster restricts the chat room to followers only; otherwise, **false**. The default is **true**.
+	 * Set to **true** if the broadcaster restricts the chat room to followers only; otherwise, **false**. The default is **false**.
 
 	 * To specify how long users must follow the broadcaster before being able to participate in the chat room, see the `follower_mode_duration` field.
 	 */
@@ -148,13 +148,19 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully updated the broadcaster’s chat settings.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * ㅤ|The `moderator_id` query parameter is required.
- * ㅤ|If `slow_mode` is **true**, the `slow_mode_wait_time` field must be set to a valid value.
- * ㅤ|If `follower_mode` is **true**, the `follower_mode_duration` field must be set to a valid value.
+ * ㅤ|The ID in the `moderator_id` query parameter is not valid.
+ * ㅤ|If `slow_mode` is **true** and the request includes `slow_mode_wait_time`, its value must be in the range 3 through 120.
+ * ㅤ|If `follower_mode` is **true** and the request includes `follower_mode_duration`, its value must be in the range 0 through 129600.
  * ㅤ|If `non_moderator_chat_delay` is **true**, the `non_moderator_chat_delay_duration` field must be set to a valid value.
+ * ㅤ|If the request includes `slow_mode_wait_time`, it must also include `slow_mode`.
+ * ㅤ|If the request includes `follower_mode_duration`, it must also include `follower_mode`.
+ * ㅤ|If the request includes `non_moderator_chat_delay_duration`, it must also include `non_moderator_chat_delay`.
  * 401 Unauthorized|The ID in the `moderator_id` query parameter must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:manage:chat_settings** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:chat_settings** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
  * 403 Forbidden|The user in the `moderator_id` query parameter must have moderator privileges in the broadcaster's channel.

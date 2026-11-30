@@ -62,7 +62,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ### Response Codes
  * Code|Description
  * -|-
- * 204 Not Found|Successfully updated the extension’s required_configuration string.
+ * 204 No Content|Successfully updated the extension’s `required_configuration` string.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
  * ㅤ|The `extension_id` field is required.
  * ㅤ|The `extension_version` field is required.
@@ -70,6 +70,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 401 Unauthorized|The Authorization header is required and must specify a JWT token.
  * ㅤ|The JWT token is not valid.
  * ㅤ|The Client-Id header is required.
+ * ㅤ|The user in the JWT's `user_id` field isn't allowed to manage the extension specified in the `extension_id` field.
+ * 404 Not Found|The extension version specified in the `extension_version` field was not found.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

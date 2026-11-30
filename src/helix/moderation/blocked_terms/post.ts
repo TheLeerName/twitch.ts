@@ -78,12 +78,15 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `moderator_id` query parameter is required.
  * ㅤ|The `text` field is required.
  * ㅤ|The length of the term in the `text` field is either too short or too long.
+ * ㅤ|The request conflicts with another pending change to the broadcaster's list of blocked terms. Please retry your request.
  * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:manage:blocked_terms** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:blocked_terms** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user in `moderator_id` is not one of the broadcaster's moderators.
+ * 409 Conflict|The blocked term is currently being updated. Please retry your request.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

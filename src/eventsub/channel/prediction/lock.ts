@@ -3,10 +3,14 @@ import { Outcome } from "./progress";
 
 /**
  * ## [channel.prediction.lock](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelpredictionlock)
- * Sends a notification when a Prediction is locked on the specified channel.
+ * Sends a notification when a Prediction is locked on the specified channel, either manually or automatically when its prediction window ends. A Prediction that is resolved or canceled while it's still active is never locked, so no lock notification is sent for it.
+
+ * **NOTE:** The `users`, `channel_points`, and `top_predictors` values are the totals counted when the Prediction locked, and may not include predictions made just before it locked. The final totals are in the {@link Main.EventSub.ChannelPredictionEnd | channel.prediction.end} notification.
 
  * ### Authorization
- * Must have `channel:read:predictions` or `channel:manage:predictions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:predictions` or `channel:manage:predictions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:predictions` or `channel:manage:predictions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.prediction.lock";
@@ -25,10 +29,14 @@ export interface Condition {
 
 /**
  * ## [channel.prediction.lock](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelpredictionlock)
- * Sends a notification when a Prediction is locked on the specified channel.
+ * Sends a notification when a Prediction is locked on the specified channel, either manually or automatically when its prediction window ends. A Prediction that is resolved or canceled while it's still active is never locked, so no lock notification is sent for it.
+
+ * **NOTE:** The `users`, `channel_points`, and `top_predictors` values are the totals counted when the Prediction locked, and may not include predictions made just before it locked. The final totals are in the {@link Main.EventSub.ChannelPredictionEnd | channel.prediction.end} notification.
 
  * ### Authorization
- * Must have `channel:read:predictions` or `channel:manage:predictions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:predictions` or `channel:manage:predictions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:predictions` or `channel:manage:predictions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

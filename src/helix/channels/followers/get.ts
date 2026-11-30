@@ -80,22 +80,19 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Get Channel Followers](https://dev.twitch.tv/docs/api/reference/#get-channel-followers)
  * Gets a list of users that follow the specified broadcaster. You can also use this endpoint to see whether a specific user follows the broadcaster.
 
- * This endpoint will return specific follower information only if `moderator_id` or `broadcaster_id` matches the user ID in the access token and if **moderator:read:followers** scope was provided, otherwise only the total follower count will be included in the response.
+ * **NOTE:** This endpoint will return specific follower information only if the **moderator:read:followers** scope is provided, and its User ID requirements are met. If the scope is not provided, or the user is not the broadcaster or a moderator for the specified channel, only the total follower count will be included in the response.
 
  * ### Response Codes
  * Code|Description
  * -|-
  * 200 OK|Successfully retrieved the broadcaster’s list of followers.
- * 400 Bad Request|Possible reasons:
- * ㅤ|The `broadcaster_id` query parameter is required.
- * ㅤ|The `broadcaster_id` query parameter is not valid.
- * 401 Unauthorized|Possible reasons:
- * ㅤ|The ID in the `broadcaster_id` query parameter must match the user ID in the access token or the user must be a moderator for the specified broadcaster.
- * ㅤ|The Authorization header is required and must contain a user access token.
- * ㅤ|The user access token is missing the **moderator:read:followers** scope.
+ * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
+ * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.
- * ㅤ|The `user_id` parameter was specified but either the user access token is missing the **moderator:read:followers** scope or the user is not the broadcaster or moderator for the specified channel
+ * ㅤ|The `user_id` parameter was specified but either the user access token is missing the **moderator:read:followers** scope or the user is not the broadcaster or moderator for the specified channel.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

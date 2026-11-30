@@ -80,13 +80,13 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Description
  * -|-
  * 200 OK|Successfully retrieved the broadcaster's list of followers.
- * 400 Bad Request|Possible reasons:
- * ㅤ|The `user_id` query parameter is required.
- * ㅤ|The `broadcaster_id` query parameter is not valid.
- * ㅤ|The `user_id` query parameter is required.
- * 401 Unauthorized|Possible reasons:
+ * 400 Bad Request|The `user_id` query parameter is required.
+ * ㅤ|The ID in the `user_id` query parameter is not valid.
  * ㅤ|The ID in the `user_id` query parameter must match the user ID in the access token.
- * ㅤ|The Authorization header is required and must contain a user access token.
+ * ㅤ|The `broadcaster_id` query parameter is not valid.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
+ * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token is missing the **user:read:follows** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.

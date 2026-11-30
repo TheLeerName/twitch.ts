@@ -2,10 +2,12 @@ import * as Main from "../..";
 
 /**
  * ## [user.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userupdate)
- * Sends a notification when user updates their account.
+ * Sends a notification when a user's display name, email address, or description changes. Changes to other account settings, such as the username, profile image, banner, language, or email verification status, don't send a notification.
+
+ * **NOTE:** The `email` and `email_verified` fields are populated only if the user identified by `user_id` has granted your app the **user:read:email** scope. For a WebSocket subscription, the user access token you used to create the subscription must also belong to that user. Otherwise, `email` is an empty string and `email_verified` is **false**. If the user's email address changed but their display name and description didn't, you receive the notification only if these conditions are met.
 
  * ### Authorization
- * No authorization required. If you have the `user:read:email` scope, the notification will include `email` field.
+ * No authorization required.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "user.update";
@@ -24,10 +26,12 @@ export interface Condition {
 
 /**
  * ## [user.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userupdate)
- * Sends a notification when user updates their account.
+ * Sends a notification when a user's display name, email address, or description changes. Changes to other account settings, such as the username, profile image, banner, language, or email verification status, don't send a notification.
+
+ * **NOTE:** The `email` and `email_verified` fields are populated only if the user identified by `user_id` has granted your app the **user:read:email** scope. For a WebSocket subscription, the user access token you used to create the subscription must also belong to that user. Otherwise, `email` is an empty string and `email_verified` is **false**. If the user's email address changed but their display name and description didn't, you receive the notification only if these conditions are met.
 
  * ### Authorization
- * No authorization required. If you have the `user:read:email` scope, the notification will include `email` field.
+ * No authorization required.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

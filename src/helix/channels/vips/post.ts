@@ -53,9 +53,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Description
  * -|-
  * 204 No Content|Successfully added the VIP.
- * 400 Bad Request|The user in the `user_id` query parameter is blocked from the broadcaster's channel.
- * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
- * ㅤ|The ID in the `user_id` query parameter is not valid.
+ * 400 Bad Request|The user in the `user_id` query parameter is banned from the broadcaster's channel.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:vips** scope.
  * ㅤ|The OAuth token is not valid.
@@ -66,7 +64,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 409 Conflict|The broadcaster doesn’t have available VIP slots. [Read More](https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel?language=en_US#types)
  * 422 Unprocessable Entity|The user in `user_id` is a moderator. To make them a VIP, you must first remove them as a moderator (see {@link Helix.RemoveModerator | Remove Moderator}).
  * ㅤ|The user in the `user_id` query parameter is already a VIP.
- * 425 Too Early|The broadcaster must complete the Build a Community requirement before they may assign VIPs.
  * 429 Too Many Requests|The broadcaster exceeded the number of VIP that they may add within a 10-second window. See Rate Limits for this endpoint above.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {

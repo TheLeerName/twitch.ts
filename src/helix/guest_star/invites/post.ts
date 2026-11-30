@@ -62,8 +62,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|Missing `session_id` 
  * ㅤ|Missing `guest_id` 
  * ㅤ|Invalid `session_id`
- * 403 Forbidden|Unauthorized guest invited 
- * ㅤ|Guest already invited
+ * ㅤ|Guest already invited, or already assigned a slot in the session
+ * ㅤ|Session reached the limit of unaccepted invites
+ * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:manage:guest_star** scope if it doesn't.
+ * 403 Forbidden|Unauthorized guest invited
+ * ㅤ|Guest has a suspension on their account
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

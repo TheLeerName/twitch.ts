@@ -68,7 +68,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Description
  * -|-
  * 200 OK|Successfully retrieved the chat color used by the specified users.
- * 400 Bad Request|The ID in the `user_id` query parameter is not valid.
+ * 400 Bad Request|The `user_id` query parameter is required.
+ * ㅤ|The ID in the `user_id` query parameter is not valid.
+ * ㅤ|The number of `user_id` query parameters exceeds the maximum allowed.
  * 401 Unauthorized|The Authorization header is required and must contain an app access token or user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.

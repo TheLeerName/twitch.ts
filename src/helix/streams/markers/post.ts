@@ -8,7 +8,7 @@ export interface Authorization {
 	 */
 	client_id: string;
 	/**
-	 * An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes scope `channel:manage:broadcast`. It must belong to [developer app](https://dev.twitch.tv/docs/authentication/register-app/) specified in {@link client_id}.
+	 * An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes scope `channel:manage:broadcast` or `user:edit:broadcast`. It must belong to [developer app](https://dev.twitch.tv/docs/authentication/register-app/) specified in {@link client_id}.
 
 	 * For example: `"cfabdegwdoklmawdzdo98xt2fo512y"`
 	 */
@@ -72,14 +72,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully created the marker.
  * 400 Bad Request|The `user_id` field is required.
  * ㅤ|The length of the string in the `description` field is too long.
+ * ㅤ|The broadcaster is streaming a rerun or a premiere.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
- * ㅤ|The user access token must include the **channel:manage:broadcast** scope.
+ * ㅤ|The user access token must include the **channel:manage:broadcast** or **user:edit:broadcast** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The Client ID specified in the Client-Id header does not match the Client ID specified in the access token.
  * 403 Forbidden|The user in the access token is not authorized to create video markers for the user in the `user_id` field. The user in the access token must own the video or they must be one of the broadcaster's editors.
  * 404 Not Found|The user in the `user_id` field is not streaming live.
- * ㅤ|The ID in the user_id field is not valid.
+ * ㅤ|The ID in the `user_id` field is not valid.
  * ㅤ|The user hasn't enabled video on demand (VOD).
+ * ㅤ|Markers aren't available during the first few seconds of a stream. Wait a few seconds and try again.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

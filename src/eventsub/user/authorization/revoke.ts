@@ -2,12 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [user.authorization.revoke](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userauthorizationrevoke)
- * Sends a notification when a user’s authorization has been revoked for your client id. Use this webhook to meet government requirements for handling user data, such as GDPR, LGPD, or CCPA.
+ * Sends a notification when a user's authorization for your client ID is revoked. This happens when the user disconnects your app, and also when Twitch revokes the user's authorizations: for example, when the user changes or resets their password, turns on two-factor authentication, or signs out of all sessions, and when the user's account is deleted, disabled, or suspended. The notification doesn't say why the authorization was revoked. Revoking an access token or refresh token doesn't send this notification. Use this subscription to meet government requirements for handling user data, such as GDPR, LGPD, or CCPA.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
+ * **NOTE:** You can't create this subscription with the WebSocket transport. Through a conduit, notifications are delivered to the conduit's shards, including WebSocket shards.
 
  * ### Authorization
- * Provided `client_id` must match the client id in the application access token.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The Client ID in the token must match the `client_id` specified in the condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "user.authorization.revoke";
@@ -26,12 +26,12 @@ export interface Condition {
 
 /**
  * ## [user.authorization.revoke](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userauthorizationrevoke)
- * Sends a notification when a user’s authorization has been revoked for your client id. Use this webhook to meet government requirements for handling user data, such as GDPR, LGPD, or CCPA.
+ * Sends a notification when a user's authorization for your client ID is revoked. This happens when the user disconnects your app, and also when Twitch revokes the user's authorizations: for example, when the user changes or resets their password, turns on two-factor authentication, or signs out of all sessions, and when the user's account is deleted, disabled, or suspended. The notification doesn't say why the authorization was revoked. Revoking an access token or refresh token doesn't send this notification. Use this subscription to meet government requirements for handling user data, such as GDPR, LGPD, or CCPA.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
+ * **NOTE:** You can't create this subscription with the WebSocket transport. Through a conduit, notifications are delivered to the conduit's shards, including WebSocket shards.
 
  * ### Authorization
- * Provided `client_id` must match the client id in the application access token.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The Client ID in the token must match the `client_id` specified in the condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

@@ -72,6 +72,20 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 /**
  * ## [Get Moderated Channels](https://dev.twitch.tv/docs/api/reference/#get-moderated-channels)
  * Gets a list of channels that the specified user has moderator privileges in.
+
+ * ### Response Codes
+ * Code|Decription
+ * -|-
+ * 200 OK|Successfully retrieved the list of moderated channels.
+ * 400 Bad Request|The `user_id` query parameter is required.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
+ * 401 Unauthorized|The ID in `user_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header must contain a user access token.
+ * ㅤ|The user access token must include the **user:read:moderated_channels** scope.
+ * ㅤ|If you use an app access token, the user in `user_id` must have authorized your app with the **user:read:moderated_channels** scope.
+ * ㅤ|The access token is not valid.
+ * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

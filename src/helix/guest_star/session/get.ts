@@ -33,7 +33,7 @@ export interface Session {
 	/** ID uniquely representing the Guest Star session. */
 	id: string;
 	/** List of guests currently interacting with the Guest Star session. */
-	guests: [];
+	guests: Guest[];
 }
 
 export interface Guest {
@@ -49,18 +49,14 @@ export interface Guest {
 	is_live: boolean;
 	/** User ID of the guest assigned to this slot. */
 	user_id: string;
-	/** Display name of the guest assigned to this slot. */
-	user_display_name: string;
-	/** Login of the guest assigned to this slot. */
-	user_login: string;
-	/** **Integer**. Value from 0 to 100 representing the host’s volume setting for this guest. */
+	/** **Integer**. Value from 0 to 200 representing the host’s volume setting for this guest. The default is **100**. */
 	volume: number;
 	/** Timestamp when this guest was assigned a slot in the session. */
 	assigned_at: string;
 	/** Information about the guest’s audio settings */
-	audio_settings: AudioSettings;
+	audio: AudioSettings;
 	/** Information about the guest’s video settings */
-	video_settings: VideoSettings;
+	video: VideoSettings;
 }
 
 export interface AudioSettings {
@@ -111,6 +107,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 400 Bad Request|Missing `broadcaster_id` 
  * ㅤ|Missing `moderator_id`
  * 401 Unauthenticated|`moderator_id` and user token do not match
+ * ㅤ|The user access token must include the **channel:read:guest_star** or **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:read:guest_star** or **moderator:manage:guest_star** scope if it doesn't.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

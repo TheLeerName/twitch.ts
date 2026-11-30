@@ -75,13 +75,14 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully removed a suspicious user status.
  * 400 Bad Request|Validation errors: Missing required fields.
- * ㅤ|The ID in the broadcaster_id query parameter was not found.
  * ㅤ|The status update is not allowed for this user.
- * 401 Unauthorized|The Authorization header is required and must specify user access token.
+ * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header is required and must specify user access token.
  * ㅤ|The user access token must include the **moderator:manage:suspicious_users** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:suspicious_users** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
- * 403 Forbidden|The user in the moderator_id query parameter is not one of the broadcaster's moderators.
+ * 403 Forbidden|The user in the `moderator_id` query parameter is not one of the broadcaster's moderators.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

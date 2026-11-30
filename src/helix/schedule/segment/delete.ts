@@ -62,6 +62,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The user access token must include the **channel:manage:schedule** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the client ID in the OAuth token.
+ * 404 Not Found|The broadcaster has not created a streaming schedule.
+ * ㅤ|The specified broadcast segment was not found.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

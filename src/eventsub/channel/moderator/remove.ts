@@ -2,10 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.moderator.remove](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelmoderatorremove)
- * Sends a notification when a user has moderator privileges removed on a specified channel.
+ * Sends a notification when a user has moderator privileges removed on a specified channel. This includes moderators who remove their own moderator status, moderators that the broadcaster bans or puts in a timeout, and moderators who are made a VIP.
 
  * ### Authorization
- * Must have `moderation:read` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderation:read` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderation:read` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.moderator.remove";
@@ -24,10 +26,12 @@ export interface Condition {
 
 /**
  * ## [channel.moderator.remove](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelmoderatorremove)
- * Sends a notification when a user has moderator privileges removed on a specified channel.
+ * Sends a notification when a user has moderator privileges removed on a specified channel. This includes moderators who remove their own moderator status, moderators that the broadcaster bans or puts in a timeout, and moderators who are made a VIP.
 
  * ### Authorization
- * Must have `moderation:read` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderation:read` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderation:read` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

@@ -3,12 +3,12 @@ import { SharedTrainParticipant, TopContributor } from "./begin";
 
 /**
  * ## [channel.hype_train.progress](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelhype_trainprogress)
- * Sends a notification when a Hype Train makes progress on the specified channel. These notifications are sent periodically while a Hype Train is making progress. EventSub does not make strong assurances about the order of message delivery, so it is possible to receive channel {@link Main.EventSub.ChannelHypeTrainProgress | channel.hype_train.progress} before you receive the corresponding {@link Main.EventSub.ChannelHypeTrainBegin | channel.hype_train.begin}.
-
- * When the Hype Train is over, {@link Main.EventSub.ChannelHypeTrainEnd | channel.hype_train.end} is emitted.
+ * Sends a notification when a Hype Train makes progress on the specified channel. channel.hype_train.progress notifications are sent periodically while a Hype Train is making progress. EventSub does not make strong assurances about the order of message delivery, so it is possible to receive channel.hype_train.progress before you receive the corresponding {@link Main.EventSub.ChannelHypeTrainBegin | channel.hype_train.begin}. When the Hype Train is over, {@link Main.EventSub.ChannelHypeTrainEnd | channel.hype_train.end} is emitted.
 
  * ### Authorization
- * Must have `channel:read:hype_train` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:hype_train` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:hype_train` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.hype_train.progress";
@@ -27,12 +27,12 @@ export interface Condition {
 
 /**
  * ## [channel.hype_train.progress](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelhype_trainprogress)
- * Sends a notification when a Hype Train makes progress on the specified channel. These notifications are sent periodically while a Hype Train is making progress. EventSub does not make strong assurances about the order of message delivery, so it is possible to receive channel {@link Main.EventSub.ChannelHypeTrainProgress | channel.hype_train.progress} before you receive the corresponding {@link Main.EventSub.ChannelHypeTrainBegin | channel.hype_train.begin}.
-
- * When the Hype Train is over, {@link Main.EventSub.ChannelHypeTrainEnd | channel.hype_train.end} is emitted.
+ * Sends a notification when a Hype Train makes progress on the specified channel. channel.hype_train.progress notifications are sent periodically while a Hype Train is making progress. EventSub does not make strong assurances about the order of message delivery, so it is possible to receive channel.hype_train.progress before you receive the corresponding {@link Main.EventSub.ChannelHypeTrainBegin | channel.hype_train.begin}. When the Hype Train is over, {@link Main.EventSub.ChannelHypeTrainEnd | channel.hype_train.end} is emitted.
 
  * ### Authorization
- * Must have `channel:read:hype_train` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:hype_train` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:hype_train` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -74,8 +74,8 @@ export interface _PayloadEvent {
 	started_at: string;
 	/** The time when the Hype Train expires. The expiration is extended when the Hype Train reaches a new level. */
 	expires_at: string;
-	/** The type of the Hype Train. Possible values are: `treasure`, `golden_kappa`, `regular` */
-	type: "treasure" | "golden_kappa" | "regular";
+	/** The type of the Hype Train. Possible values are: `treasure`, `golden_kappa`, `mythic`, `regular` */
+	type: "treasure" | "golden_kappa" | "mythic" | "regular";
 	/** Indicates if the Hype Train is shared. When `true`, {@link shared_train_participants} will contain the list of broadcasters the train is shared with. */
 	is_shared_train: boolean;
 }

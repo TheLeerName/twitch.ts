@@ -28,8 +28,6 @@ export interface RequestQueryParameters {
 	first?: number;
 	/** The cursor used to get the next page of results. The **Pagination** object in the response contains the cursor’s value. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	after?: string;
-	/** The cursor used to get the previous page of results. The **Pagination** object in the response contains the cursor’s value. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
-	before?: string;
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
@@ -81,7 +79,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 			user_id: params.user_id,
 			first: params.first,
 			after: params.after,
-			before: params.before,
 		},
 		...params.config,
 	};
@@ -96,9 +93,13 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the list of banned users.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The request specified too many `user_id` query parameters.
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
- * ㅤ|The user access token must include the **moderation:read** scope.
+ * ㅤ|The user access token must include the **moderation:read** or **moderator:manage:banned_users** scope.
+ * ㅤ|If you use an app access token, the user in `broadcaster_id` must have authorized your app with the **moderation:read** or **moderator:manage:banned_users** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  */

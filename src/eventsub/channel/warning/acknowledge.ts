@@ -2,10 +2,14 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.warning.acknowledge](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelwarningacknowledge)
- * Sends a notification when a warning is acknowledged by a user. Broadcasters and moderators can see the warning’s details.
+ * Sends a notification when a user acknowledges a warning they received in the broadcaster's chat. The notification identifies the broadcaster and the user. It doesn't include the warning's reason, the chat rules cited, or the moderator who issued it; to get those, subscribe to {@link Main.EventSub.ChannelWarningSend | channel.warning.send}.
+
+ * **NOTE:** Only the warned user can acknowledge a warning, and only their acknowledgement sends this notification. If the user is warned again before acknowledging, the new warning replaces the old one, so you receive a single channel.warning.acknowledge notification even though you received a {@link Main.EventSub.ChannelWarningSend | channel.warning.send} notification for each warning.
 
  * ### Authorization
- * Must have the `moderator:read:warnings` or `moderator:manage:warnings` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:warnings` or `moderator:manage:warnings` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:warnings` or `moderator:manage:warnings` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.warning.acknowledge";
@@ -26,10 +30,14 @@ export interface Condition {
 
 /**
  * ## [channel.warning.acknowledge](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelwarningacknowledge)
- * Sends a notification when a warning is acknowledged by a user. Broadcasters and moderators can see the warning’s details.
+ * Sends a notification when a user acknowledges a warning they received in the broadcaster's chat. The notification identifies the broadcaster and the user. It doesn't include the warning's reason, the chat rules cited, or the moderator who issued it; to get those, subscribe to {@link Main.EventSub.ChannelWarningSend | channel.warning.send}.
+
+ * **NOTE:** Only the warned user can acknowledge a warning, and only their acknowledgement sends this notification. If the user is warned again before acknowledging, the new warning replaces the old one, so you receive a single channel.warning.acknowledge notification even though you received a {@link Main.EventSub.ChannelWarningSend | channel.warning.send} notification for each warning.
 
  * ### Authorization
- * Must have `channel:read:vips` or `channel:manage:vips` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:warnings` or `moderator:manage:warnings` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:warnings` or `moderator:manage:warnings` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

@@ -63,11 +63,7 @@ export interface User {
 		*  **NOTE:** This field has been deprecated (see [Get Users API endpoint – “view_count” deprecation](https://discuss.dev.twitch.tv/t/get-users-api-endpoint-view-count-deprecation/37777)). Any data in this field is not valid and should not be used.
 		*/
 	view_count: number;
-	/**
-	 * The user’s verified email address. The object includes this field only if the user access token includes the **user:read:email** scope.
-
-	 * If the request contains more than one user, only the user associated with the access token that provided consent will include an email address — the email address for all other users will be empty.
-	 */
+	/** The user's verified email address. The object includes this field only for the user in the user access token, and only if the token includes the **user:read:email** scope and the user has verified their email address. */
 	email?: string;
 	/** The UTC date and time that the user’s account was created. The timestamp is in RFC3339 format. */
 	created_at: string;
@@ -106,8 +102,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Description
  * -|-
  * 200 OK|Successfully retrieved the specified users’ information.
- * 400 Bad Request|The *id* or *login* query parameter is required unless the request uses a user access token.
- * ㅤ|The request exceeded the maximum allowed number of *id* and/or *login* query parameters.
+ * 400 Bad Request|The `id` or `login` query parameter is required unless the request uses a user access token.
+ * ㅤ|The request exceeded the maximum allowed number of `id` and/or `login` query parameters.
+ * ㅤ|An `id` or `login` value is malformed, for example, an ID that contains characters other than digits. One malformed value fails the whole request.
  * 401 Unauthorized|The Authorization header is required and must contain an app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID specified in the Client-Id header does not match the client ID specified in the access token.

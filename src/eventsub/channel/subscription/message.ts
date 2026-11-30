@@ -2,10 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.subscription.message](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscriptionmessage)
- * Sends a notification when a user sends a resubscription chat message in a specific channel.
+ * Sends a notification when a user shares their resubscription in a specific channel's chat, with or without a message. In some cases, Twitch also posts a resubscription notice on its own when a user who has subscribed to the channel before starts a new subscription to it. That notice also sends this notification, with an empty message.
 
  * ### Authorization
- * Must have `channel:read:subscriptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.subscription.message";
@@ -24,10 +26,12 @@ export interface Condition {
 
 /**
  * ## [channel.subscription.message](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscriptionmessage)
- * Sends a notification when a user sends a resubscription chat message in a specific channel.
+ * Sends a notification when a user shares their resubscription in a specific channel's chat, with or without a message. In some cases, Twitch also posts a resubscription notice on its own when a user who has subscribed to the channel before starts a new subscription to it. That notice also sends this notification, with an empty message.
 
  * ### Authorization
- * Must have `channel:read:subscriptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -56,8 +60,13 @@ export interface PayloadEvent {
 	broadcaster_user_login: string;
 	/** The broadcaster display name. */
 	broadcaster_user_name: string;
-	/** The tier of the user’s subscription. */
-	tier: string;
+	/**
+	 * The tier of the user's subscription. Valid values are:
+	 * - `1000` - First level of paid or Prime subscription.
+	 * - `2000` - Second level of paid subscription.
+	 * - `3000` - Third level of paid subscription.
+	 */
+	tier: "1000" | "2000" | "3000";
 	/** An object that contains the resubscription message and emote information needed to recreate the message. */
 	message: {
 		/** The text of the resubscription chat message. */

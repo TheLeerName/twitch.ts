@@ -127,7 +127,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the `extension_id` query parameter must match the client ID in the access token.
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
- * 404 Not Found|One or more of the transaction IDs specified using the `id` query parameter were not found.
+ * 404 Not Found|A transaction specified in the `id` query parameter belongs to an extension other than the one in `extension_id`.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

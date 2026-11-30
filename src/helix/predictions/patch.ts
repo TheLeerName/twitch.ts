@@ -87,6 +87,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The user access token must include the **channel:manage:predictions** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
+ * 403 Forbidden|The prediction in the `id` field belongs to another broadcaster.
  * 404 Not Found|The prediction in the `id` field was not found.
  * ㅤ|The outcome in the `winning_outcome_id` field was not found.
  */

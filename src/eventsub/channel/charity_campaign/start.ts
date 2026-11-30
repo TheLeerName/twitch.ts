@@ -2,12 +2,14 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.charity_campaign.start](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelcharity_campaignstart)
- * Sends a notification when the broadcaster starts a charity campaign.
+ * Sends a notification when the broadcaster starts a charity campaign, or resumes a charity campaign that they stopped. A resumed campaign keeps its `id`, and its `current_amount` includes the donations it received before it was stopped.
 
  * It’s possible to receive this event after the {@link Main.EventSub.ChannelCharityCampaignProgress | Progress} event.
 
  * ### Authorization
- * Requires the `channel:read:charity` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:charity` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:charity` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.charity_campaign.start";
@@ -31,7 +33,9 @@ export interface Condition {
  * It’s possible to receive this event after the {@link Main.EventSub.ChannelCharityCampaignProgress | Progress} event.
 
  * ### Authorization
- * Requires the `channel:read:charity` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:charity` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:charity` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -51,11 +55,11 @@ export interface PayloadEvent {
 	/** An ID that identifies the charity campaign. */
 	id: string;
 	/** An ID that identifies the broadcaster that’s running the campaign. */
-	broadcaster_id: string;
+	broadcaster_user_id: string;
 	/** The broadcaster’s login name. */
-	broadcaster_login: string;
+	broadcaster_user_login: string;
 	/** The broadcaster’s display name. */
-	broadcaster_name: string;
+	broadcaster_user_name: string;
 	/** The charity’s name. */
 	charity_name: string;
 	/** A description of the charity. */

@@ -83,15 +83,18 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the broadcaster’s list of chatters.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
- * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * ㅤ|The `moderator_id` query parameter is required.
- * ㅤ|The ID in the `moderator_id` query parameter is not valid.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
+ * ㅤ|The cursor specified in the `after` query parameter is past the end of the list, which can happen if users left the chat room after you got the cursor.
  * 401 Unauthorized|The ID in the `moderator_id` query parameter must match the user ID in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:read:chatters** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:read:chatters** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user in the `moderator_id` query parameter is not one of the broadcaster's moderators.
+ * 404 Not Found|The ID in the `broadcaster_id` query parameter was not found.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

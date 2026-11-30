@@ -80,15 +80,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
  * ㅤ|The `reward_id` query parameter is required.
  * ㅤ|The `id` query parameter is required.
- * ㅤ|The value in the `status` query parameter is not valid.
+ * ㅤ|The `status` field is required and must be CANCELED or FULFILLED.
  * 401 Unauthorized|The Authorization header is required and must specify a user access token.
  * ㅤ|The user access token must include the **channel:manage:redemptions** scope.
+ * ㅤ|The ID in broadcaster_id must match the user ID in the user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|The ID in the Client-Id header must match the client ID used to create the custom reward.
  * ㅤ|The broadcaster is not a partner or affiliate.
  * 404 Not Found|The custom reward specified in the `reward_id` query parameter was not found.
- * ㅤ|The redemptions specified using the `id` query parameter were not found or their statuses weren't marked as UNFULFILLED.
+ * ㅤ|None of the redemptions specified using the `id` query parameter were found among the reward's UNFULFILLED redemptions.
  * 500 Internal Server Error|An internal server error occurred. Please report this issue on [our issue tracker](https://github.com/twitchdev/issues/).
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

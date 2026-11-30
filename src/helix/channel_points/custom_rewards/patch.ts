@@ -104,24 +104,28 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Update Custom Reward](https://dev.twitch.tv/docs/api/reference/#update-custom-reward)
  * Updates a custom reward. The app used to create the reward is the only app that may update the reward.
 
- * **NOTE:** The body of the request should contain only the fields you’re updating.
+ * **NOTE:** Each limit setting is updated as a pair: `is_max_per_stream_enabled` with `max_per_stream`, `is_max_per_user_per_stream_enabled` with `max_per_user_per_stream`, and `is_global_cooldown_enabled` with `global_cooldown_seconds`. If you specify one field of a pair, also specify the other; the field you omit is set to **false** or **0**. For example, specifying only `max_per_stream` turns off the per-stream limit.
 
  * ### Response Codes
  * HTTP Code|Description
  * -|-
  * 200 OK|Successfully updated the custom reward.
- * 400 Bad Request|ul>
- * ㅤ|The `broadcaster_id` query parameter is required.
+ * 400 Bad Request|The `broadcaster_id` query parameter is required.
  * ㅤ|The `id` query parameter is required.
  * ㅤ|The `title` must contain a minimum of 1 character and a maximum of 45 characters.
  * ㅤ|The `title` must be unique amongst all of the broadcaster's custom rewards.
  * ㅤ|The `cost` field must contain a minimum of 1 point.
- * ㅤ|The `prompt` field is limited to a maximum of 200 characters.
+ * ㅤ|The `background_color` must be in Hex format (for example, #00E5CB).
+ * ㅤ|AutoMod rejected the content in the title or prompt field.
  * ㅤ|If `is_max_per_stream_enabled` is **true**, the minimum value for `max_per_stream` is 1.
  * ㅤ|If `is_max_per_user_per_stream_enabled` is **true**, the minimum value for `max_per_user_per_stream` is 1.
  * ㅤ|If `is_global_cooldown_enabled` is **true**, the minimum value for `global_cooldown_seconds` is 1 and the maximum is 604800.
+ * ㅤ|The `max_per_stream` field is required if `is_max_per_stream_enabled` is **true**.
+ * ㅤ|The `max_per_user_per_stream` field is required if `is_max_per_user_per_stream_enabled` is **true**.
+ * ㅤ|The `global_cooldown_seconds` field is required if `is_global_cooldown_enabled` is **true**.
  * 401 Unauthorized|The Authorization header is required and must specify a user access token.
  * ㅤ|The user access token must include the **channel:manage:redemptions** scope.
+ * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.
  * ㅤ|The OAuth token is not valide.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|The ID in the Client-Id header must match the client ID used to create the custom reward.

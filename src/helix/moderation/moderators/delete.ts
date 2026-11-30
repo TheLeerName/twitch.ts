@@ -59,7 +59,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:moderators** scope.
  * ㅤ|The access token is not valid.
- * ㅤ|The ID in the `broadcaster_id` query parameter must match the user ID in the access token.
+ * ㅤ|The ID in the `broadcaster_id` query parameter must match the user ID in the access token, unless the user in the access token is removing themselves as a moderator.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 429 Too Many Requests|The broadcaster has exceeded the number of requests allowed within a 10-second window. See this endpoint's rate limits.
  */

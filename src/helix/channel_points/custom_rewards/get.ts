@@ -129,6 +129,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The request exceeds the maximum number of `id` query parameters that you may specify.
  * 401 Unauthorized|The Authorization header must specify a user access token.
  * ㅤ|The user access token must include the **channel:read:redemptions** scope.
+ * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|The broadcaster is not a partner or affiliate.

@@ -30,8 +30,6 @@ export interface RequestQueryParameters {
 	is_video_enabled?: boolean;
 	/** Flag indicating whether the user assigned to this slot is visible/can be heard from any public subscriptions. Generally, this determines whether or not the slot is enabled in any broadcasting software integrations. */
 	is_live?: boolean;
-	/** **Integer**. Value from 0-100 that controls the audio volume for shared views containing the slot. */
-	volume?: number;
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
@@ -55,7 +53,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 			is_audio_enabled: params.is_audio_enabled,
 			is_video_enabled: params.is_video_enabled,
 			is_live: params.is_live,
-			volume: params.volume,
 		},
 		...params.config,
 	};
@@ -69,12 +66,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Meaning
  * -|-
  * 204 No Content|Successfuly updated slot settings
- * 400 Bad Request|Missing `broadcaster_id` 
- * ㅤ|Missing `moderator_id` 
- * ㅤ|Missing or invalid `session_id` 
+ * 400 Bad Request|Missing `broadcaster_id`
+ * ㅤ|Missing `moderator_id`
+ * ㅤ|Missing or invalid `session_id`
  * ㅤ|Missing or invalid `slot_id`
- * 403 Forbidden|`moderator_id` is not a Guest Star moderator 
+ * ㅤ|At least one of `is_audio_enabled`, `is_video_enabled`, or `is_live` is required
+ * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:manage:guest_star** scope if it doesn't.
+ * 403 Forbidden|`moderator_id` is not a [Guest Star moderator](https://help.twitch.tv/s/article/stream-together#settings:~:text=Stream%20Together%20mods%20can%20take%20actions%20like%20inviting%20guests%2C%20reporting%20guests%2C%20removing%20guests%2C%20muting%20guests%2C%20and%20turning%20off%20guests%20video.)
  * ㅤ|The request is attempting to modify a restricted slot
+ * ㅤ|Moderators can't set `is_live` to **true** when the broadcaster's `is_moderator_send_live_enabled` setting is **false**
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

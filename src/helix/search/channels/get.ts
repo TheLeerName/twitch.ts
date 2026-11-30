@@ -94,9 +94,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Search Channels](https://dev.twitch.tv/docs/api/reference/#search-channels)
  * Gets the channels that match the specified query and have streamed content within the past 6 months.
 
- * The fields that the API uses for comparison depends on the value that the `live_only` query parameter is set to. If `live_only` is **false**, the API matches on the broadcaster’s login name. However, if `live_only` is **true**, the API matches on the broadcaster’s name and category name.
+ * The fields that the API uses for comparison depends on the value that the `live_only` query parameter is set to. If `live_only` is **false**, the API matches on the broadcaster's login name and display name. However, if `live_only` is **true**, the API matches on the broadcaster's login name, display name, and the name of the category they're streaming.
 
- * To match, the beginning of the broadcaster’s name or category must match the query string. The comparison is case insensitive. If the query string is angel_of_death, it matches all names that begin with angel_of_death. However, if the query string is a phrase like `angel of death`, it matches to names starting with angelofdeath or names starting with angel_of_death.
+ * If `live_only` is **false**, the broadcaster's login name or display name must begin with the query string. If `live_only` is **true**, the query string can also match the beginning of any word in those names or in the category name, and a phrase matches if each of its words does. The comparison is case insensitive, and close misspellings can also match. For example, the query string `angel of death` can match names that begin with `angelofdeath` or `angel_of_death`.
 
  * By default, the results include both live and offline channels. To get only live channels set the `live_only` query parameter to **true**.
 
@@ -108,6 +108,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 401 Unauthorized|The Authorization header is required and must contain an app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
+ * 503 Service Unavailable|The API couldn't get the details of the matching channels. Try the request again.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

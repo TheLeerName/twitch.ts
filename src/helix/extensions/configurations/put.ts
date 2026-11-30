@@ -68,10 +68,15 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Description
  * -|-
  * 204 No Content|Successfully updated the configuration.
- * 400 Bad Request|The `broadcaster_id` field is required if `segment` is set to developer or broadcaster.
+ * 400 Bad Request|The `extension_id` field is required.
+ * ㅤ|The `segment` field is required and must be set to **broadcaster**, **developer**, or **global**.
+ * ㅤ|The `broadcaster_id` field is required if `segment` is set to **developer** or **broadcaster**.
  * 401 Unauthorized|The Authorization header is required and must specify a JWT token.
  * ㅤ|The JWT token is not valid.
+ * ㅤ|The `user_id` field in the JWT must contain the ID of the user that owns the extension, or, for the broadcaster segment, the ID in `broadcaster_id`.
  * ㅤ|The Client-Id header is required.
+ * 422 Unprocessable Entity|The segment's content is larger than 5 KB.
+ * 422 Unprocessable Entity|The `broadcaster_id` field may not be set if `segment` is set to **global**.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

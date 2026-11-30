@@ -69,11 +69,14 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `extension_id` field in the request's body is required.
  * ㅤ|The `extension_version` field in the request's body is required.
  * ㅤ|The `text` field in the request's body is required.
+ * ㅤ|The `text` field in the request's body must contain non-whitespace characters.
  * ㅤ|The message is too long.
  * 401 Unauthorized|The Authorization header is required and must specify a JWT token.
- * ㅤ|The ID in the `broadcaster_id` query parameter must match the `channel_id` claim in the JWT.
+ * ㅤ|The `user_id` field in the JWT must contain the ID of the user that owns the extension or the ID in `broadcaster_id`.
+ * ㅤ|The extension must be active on the broadcaster's channel with chat enabled.
  * ㅤ|The JWT token is not valid.
  * ㅤ|The Client-Id header is required.
+ * 404 Not Found|The extension version in the `extension_version` field isn't installed on the broadcaster's channel.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

@@ -2,7 +2,9 @@ import * as Main from "../..";
 
 /**
  * ## [channel.raid](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelraid)
- * Sends a notification when a broadcaster raids another broadcaster’s channel.
+ * Sends a notification when a broadcaster raids another broadcaster's channel.
+
+ * The notification is sent when the raid starts and viewers are sent to the target channel, either because the broadcaster selected **Raid Now** or because the countdown ended. Creating or canceling a raid doesn't send a notification. Twitch sends the notification only for raids that it alerts the target channel about.
 
  * ### Authorization
  * No authorization required.
@@ -36,6 +38,8 @@ export interface ConditionToBroadcaster {
 /**
  * ## [channel.raid](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelraid)
  * Sends a notification when a broadcaster raids another broadcaster’s channel.
+
+ * The notification is sent when the raid starts and viewers are sent to the target channel, either because the broadcaster selected **Raid Now** or because the countdown ended. Creating or canceling a raid doesn't send a notification. Twitch sends the notification only for raids that it alerts the target channel about.
 
  * ### Authorization
  * No authorization required.

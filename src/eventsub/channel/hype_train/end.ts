@@ -6,7 +6,9 @@ import { SharedTrainParticipant, TopContributor } from "./begin";
  * Sends a notification when a Hype Train ends on the specified channel.
 
  * ### Authorization
- * Must have `channel:read:hype_train` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:hype_train` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:hype_train` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.hype_train.end";
@@ -28,7 +30,9 @@ export interface Condition {
  * Sends a notification when a Hype Train ends on the specified channel.
 
  * ### Authorization
- * Must have `channel:read:hype_train` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:hype_train` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:hype_train` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -68,8 +72,8 @@ export interface _PayloadEvent {
 	cooldown_ends_at: string;
 	/** The time when the Hype Train ended. */
 	ended_at: string;
-	/** The type of the Hype Train. Possible values are: `treasure`, `golden_kappa`, `regular` */
-	type: "treasure" | "golden_kappa" | "regular";
+	/** The type of the Hype Train. Possible values are: `treasure`, `golden_kappa`, `mythic`, `regular` */
+	type: "treasure" | "golden_kappa" | "mythic" | "regular";
 	/** Indicates if the Hype Train is shared. When `true`, {@link shared_train_participants} will contain the list of broadcasters the train is shared with. */
 	is_shared_train: boolean;
 }

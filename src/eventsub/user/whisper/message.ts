@@ -2,10 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [user.whisper.message](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userwhispermessage)
- * Sends a notification when a user receives a whisper. Event Triggers - Anyone whispers the specified user.
+ * Sends a notification when a user receives a whisper.
 
  * ### Authorization
- * Must have oauth scope `user:read:whispers` or `user:manage:whispers`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `user:read:whispers` or `user:manage:whispers` scope. The User ID associated with the token must match the `user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `user:read:whispers` or `user:manage:whispers` scope for the user represented by the `user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "user.whisper.message";
@@ -24,10 +26,12 @@ export interface Condition {
 
 /**
  * ## [user.whisper.message](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userwhispermessage)
- * Sends a notification when a user receives a whisper. Event Triggers - Anyone whispers the specified user.
+ * Sends a notification when a user receives a whisper.
 
  * ### Authorization
- * Must have oauth scope `user:read:whispers` or `user:manage:whispers`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `user:read:whispers` or `user:manage:whispers` scope. The User ID associated with the token must match the `user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `user:read:whispers` or `user:manage:whispers` scope for the user represented by the `user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

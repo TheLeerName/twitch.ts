@@ -30,10 +30,10 @@ export interface ResponseBody {
 export interface Snooze {
 	/** **Integer**. The number of snoozes available for the broadcaster. */
 	snooze_count: number;
-	/** The UTC timestamp when the broadcaster will gain an additional snooze, in RFC3339 format. */
-	snooze_refresh_at: string;
-	/** The UTC timestamp of the broadcaster’s next scheduled ad, in RFC3339 format. */
-	next_ad_at: string;
+	/** **Integer**. The time when the broadcaster will gain an additional snooze, as a Unix timestamp in seconds. */
+	snooze_refresh_at: number;
+	/** **Integer**. The time of the broadcaster's next scheduled ad, as a Unix timestamp in seconds. */
+	next_ad_at: number;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;
@@ -56,7 +56,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
 /**
  * ## [Snooze Next Ad](https://dev.twitch.tv/docs/api/reference/#snooze-next-ad)
- * If available, pushes back the timestamp of the upcoming automatic mid-roll ad by 5 minutes. This endpoint duplicates the snooze functionality in the creator dashboard’s Ads Manager.
+ * If available, pushes back the timestamp of the upcoming automatic mid-roll ad by 5 minutes. This endpoint duplicates the snooze functionality in the creator dashboard's Ads Manager.
 
  * ### Response Codes
  * Code|Description
@@ -65,7 +65,15 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 400 Bad Request|The channel is not currently live.
  * ㅤ|The broadcaster ID is not valid.
  * ㅤ|Channel does not have an upcoming scheduled ad break.
+ * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header is required and must contain a user access token or an app access token.
+ * ㅤ|The user access token must include the **channel:manage:ads** scope.
+ * ㅤ|If you use an app access token, the user in `broadcaster_id` must have authorized your app with the **channel:manage:ads** scope.
+ * ㅤ|The access token is not valid.
+ * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
+ * 404 Not Found|The ID in `broadcaster_id` was not found.
  * 429 Too Many Requests|Channel has no snoozes left.
+ * ㅤ|Another ad or snooze request for the channel is in progress. Try again shortly.
  * 500 Internal Server Error|An internal server error occurred. Please report this issue on [our issue tracker](https://github.com/twitchdev/issues/).
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

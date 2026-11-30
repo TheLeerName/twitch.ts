@@ -79,11 +79,12 @@ export interface HypeTrainCurrent {
 	 * The type of the Hype Train. Possible values are: 
 	 * - **treasure**
 	 * - **golden_kappa**
+	 * - **mythic**
 	 * - **regular**
 
-		* [Learn More](https://help.twitch.tv/s/article/hype-train-guide#special)
-		*/
-	type: "treasure" | "golden_kappa" | "regular";
+	 * [Learn More](https://help.twitch.tv/s/article/hype-train-guide#special)
+	 */
+	type: "treasure" | "golden_kappa" | "mythic" | "regular";
 	/** Indicates if the Hype Train is shared. When true, shared_train_participants will contain the list of broadcasters the train is shared with. */
 	is_shared_train: boolean;
 }
@@ -144,6 +145,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 400 Bad Request|The ID in the `broadcaster_id` query parameter is not valid.
  * 401 Unauthorized|The OAuth token is not valid.
  * ㅤ|The Authorization header is required and must contain a user access token.
+ * ㅤ|The user access token must include the **channel:read:hype_train** scope.
+ * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.
  * 500 Internal Error|Internal Server Error.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

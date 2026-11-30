@@ -4,14 +4,12 @@ import * as Main from "../../..";
  * ## [channel.shoutout.receive](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelshoutoutreceive)
  * Sends a notification when the specified broadcaster receives a Shoutout.
 
- * **NOTE:** Sent only if Twitch posts the Shoutout to the broadcaster’s activity feed.
+ * **NOTE:** This event isn't sent in all cases, such as when the Shoutout isn't posted to the broadcaster's activity feed.
 
  * ### Authorization
- * Requires the `moderator:read:shoutouts` or `moderator:manage:shoutouts` scope.
-
- * If you use [webhooks](https://dev.twitch.tv/docs/eventsub/handling-webhook-events), the user in `moderator_user_id` must have granted your app (client ID) one of the above permissions prior to your app subscribing to this subscription type.
-
- * If you use [WebSockets](https://dev.twitch.tv/docs/eventsub/handling-websocket-events), the ID in `moderator_user_id` must match the user ID in the user access token.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:shoutouts` or `moderator:manage:shoutouts` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:shoutouts` or `moderator:manage:shoutouts` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.shoutout.receive";
@@ -34,14 +32,12 @@ export interface Condition {
  * ## [channel.shoutout.receive](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelshoutoutreceive)
  * Sends a notification when the specified broadcaster receives a Shoutout.
 
- * **NOTE:** Sent only if Twitch posts the Shoutout to the broadcaster’s activity feed.
+ * **NOTE:** This event isn't sent in all cases, such as when the Shoutout isn't posted to the broadcaster's activity feed.
 
  * ### Authorization
- * Requires the `moderator:read:shoutouts` or `moderator:manage:shoutouts` scope.
-
- * If you use [webhooks](https://dev.twitch.tv/docs/eventsub/handling-webhook-events), the user in `moderator_user_id` must have granted your app (client ID) one of the above permissions prior to your app subscribing to this subscription type.
-
- * If you use [WebSockets](https://dev.twitch.tv/docs/eventsub/handling-websocket-events), the ID in `moderator_user_id` must match the user ID in the user access token.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:shoutouts` or `moderator:manage:shoutouts` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:shoutouts` or `moderator:manage:shoutouts` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

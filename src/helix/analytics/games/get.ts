@@ -110,15 +110,19 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved the broadcaster’s analytics reports.
  * 400 Bad Request|The start and end dates are optional but if you specify one, you must specify the other.
  * ㅤ|The end date must be equal to or later than the start date.
+ * ㅤ|The `started_at` and `ended_at` query parameters must be in RFC3339 format.
+ * ㅤ|The ID in the `game_id` query parameter must be numeric.
  * ㅤ|The cursor specified in the `after` query parameter is not valid.
- * ㅤ|The resource supports only forward pagination (use the `after` query parameter).
  * ㅤ|The `first` query parameter is outside the allowed range of values.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **analytics:read:games** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The Client-Id header is required.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.
+ * 403 Forbidden|The user in the access token doesn't have permission to view the analytics of the game specified in the `game_id` query parameter.
+ * ㅤ|Analytics aren't available for the game specified in the `game_id` query parameter.
  * 404 Not Found|The game specified in the `game_id` query parameter was not found.
+ * ㅤ|The game specified in the `game_id` query parameter has no analytics data for the reporting window.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

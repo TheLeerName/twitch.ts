@@ -66,7 +66,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Get Games](https://dev.twitch.tv/docs/api/reference/#get-games)
  * Gets information about specified categories or games.
 
- * You may get up to 100 categories or games by specifying their ID or name. You may specify all IDs, all names, or a combination of IDs and names. If you specify a combination of IDs and names, the total number of IDs and names must not exceed 100.
+ * You may get up to 100 categories or games by specifying their ID or name. You may specify all IDs, all names, or a combination of IDs and names. If you specify a combination of IDs and names, the total number of IDs and names must not exceed 100. You must specify at least one `id`, `name`, or `igdb_id` query parameter.
 
  * ### Response Codes
  * Code|Description

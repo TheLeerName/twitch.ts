@@ -3,12 +3,12 @@ import { MessageFragment } from "../../channel/chat/message";
 
 /**
  * ## [automod.message.hold V2](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#automodmessagehold-v2)
- * Notifies a user if a message was caught by automod for review. Only public blocked terms trigger notifications, not private ones.
+ * Notifies a user if a message was caught by AutoMod for review. Messages that match any of the channel's private blocked terms or blocked links don't trigger a notification, even if they also match public ones.
 
  * ### Authorization
- * Requires a user access token that includes the `moderator:manage:automod` scope. The ID in the `moderator_user_id` condition parameter must match the user ID in the access token. If app access token used, then additionally requires the `moderator:manage:automod` scope for the moderator.
-
- * The moderator must be a moderator or broadcaster for the specified broadcaster.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:manage:automod` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:manage:automod` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "automod.message.hold";
@@ -29,12 +29,12 @@ export interface Condition {
 
 /**
  * ## [automod.message.hold V2](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#automodmessagehold-v2)
- * Notifies a user if a message was caught by automod for review. Only public blocked terms trigger notifications, not private ones.
+ * Notifies a user if a message was caught by AutoMod for review. Messages that match any of the channel's private blocked terms or blocked links don't trigger a notification, even if they also match public ones.
 
  * ### Authorization
- * Requires a user access token that includes the `moderator:manage:automod` scope. The ID in the `moderator_user_id` condition parameter must match the user ID in the access token. If app access token used, then additionally requires the `moderator:manage:automod` scope for the moderator.
-
- * The moderator must be a moderator or broadcaster for the specified broadcaster.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:manage:automod` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:manage:automod` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -49,7 +49,7 @@ export function isMessageNotification(message: Main.EventSub.Message): message i
 export type Metadata = Main.EventSub.MetadataWithSubscription<"notification", Payload["subscription"]>;
 
 export type Payload = Main.EventSub.Payload<Main.EventSub.PayloadSubscription<RequestBody>, PayloadEvent>;
-export type PayloadEvent = PayloadEventAutomod | PayloadEventBlockedTermOrLink;
+export type PayloadEvent = PayloadEventAutomod | PayloadEventBlockedTermOrLink | PayloadEventUnknown;
 /** Used only for extending by interfaces. */
 export interface _PayloadEvent {
 	/** The ID of the broadcaster specified in the request. */
@@ -75,7 +75,7 @@ export interface _PayloadEvent {
 	};
 	/** The timestamp of when automod saved the message. */
 	held_at: string;
-	/** The reason why the message was caught. */
+	/** The reason why the message was caught. `unknown` - AutoMod held the message for a reason that isn't listed here. */
 	reason: string;
 }
 export interface PayloadEventAutomod extends _PayloadEvent {
@@ -84,7 +84,7 @@ export interface PayloadEventAutomod extends _PayloadEvent {
 	automod: {
 		/** The category of the caught message. */
 		category: string;
-		/** **Integer**. The level of severity (1-4). */
+		/** **Integer**. The level of severity, from 1 to 4, where 1 is the most severe. AutoMod holds a message when its level is at or below the channel's AutoMod level for that category. Is 0 if AutoMod couldn't determine the category. */
 		level: 1 | 2 | 3 | 4;
 		/** The bounds of the text that caused the message to be caught. */
 		boundaries: TextBoundary[];
@@ -108,6 +108,10 @@ export interface PayloadEventBlockedTermOrLink extends _PayloadEvent {
 			owner_broadcaster_user_name: string;
 		}[];
 	};
+}
+export interface PayloadEventUnknown extends _PayloadEvent {
+	/** AutoMod held the message for a reason that isn't listed here. */
+	reason: "unknown";
 }
 
 export interface TextBoundary {

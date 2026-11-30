@@ -72,16 +72,19 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
  * It may take a few minutes for the list to include or remove broadcasters that have recently gone live or stopped broadcasting.
 
+ * If the extension requires configuration through the configuration service, the list includes only broadcasters whose broadcaster and developer configuration segments have the required versions.
+
  * ### Response Codes
  * Code|Description
  * -|-
- * 200 OK|Successfully retrieved the list of broadcasters.
+ * 200 OK|Successfully retrieved the list of broadcasters. The list is empty if no broadcasters that use the extension are streaming live.
  * 400 Bad Request|The `extension_id` query parameter is required.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
  * ㅤ|The pagination cursor is not valid.
  * 401 Unauthorized|The Authorization header is required and must specify an app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
- * 404 Not Found|The extension specified in the `extension_id` query parameter was not found or it's not being used in a live stream.
+ * 404 Not Found|The extension specified in the `extension_id` query parameter was not found or hasn't been released.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

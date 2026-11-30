@@ -16,7 +16,11 @@ export interface Authorization {
 }
 
 export interface RequestQueryParameters {
-	/** An ID that identifies the entitlement to get. You may specify a maximum of 100 IDs. */
+	/**
+	 * An ID that identifies the entitlement to get. You may specify a maximum of 100 IDs.
+	 * 
+	 * If you specify `id`, the `user_id`, `game_id`, and `fulfillment_status` filters don't apply.
+	 */
 	id?: string | string[];
 	/** An ID that identifies a user that was granted entitlements. */
 	user_id?: string;
@@ -116,6 +120,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in the `user_id` query parameter must match the user ID in the user access token.
  * ㅤ|The client in the access token is not associated with a known organization.
  * ㅤ|The owner of the client in the access token is not a member of the organization.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The request exceeds the maximum number of `id` query parameters that you may specify.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The ID in the Client-Id header must match the Client ID in the access token.
  * ㅤ|The Authorization header is required and must specify an app access token or user access token.
  * ㅤ|The access token is not valid.

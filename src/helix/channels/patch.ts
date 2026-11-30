@@ -8,7 +8,7 @@ export interface Authorization {
 	 */
 	client_id: string;
 	/**
-	 * An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes scope `channel:manage:broadcast`. It must belong to [developer app](https://dev.twitch.tv/docs/authentication/register-app/) specified in {@link client_id}.
+	 * An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes scope `channel:manage:broadcast` or `user:edit:broadcast`. It must belong to [developer app](https://dev.twitch.tv/docs/authentication/register-app/) specified in {@link client_id}.
 
 	 * For example: `"cfabdegwdoklmawdzdo98xt2fo512y"`
 	 */
@@ -24,7 +24,7 @@ export interface RequestQueryParameters {
 export interface RequestBody {
 	/** The ID of the game that the user plays. The game is not updated if the ID isn’t a game ID that Twitch recognizes. To unset this field, use “0” or “” (an empty string). */
 	game_id?: string;
-	/** The user’s preferred language. Set the value to an ISO 639-1 two-letter language code (for example, `en` for English). Set to “other” if the user’s preferred language is not a Twitch supported language. The language isn’t updated if the language code isn’t a Twitch supported language. */
+	/** The user's preferred language. Set the value to an ISO 639-1 two-letter language code (for example, en for English). Set to "other" if the user's preferred language is not a Twitch supported language. If the language code isn't a Twitch supported language, the request fails with a **400 Bad Request** error. */
 	broadcaster_language?: string;
 	/** The title of the user’s stream. You may not set this field to an empty string. */
 	title?: string;
@@ -99,26 +99,35 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 204 No Content|Successfully updated the channel’s properties.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The ID in broadcaster_id is not valid.
  * ㅤ|The request must update at least one property.
  * ㅤ|The `title` field may not contain an empty string.
  * ㅤ|The ID in `game_id` is not valid.
+ * ㅤ|The ID in `game_id` identifies a game that can't be set.
+ * ㅤ|The language code in `broadcaster_language` is not a supported language.
  * ㅤ|To update the `delay` field, the broadcaster must have partner status.
+ * ㅤ|The `delay` field must be between 0 and 900 seconds.
  * ㅤ|The list in the `tags` field exceeds the maximum number of tags allowed.
  * ㅤ|A tag in the `tags` field exceeds the maximum length allowed.
  * ㅤ|A tag in the `tags` field is empty.
  * ㅤ|A tag in the `tags` field contains special characters or spaces.
  * ㅤ|One or more tags in the `tags` field failed AutoMod review.
+ * ㅤ|The list in the `content_classification_labels` field contains more than 6 labels.
+ * ㅤ|A label in the `content_classification_labels` field has an empty `id`.
+ * ㅤ|A label in the `content_classification_labels` field isn't a supported label.
+ * ㅤ|The `content_classification_labels` field includes **MatureGame**, which you can't set.
  * ㅤ|Game restricted for user's age and region
  * ㅤ|Title exceeds the 140 character limit.
  * 401 Unauthorized|User requests CCL for a channel they don’t own
  * ㅤ|The ID in `broadcaster_id` must match the user ID found in the OAuth token.
  * ㅤ|The Authorization header is required and must specify a user access token.
- * ㅤ|The OAuth token must include the **channel:manage:broadcast** scope.
+ * ㅤ|The OAuth token must include the **channel:manage:broadcast** of **user:edit:broadcast** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|User requested gaming CCLs to be added to their channel
  * ㅤ|Unallowed CCLs declared for underaged authorized user in a restricted country
- * 409 Too Many Requests|User set the Branded Content flag too frequently
+ * 409 Conflict|The `is_branded_content` field can't be changed at this time.
+ * 429 Too Many Requests|The `is_branded_content` field was changed too frequently. Try again later.
  * 500 Internal server error| 
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {

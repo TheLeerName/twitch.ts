@@ -5,7 +5,9 @@ import * as Main from "../../..";
  * Sends a notification when a user runs a midroll commercial break, either manually or automatically via ads manager.
 
  * ### Authorization
- * Must have `channel:read:ads` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:ads` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:ads` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.ad_break.begin";
@@ -27,7 +29,9 @@ export interface Condition {
  * Sends a notification when a user runs a midroll commercial break, either manually or automatically via ads manager.
 
  * ### Authorization
- * Must have `channel:read:ads` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:ads` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:ads` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -44,7 +48,7 @@ export type Metadata = Main.EventSub.MetadataWithSubscription<"notification", Pa
 export type Payload = Main.EventSub.Payload<Main.EventSub.PayloadSubscription<RequestBody>, PayloadEvent>;
 export type PayloadSubscription = Main.EventSub.PayloadSubscription<RequestBody>;
 export interface PayloadEvent {
-	/** **Integer**. Length in seconds of the mid-roll ad break requested */
+	/** **Integer**. The length of the ad break, in seconds. This can differ from the length that was requested; for example, Twitch shortens a request that's longer than the maximum allowed for the channel. */
 	duration_seconds: number;
 	/** The UTC timestamp of when the ad break began, in RFC3339 format. Note that there is potential delay between this event, when the streamer requested the ad break, and when the viewers will see ads. */
 	started_at: string;
@@ -56,7 +60,7 @@ export interface PayloadEvent {
 	broadcaster_user_login: string;
 	/** The broadcaster’s user display name for the channel the ad was run on. */
 	broadcaster_user_name: string;
-	/** The ID of the user that requested the ad. For automatic ads, this will be the ID of the broadcaster. */
+	/** The ID of the user that requested the ad. For automatic ads, this is the ID of the broadcaster. If the ad break was synchronized from another channel during a co-streamed event, this is the ID of the channel that ran the original ad break, and `is_automatic` reflects that ad break. */
 	requester_user_id: string;
 	/** The login of the user that requested the ad. */
 	requester_user_login: string;

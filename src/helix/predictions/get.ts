@@ -75,7 +75,7 @@ export interface Prediction {
 	created_at: string;
 	/** The UTC date and time of when the Prediction ended. If `status` is ACTIVE, this is set to **null**. */
 	ended_at: string | null;
-	/** The UTC date and time of when the Prediction was locked. If `status` is not LOCKED, this is set to **null**. */
+	/** The UTC date and time of when the Prediction was locked. Is **null** if the Prediction hasn't been locked. */
 	locked_at: string | null;
 }
 
@@ -133,6 +133,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the list of predictions.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:read:predictions** scope.

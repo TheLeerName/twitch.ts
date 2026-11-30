@@ -3,10 +3,12 @@ import { Reward } from "./add";
 
 /**
  * ## [channel.channel_points_custom_reward_redemption.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchannel_points_custom_reward_redemptionupdate)
- * Sends a notification when a redemption of a channel points custom reward has been updated for the specified channel.
+ * Sends a notification when the status of a redemption of a channel points custom reward changes on the specified channel, for example when the redemption is marked as **fulfilled** or **canceled**. Changing the status of several redemptions at once sends one notification per redemption.
 
  * ### Authorization
- * Must have `channel:read:redemptions` or `channel:manage:redemptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:redemptions` or `channel:manage:redemptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:redemptions` or `channel:manage:redemptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.channel_points_custom_reward_redemption.update";
@@ -27,10 +29,12 @@ export interface Condition {
 
 /**
  * ## [channel.channel_points_custom_reward_redemption.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchannel_points_custom_reward_redemptionupdate)
- * Sends a notification when a redemption of a channel points custom reward has been updated for the specified channel.
+ * Sends a notification when the status of a redemption of a channel points custom reward changes on the specified channel, for example when the redemption is marked as **fulfilled** or **canceled**. Changing the status of several redemptions at once sends one notification per redemption.
 
  * ### Authorization
- * Must have `channel:read:redemptions` or `channel:manage:redemptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:redemptions` or `channel:manage:redemptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:redemptions` or `channel:manage:redemptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

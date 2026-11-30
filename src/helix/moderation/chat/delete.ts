@@ -61,12 +61,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 204 No Content|Successfully removed the specified messages.
  * 400 Bad Request|You may not delete another moderator's messages.
  * ㅤ|You may not delete the broadcaster's messages.
- * 401 Unauthorized|The Authorization header is required and must contain a user access token.
+ * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token is missing the **moderator:manage:chat_messages** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:manage:chat_messages** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.
  * 403 Forbidden|The user in `moderator_id` is not one of the broadcaster's moderators.
  * 404 Not Found|The ID in `message_id` was not found.
+ * ㅤ|The ID in `message_id` was not found.
+ * ㅤ|The user who sent the message in `message_id` was not found.
  * ㅤ|The specified message was created more than 6 hours ago.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {

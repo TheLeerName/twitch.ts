@@ -2,7 +2,9 @@ import * as Main from "../..";
 
 /**
  * ## [channel.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelupdate)
- * Sends a notification when any user sends a message to a channel’s chat room.
+ * Sends a notification when the category, title, [content classification labels](https://safety.twitch.tv/s/article/Content-Classification-Guidelines), or broadcast language of the broadcaster's channel changes. Changes made by the broadcaster, by one of their editors, or by Twitch (for example, when Twitch applies the **MatureGame** label because the channel's category is a mature-rated game) all send notifications.
+
+ * A single update can send more than one notification. Label changes and changes to the channel's other properties are sent separately, and a category change can be followed by a label change that Twitch makes. Each notification contains all of the channel's values as of when Twitch prepared it and doesn't say which property changed. To get the channel's current values, use {@link Main.Helix.GetChannelInformation | Get Channel Information}.
 
  * ### Authorization
  * No authorization required.
@@ -24,7 +26,9 @@ export interface Condition {
 
 /**
  * ## [channel.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelupdate)
- * Sends a notification when any user sends a message to a channel’s chat room.
+ * Sends a notification when the category, title, [content classification labels](https://safety.twitch.tv/s/article/Content-Classification-Guidelines), or broadcast language of the broadcaster's channel changes. Changes made by the broadcaster, by one of their editors, or by Twitch (for example, when Twitch applies the **MatureGame** label because the channel's category is a mature-rated game) all send notifications.
+
+ * A single update can send more than one notification. Label changes and changes to the channel's other properties are sent separately, and a category change can be followed by a label change that Twitch makes. Each notification contains all of the channel's values as of when Twitch prepared it and doesn't say which property changed. To get the channel's current values, use {@link Main.Helix.GetChannelInformation | Get Channel Information}.
 
  * ### Authorization
  * No authorization required.

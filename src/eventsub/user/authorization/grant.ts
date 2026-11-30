@@ -2,12 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [user.authorization.grant](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userauthorizationgrant)
- * Sends a notification when a user’s authorization has been granted to your client id.
+ * Sends a notification each time a user authorizes your client id. That's the first time they authorize your app, and again each time they authorize it afterwards through the authorization code, implicit grant, or device code flow. This includes when they grant additional scopes, and when Twitch approves the request without prompting them because they already granted the requested scopes (`force_verify` isn't **true**). Twitch sends the notification when the request is approved, whether or not your app then exchanges the code or gets a token. A repeat authorization has the same payload as the first one.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
+ * **NOTE:** You can't create this subscription with the WebSocket transport. Through a conduit, notifications are delivered to the conduit's shards, including WebSocket shards.
 
  * ### Authorization
- * Provided `client_id` must match the client id in the application access token.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The Client ID in the token must match the `client_id` specified in the condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "user.authorization.grant";
@@ -26,12 +26,12 @@ export interface Condition {
 
 /**
  * ## [user.authorization.grant](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#userauthorizationgrant)
- * Sends a notification when a user’s authorization has been granted to your client id.
+ * Sends a notification each time a user authorizes your client id. That's the first time they authorize your app, and again each time they authorize it afterwards through the authorization code, implicit grant, or device code flow. This includes when they grant additional scopes, and when Twitch approves the request without prompting them because they already granted the requested scopes (`force_verify` isn't **true**). Twitch sends the notification when the request is approved, whether or not your app then exchanges the code or gets a token. A repeat authorization has the same payload as the first one.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
+ * **NOTE:** You can't create this subscription with the WebSocket transport. Through a conduit, notifications are delivered to the conduit's shards, including WebSocket shards.
 
  * ### Authorization
- * Provided `client_id` must match the client id in the application access token.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The Client ID in the token must match the `client_id` specified in the condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

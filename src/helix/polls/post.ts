@@ -1,5 +1,5 @@
 import * as Main from "../..";
-import { Poll } from "./get";
+import { Poll } from "./patch";
 
 export interface Authorization {
 	/**
@@ -83,7 +83,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `duration` field is required.
  * ㅤ|The value in `duration` is outside the allowed range of values.
  * ㅤ|The value in `channel_points_per_vote` is outside the allowed range of values.
- * ㅤ|The value in `bits_per_vote` is outside the allowed range of values.
+ * ㅤ|The `channel_points_voting_enabled` field is **true**, but the broadcaster doesn't have Channel Points enabled.
  * ㅤ|The poll's `title` is too long.
  * ㅤ|The choice's `title` is too long.
  * ㅤ|The choice's `title` failed AutoMod checks.
@@ -94,6 +94,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The user access token is missing the **channel:manage:polls** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
+ * 403 Forbidden|The broadcaster is not a partner or affiliate.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

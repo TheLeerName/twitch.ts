@@ -3,10 +3,16 @@ import { MaxPerStream, MaxPerUserPerStream, Image, GlobalCooldown } from "./add"
 
 /**
  * ## [channel.channel_points_custom_reward.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchannel_points_custom_rewardupdate)
- * Sends a notification when a custom channel points reward has been updated for the specified channel.
+ * Sends a notification when a custom channel points reward is updated for the specified channel. A notification is sent when:
+ * - The reward is updated, including when it's paused or unpaused, or when a new custom image is uploaded for it.
+ * - A viewer redeems the reward and it has `max_per_stream` or `global_cooldown` enabled.
+ * - The broadcaster's stream starts, for each reward that has `max_per_stream` enabled and is in stock.
+ * - The broadcaster's stream ends, for each reward that has `max_per_stream` enabled.
 
  * ### Authorization
- * Must have `channel:read:redemptions` or `channel:manage:redemptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:redemptions` or `channel:manage:redemptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:redemptions` or `channel:manage:redemptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.channel_points_custom_reward.update";
@@ -27,10 +33,16 @@ export interface Condition {
 
 /**
  * ## [channel.channel_points_custom_reward.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchannel_points_custom_rewardupdate)
- * Sends a notification when a custom channel points reward has been updated for the specified channel.
+ * Sends a notification when a custom channel points reward is updated for the specified channel. A notification is sent when:
+ * - The reward is updated, including when it's paused or unpaused, or when a new custom image is uploaded for it.
+ * - A viewer redeems the reward and it has `max_per_stream` or `global_cooldown` enabled.
+ * - The broadcaster's stream starts, for each reward that has `max_per_stream` enabled and is in stock.
+ * - The broadcaster's stream ends, for each reward that has `max_per_stream` enabled.
 
  * ### Authorization
- * Must have `channel:read:redemptions` or `channel:manage:redemptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:redemptions` or `channel:manage:redemptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:redemptions` or `channel:manage:redemptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

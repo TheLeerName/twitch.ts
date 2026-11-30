@@ -71,7 +71,7 @@ export * as GetTopGames from "./games/top/get";
 export * as GetGames from "./games/get";
 export * as GetCreatorGoals from "./goals/get";
 export * as GetChannelGuestStarSettings from "./guest_star/channel_settings/get";
-export * as UpdateChannelGuestStarSettings from "./guest_star/channel_settings/put";
+export * as UpdateChannelGuestStarSettings from "./guest_star/channel_settings/patch";
 export * as GetGuestStarSession from "./guest_star/session/get";
 export * as CreateGuestStarSession from "./guest_star/session/post";
 export * as EndGuestStarSession from "./guest_star/session/delete";

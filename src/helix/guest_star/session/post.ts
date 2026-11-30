@@ -50,7 +50,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
 /**
  * ## [Create Guest Star Session](https://dev.twitch.tv/docs/api/reference/#create-guest-star-session)
- * Programmatically creates a Guest Star session on behalf of the broadcaster. Requires the broadcaster to be present in the call interface, or the call will be ended automatically.
+ * Requires the broadcaster to be present in the call interface. The session ends automatically when no one in it is connected to the call interface, for example, if the broadcaster doesn't join after creating the session. If guests are connected but the broadcaster isn't, the broadcaster is removed from their slot and the session continues until the last participant leaves.
 
  * ### Response Codes
  * Code|Meaning
@@ -58,9 +58,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully started the Guest Star session.
  * 400 Bad Request|Missing `broadcaster_id` 
  * ㅤ|Session limit reached (1 active call)
- * 401 Unauthorized|Phone verification missing
+ * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
+ * ㅤ|Phone verification missing
  * 403 Forbidden|Insufficient authorization for creating session
- * 409 Conflict|Broadcaster is already in another session
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

@@ -63,7 +63,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 401 Unauthorized|The Authorization header must specify an app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
- * 404 Not Found|The extension specified in the `extension_id` query parameter was not found or is not released.
+ * ㅤ|The version specified in the `extension_version` query parameter isn't released.
+ * 404 Not Found|The extension specified in the `extension_id` query parameter was not found or doesn't have a released version.
+ * ㅤ|The version specified in the `extension_version` query parameter was not found or was deleted.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

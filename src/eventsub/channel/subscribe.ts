@@ -2,10 +2,15 @@ import * as Main from "../..";
 
 /**
  * ## [channel.subscribe](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscribe)
- * Sends a notification when a specified channel receives a subscriber. This does not include resubscribes.
+ * Sends a notification when a user starts a new subscription to the specified channel, including when the user receives a gift subscription. This includes users who subscribe again after a previous subscription ended, users who upgrade to a higher tier, users who start a new recurring subscription after canceling their current one, and users who switch from a gift, Prime, or sub token subscription to a paid one. The notification is sent when the user subscribes, even if the new subscription doesn't start until the current one ends. Automatic renewals of a recurring subscription don't send a notification. To get the resubscription messages that users share in chat, use {@link Main.EventSub.ChannelSubscriptionMessage | channel.subscription.message}.
 
  * ### Authorization
  * Must have `channel:read:subscriptions` scope.
+
+ * ### Authorization
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.subscribe";
@@ -24,10 +29,12 @@ export interface Condition {
 
 /**
  * ## [channel.subscribe](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscribe)
- * Sends a notification when a specified channel receives a subscriber. This does not include resubscribes.
+ * Sends a notification when a user starts a new subscription to the specified channel, including when the user receives a gift subscription. This includes users who subscribe again after a previous subscription ended, users who upgrade to a higher tier, users who start a new recurring subscription after canceling their current one, and users who switch from a gift, Prime, or sub token subscription to a paid one. The notification is sent when the user subscribes, even if the new subscription doesn't start until the current one ends. Automatic renewals of a recurring subscription don't send a notification. To get the resubscription messages that users share in chat, use {@link Main.EventSub.ChannelSubscriptionMessage | channel.subscription.message}.
 
  * ### Authorization
- * Must have `channel:read:subscriptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

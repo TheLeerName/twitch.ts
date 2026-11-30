@@ -2,14 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [drop.entitlement.grant](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#dropentitlementgrant)
- * Sends a notification when an entitlement for a Drop is granted to a user.
+ * Sends a notification when a user claims a Drop and is granted an entitlement for it. Each reward in the claimed Drop that your game fulfills produces its own entitlement. Rewards that Twitch fulfills itself, such as badges and emotes, don't send this notification.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
-
- * **NOTE:** Payload structure is different from other subscription types. Events bound for these subscriptions are batched. Developers can expect to receive roughly 0-5 HTTP requests per second. HTTP request bodies will not exceed 250KB.
+ * **NOTE:** This subscription type is only supported by Webhooks.
 
  * ### Authorization
- * App access token required. The client ID associated with the access token must be owned by a user who is part of the specified organization.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The client ID in the access token must belong to an application owned by the organization specified in `organization_id`, and the application's owner must be a member of that organization. Twitch repeats this check before sending each notification. If it fails, for example because the application's owner left the organization, the subscription is revoked with status **authorization_revoked**.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "drop.entitlement.grant";
@@ -34,14 +32,12 @@ export interface Condition {
 
 /**
  * ## [drop.entitlement.grant](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#dropentitlementgrant)
- * Sends a notification when an entitlement for a Drop is granted to a user.
+ * Sends a notification when a user claims a Drop and is granted an entitlement for it. Each reward in the claimed Drop that your game fulfills produces its own entitlement. Rewards that Twitch fulfills itself, such as badges and emotes, don't send this notification.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
-
- * **NOTE:** Payload structure is different from other subscription types. Events bound for these subscriptions are batched. Developers can expect to receive roughly 0-5 HTTP requests per second. HTTP request bodies will not exceed 250KB.
+ * **NOTE:** This subscription type is only supported by Webhooks.
 
  * ### Authorization
- * App access token required. The client ID associated with the access token must be owned by a user who is part of the specified organization.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The client ID in the access token must belong to an application owned by the organization specified in `organization_id`, and the application's owner must be a member of that organization. Twitch repeats this check before sending each notification. If it fails, for example because the application's owner left the organization, the subscription is revoked with status **authorization_revoked**.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

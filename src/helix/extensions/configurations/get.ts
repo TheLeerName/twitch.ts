@@ -26,7 +26,7 @@ export interface RequestQueryParameters {
 	 * - developer
 	 * - global
 
-	 * You may specify one or more segments. Ignores duplicate segments.
+	 * You may specify one or more segments. If you don't specify a segment, the list in the response is empty.
 	 */
 	segment: "broadcaster" | "developer" | "global" | ("broadcaster" | "developer" | "global")[];
 }

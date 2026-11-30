@@ -2,12 +2,14 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.goal.begin](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelgoalbegin)
- * Notifies the subscriber when the specified broadcaster begins a goal.
+ * Notifies the subscriber when a goal begins on the specified broadcaster's channel. A goal begins when the broadcaster or one of the channel's editors creates it, or when Twitch starts one automatically. For example, when the stream ends, an achieved goal that's set to renew automatically is replaced by a new goal of the same type with a new target.
 
  * **NOTE:** It’s possible to receive this event after receiving {@link Main.EventSub.ChannelGoalProgress | Progress} events.
 
  * ### Authorization
- * Requires a user OAuth access token with scope set to `channel:read:goals`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:goals` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:goals` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.goal.begin";
@@ -26,12 +28,14 @@ export interface Condition {
 
 /**
  * ## [channel.goal.begin](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelgoalbegin)
- * Notifies the subscriber when the specified broadcaster begins a goal.
+ * Notifies the subscriber when a goal begins on the specified broadcaster's channel. A goal begins when the broadcaster or one of the channel's editors creates it, or when Twitch starts one automatically. For example, when the stream ends, an achieved goal that's set to renew automatically is replaced by a new goal of the same type with a new target.
 
  * **NOTE:** It’s possible to receive this event after receiving {@link Main.EventSub.ChannelGoalProgress | Progress} events.
 
  * ### Authorization
- * Requires a user OAuth access token with scope set to `channel:read:goals`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:goals` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:goals` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

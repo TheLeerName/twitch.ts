@@ -5,7 +5,9 @@ import * as Main from "../../..";
  * Sends a notification when a warning is sent to a user. Broadcasters and moderators can see the warning’s details.
 
  * ### Authorization
- * Must have the `moderator:read:warnings` or `moderator:manage:warnings` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:warnings` or `moderator:manage:warnings` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:warnings` or `moderator:manage:warnings` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.warning.send";
@@ -29,7 +31,9 @@ export interface Condition {
  * Sends a notification when a warning is sent to a user. Broadcasters and moderators can see the warning’s details.
 
  * ### Authorization
- * Must have the `moderator:read:warnings` or `moderator:manage:warnings` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:read:warnings` or `moderator:manage:warnings` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:read:warnings` or `moderator:manage:warnings` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

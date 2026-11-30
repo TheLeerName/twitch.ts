@@ -4,8 +4,12 @@ import * as Main from "../../..";
  * ## [channel.subscription.gift](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscriptiongift)
  * Sends a notification when a user gives one or more gifted subscriptions in a channel.
 
+ * **NOTE:** Gift subscriptions that Twitch sends in the channel also send a notification, for example the gifts that match a viewer's community gift during some gift-matching promotions. In these notifications, `user_id`, `user_login` and `user_name` identify the account that sent the gifts, and `total` is the number of gifts it sent. If the gift being matched was anonymous, those fields are **null** and `is_anonymous` is **true**.
+
  * ### Authorization
- * Must have `channel:read:subscriptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.subscription.gift";
@@ -26,8 +30,12 @@ export interface Condition {
  * ## [channel.subscription.gift](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelsubscriptiongift)
  * Sends a notification when a user gives one or more gifted subscriptions in a channel.
 
+ * **NOTE:** Gift subscriptions that Twitch sends in the channel also send a notification, for example the gifts that match a viewer's community gift during some gift-matching promotions. In these notifications, `user_id`, `user_login` and `user_name` identify the account that sent the gifts, and `total` is the number of gifts it sent. If the gift being matched was anonymous, those fields are **null** and `is_anonymous` is **true**.
+
  * ### Authorization
- * Must have `channel:read:subscriptions` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:subscriptions` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:subscriptions` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -59,7 +67,12 @@ export interface _PayloadEvent {
 	broadcaster_user_name: string;
 	/** **Integer**. The number of subscriptions in the subscription gift. */
 	total: number;
-	/** The tier of subscriptions in the subscription gift. Valid values are `1000`, `2000`, and `3000`. */
+	/**
+	 * The tier of subscriptions in the subscription gift. Valid values are:
+	 * - `1000` - First level of paid or Prime subscription.
+	 * - `2000` - Second level of paid subscription.
+	 * - `3000` - Third level of paid subscription.
+	 */
 	tier: "1000" | "2000" | "3000";
 	/** **Integer**. The number of subscriptions gifted by this user in the channel. This value is `null` for anonymous gifts or if the gifter has opted out of sharing this information. */
 	cumulative_total: number | null;

@@ -1,5 +1,5 @@
 import * as Main from "../..";
-import { Poll } from "./get";
+import { Poll as _Poll } from "./get";
 
 export interface Authorization {
 	/**
@@ -36,7 +36,18 @@ export interface ResponseBody {
 	data: [Poll];
 }
 
-export { Poll };
+export interface Poll extends Omit<_Poll, "status"> {
+	/**
+	 * The poll's status. Valid values are:
+	 * - ACTIVE — The poll is running.
+	 * - COMPLETED — The poll ended on schedule (see the `duration` field).
+	 * - TERMINATED — The poll was terminated before its scheduled end.
+	 * - ARCHIVED — The poll has been archived and is no longer visible on the channel.
+	 * - MODERATED — The poll was deleted.
+	 * - INVALID — Something went wrong while determining the state.
+	 */
+	status: "ACTIVE" | "COMPLETED" | "TERMINATED" | "ARCHIVED" | "MODERATED" | "INVALID";
+}
 
 export type ResponseBodyError = Main.ResponseBodyError;
 
@@ -71,12 +82,16 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `id` field is required.
  * ㅤ|The `status` field is required.
  * ㅤ|The value in the `status` field is not valid.
- * ㅤ|The poll must be active to terminate or archive it.
+ * ㅤ|To terminate the poll, its status must be ACTIVE.
+ * ㅤ|To archive the poll, its status must be ACTIVE, COMPLETED, or TERMINATED.
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:polls** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header must match the client ID specified in the access token.
+ * 403 Forbidden|The poll in the `id` field belongs to another broadcaster.
+ * ㅤ|The poll in the `id` field was deleted (its status is MODERATED).
+ * 404 Not Found|The poll in the `id` field was not found.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

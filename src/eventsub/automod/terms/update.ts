@@ -2,12 +2,12 @@ import * as Main from "../../..";
 
 /**
  * ## [automod.terms.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#automodtermsupdate)
- * Sends a notification when a broadcaster’s automod terms are updated. Changes to private terms are not sent.
+ * Sends a notification when a term is added to or removed from the broadcaster's AutoMod blocked terms or permitted terms list. Changes to private terms are not sent. Adding a term that's on the other list moves it to the new list. You receive only the **add_blocked** or **add_permitted** notification, not a **remove_permitted** or **remove_blocked** notification for the list the term left. If the broadcaster removes a blocked term without logging the removal for moderators, no notification is sent.
 
  * ### Authorization
- * Requires a user access token that includes the `moderator:manage:automod` scope. The ID in the `moderator_user_id` condition parameter must match the user ID in the access token. If app access token used, then additionally requires the `moderator:manage:automod` scope for the moderator.
-
- * The moderator must be a moderator or broadcaster for the specified broadcaster.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:manage:automod` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:manage:automod` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "automod.terms.update";
@@ -28,12 +28,12 @@ export interface Condition {
 
 /**
  * ## [automod.terms.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#automodtermsupdate)
- * Sends a notification when a broadcaster’s automod terms are updated. Changes to private terms are not sent.
+ * Sends a notification when a term is added to or removed from the broadcaster's AutoMod blocked terms or permitted terms list. Changes to private terms are not sent. Adding a term that's on the other list moves it to the new list. You receive only the **add_blocked** or **add_permitted** notification, not a **remove_permitted** or **remove_blocked** notification for the list the term left. If the broadcaster removes a blocked term without logging the removal for moderators, no notification is sent.
 
  * ### Authorization
- * Requires a user access token that includes the `moderator:manage:automod` scope. The ID in the `moderator_user_id` condition parameter must match the user ID in the access token. If app access token used, then additionally requires the `moderator:manage:automod` scope for the moderator.
-
- * The moderator must be a moderator or broadcaster for the specified broadcaster.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `moderator:manage:automod` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `moderator:manage:automod` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

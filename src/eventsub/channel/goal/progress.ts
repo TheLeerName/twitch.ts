@@ -2,12 +2,18 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.goal.progress](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelgoalprogress)
- * Notifies the subscriber when progress is made towards the specified broadcaster’s goal. Progress could be positive (added followers) or negative (lost followers).
+ * Notifies the subscriber when the specified broadcaster's goal is updated. Most updates report progress, which could be positive (added followers) or negative (lost followers). You also get this notification when the broadcaster or one of their editors changes the goal (for example, its description or target amount) and when they end the goal, so a notification doesn't always mean that `current_amount` changed.
 
  * **NOTE:** It’s possible to receive these events before receiving the {@link Main.EventSub.ChannelGoalBegin | Begin} event.
 
+ * **NOTE:** When the broadcaster or one of their editors ends a goal, you receive a Progress event as well as the {@link Main.EventSub.ChannelGoalEnd | End} event, in either order.
+
+ * **NOTE:** The broadcaster can have more than one active goal at a time, for example a follower goal, a subscription goal, and a Bits goal. You receive Progress events for each of them, so use the event's `id` field, which identifies the goal, to tell which goal an event is for.
+
  * ### Authorization
- * Requires a user OAuth access token with scope set to `channel:read:goals`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:goals` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:goals` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.goal.progress";
@@ -26,12 +32,18 @@ export interface Condition {
 
 /**
  * ## [channel.goal.progress](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelgoalprogress)
- * Notifies the subscriber when progress is made towards the specified broadcaster’s goal. Progress could be positive (added followers) or negative (lost followers).
+ * Notifies the subscriber when the specified broadcaster's goal is updated. Most updates report progress, which could be positive (added followers) or negative (lost followers). You also get this notification when the broadcaster or one of their editors changes the goal (for example, its description or target amount) and when they end the goal, so a notification doesn't always mean that `current_amount` changed.
 
  * **NOTE:** It’s possible to receive these events before receiving the {@link Main.EventSub.ChannelGoalBegin | Begin} event.
 
+ * **NOTE:** When the broadcaster or one of their editors ends a goal, you receive a Progress event as well as the {@link Main.EventSub.ChannelGoalEnd | End} event, in either order.
+
+ * **NOTE:** The broadcaster can have more than one active goal at a time, for example a follower goal, a subscription goal, and a Bits goal. You receive Progress events for each of them, so use the event's `id` field, which identifies the goal, to tell which goal an event is for.
+
  * ### Authorization
- * Requires a user OAuth access token with scope set to `channel:read:goals`.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:goals` scope. The User ID associated with the token must match the `broadcaster_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:goals` scope for the user represented by the `broadcaster_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

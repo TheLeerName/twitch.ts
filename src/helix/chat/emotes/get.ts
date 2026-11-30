@@ -123,6 +123,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved broadcaster's list of custom emotes.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * 401 Unauthorized|The Authorization header is required and must specify a valid app access token or user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.

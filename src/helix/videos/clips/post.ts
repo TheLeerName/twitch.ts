@@ -82,22 +82,23 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 202 Accepted|Successfully started the clip process.
  * 400 Bad Request|Validation errors: Invalid source type, missing required fields.
- * ㅤ|The broadcaster_id query parameter is required.
- * ㅤ|The ID in the broadcaster_id query parameter was not found.
+ * ㅤ|The `broadcaster_id` query parameter is required.
  * ㅤ|The category is not clippable.
  * ㅤ|The title did not pass AutoMod checks.
- * ㅤ|Broadcaster is banned.
- * 401 Unauthorized|The Authorization header is required and must specify user access token.
+ * ㅤ|The value of `vod_offset` must be greater than or equal to the value of `duration`.
+ * ㅤ|The VOD in `vod_id` was not found, or it doesn't belong to the broadcaster in `broadcaster_id`.
+ * 401 Unauthorized|The ID in `editor_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header is required and must specify user access token.
  * ㅤ|The user access token must include the **editor:manage:clips** or **channel:manage:clips** scope.
+ * ㅤ|If you use an app access token, the user in `editor_id` must have authorized your app with the **editor:manage:clips** or **channel:manage:clips** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|The broadcaster has restricted the ability to capture clips to followers and/or subscribers only.
  * ㅤ|The specified broadcaster has not enabled clips on their channel.
  * ㅤ|The user defined by the `editor_id` is not authorized to create Clips.
  * ㅤ|The user is banned or timed out from the broadcaster's channel.
- * 404 Not Found|The broadcaster in the `broadcaster_id` query parameter must be broadcasting live.
- * ㅤ|The VOD is not found..
- * ㅤ|The `broadcaster_id` or the `editor_id` does not exist.
+ * 404 Not Found|The VOD is not found.
+ * ㅤ|The broadcaster is banned.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

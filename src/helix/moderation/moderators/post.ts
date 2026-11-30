@@ -57,12 +57,14 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in `user_id` was not found.
  * ㅤ|The user in `user_id` is already a moderator in the broadcaster's chat room.
  * ㅤ|The user in `user_id` cannot become a moderator because they're banned from the channel.
+ * ㅤ|The user in `user_id` cannot become a moderator because they blocked the broadcaster or the broadcaster blocked them.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:moderators** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the `broadcaster_id` query parameter must match the user ID in the access token.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 422 Unprocessable Entity|The user in `user_id` is a VIP. To make them a moderator, you must first remove them as a VIP (see {@link Helix.RemoveVIP | Remove VIP}).
+ * ㅤ|The broadcaster's channel has reached the maximum number of moderators.
  * 429 Too Many Requests|The broadcaster has exceeded the number of requests allowed within a 10-second window. See this endpoint's rate limits.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {

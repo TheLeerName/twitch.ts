@@ -38,20 +38,26 @@ export interface ResponseBody {
 	};
 }
 
-export interface ExtensionType {
-	/** A Boolean value that determines the extension’s activation state. If **false**, the user has not configured this type of extension. */
-	active: boolean;
+export type ExtensionType = {
+	/** A Boolean value that determines the extension's activation state. If **false**, the user has not configured this panel extension, and the object contains only this field. */
+	active: false;
+} | {
+	/** A Boolean value that determines the extension's activation state. If **false**, the user has not configured this panel extension, and the object contains only this field. */
+	active: true;
 	/** An ID that identifies the extension. */
 	id: string;
 	/** The extension’s version. */
 	version: string;
 	/** The extension’s name. */
 	name: string;
-}
+};
 
-export interface ComponentExtensionType {
-	/** A Boolean value that determines the extension’s activation state. If **false**, the user has not configured this component extension. */
-	active: boolean;
+export type ComponentExtensionType = {
+	/** A Boolean value that determines the extension's activation state. If **false**, the user has not configured this component extension, and the object contains only this field. */
+	active: false;
+} | {
+	/** A Boolean value that determines the extension's activation state. If **false**, the user has not configured this component extension, and the object contains only this field. */
+	active: true;
 	/** An ID that identifies the extension. */
 	id: string;
 	/** The extension’s version. */
@@ -62,7 +68,7 @@ export interface ComponentExtensionType {
 	x: number;
 	/** **Integer**. The y-coordinate where the extension is placed. */
 	y: number;
-}
+};
 
 export type ResponseBodyError = Main.ResponseBodyError;
 
@@ -86,7 +92,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Get User Active Extensions](https://dev.twitch.tv/docs/api/reference/#get-user-active-extensions)
  * Gets the active extensions that the broadcaster has installed for each configuration.
 
- * NOTE: To include extensions that you have under development, you must specify a user access token that includes the **user:read:broadcast** or **user:edit:broadcast** scope.
+ * **NOTE:** An active extension version that isn't released (for example, one in Hosted Test) is included only if you specify a user access token and that user is on the version's Testing Account Allowlist. The account that created the version is on the allowlist automatically, and no scope is required. If the version isn't included, its slot contains only the `active` field, set to **false**.
 
  * ### Response Codes
  * Code|Description

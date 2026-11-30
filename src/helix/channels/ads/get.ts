@@ -30,14 +30,14 @@ export interface ResponseBody {
 export interface Schedule {
 	/** **Integer**. The number of snoozes available for the broadcaster. */
 	snooze_count: number;
-	/** The UTC timestamp when the broadcaster will gain an additional snooze, in RFC3339 format. */
-	snooze_refresh_at: string;
-	/** The UTC timestamp of the broadcaster’s next scheduled ad, in RFC3339 format. Empty if the channel has no ad scheduled or is not live. */
-	next_ad_at: string;
+	/** **Integer**. The time when the broadcaster will gain an additional snooze, as a Unix timestamp in seconds. Is 0 if the broadcaster already has the maximum number of snoozes. */
+	snooze_refresh_at: number;
+	/** **Integer**. The time of the broadcaster's next scheduled ad, as a Unix timestamp in seconds. Is 0 if the channel has no ad scheduled or is not live. */
+	next_ad_at: number;
 	/** **Integer**. The length in seconds of the scheduled upcoming ad break. */
 	duration: number;
-	/** The UTC timestamp of the broadcaster’s last ad-break, in RFC3339 format. Empty if the channel has not run an ad or is not live. */
-	last_ad_at: string;
+	/** **Integer**. The time of the broadcaster's last ad-break, as a Unix timestamp in seconds. Is 0 if the channel has not run an ad or is not live. */
+	last_ad_at: number;
 	/** **Integer**. The amount of pre-roll free time remaining for the channel in seconds. Returns 0 if they are currently not pre-roll free. */
 	preroll_free_time: number;
 }
@@ -62,13 +62,22 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
 /**
  * ## [Get Ad Schedule](https://dev.twitch.tv/docs/api/reference/#get-ad-schedule)
- * This endpoint returns ad schedule related information, including snooze, when the last ad was run, when the next ad is scheduled, and if the channel is currently in pre-roll free time. Note that a new ad cannot be run until 8 minutes after running a previous ad.
+ * Returns ad schedule related information, including snooze, when the last ad was run, when the next ad is scheduled, and if the channel is currently in pre-roll free time.
+
+ * **NOTE:** After an ad starts, a new ad cannot be run until the cooldown period ends. The cooldown is 8 minutes by default and is never shorter than the ad.
 
  * ### Response Codes
  * Code|Description
  * -|-
  * 200 OK|Returns the ad schedule information for the channel.
  * 400 Bad Request|The broadcaster ID is not valid.
+ * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header is required and must contain a user access token or an app access token.
+ * ㅤ|The user access token must include the **channel:read:ads** scope.
+ * ㅤ|If you use an app access token, the user in `broadcaster_id` must have authorized your app with the **channel:read:ads** scope.
+ * ㅤ|The access token is not valid.
+ * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
+ * 404 Not Found|The ID in `broadcaster_id` was not found.
  * 500 Internal Server Error|An internal server error occurred. Please report this issue on [our issue tracker](https://github.com/twitchdev/issues/).
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

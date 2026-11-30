@@ -10,8 +10,8 @@ export interface Authorization {
 	 */
 	client_id: string;
 	/**
-	 * - If you use [Webhooks](https://dev.twitch.tv/docs/eventsub/handling-webhook-events) or [Conduits](https://dev.twitch.tv/docs/eventsub/handling-conduit-events/) to receive events, the request must specify an app access token. The request will fail if you use a user access token.
-	 * - If you use [WebSockets to receive events](https://dev.twitch.tv/docs/eventsub/handling-websocket-events), the request must specify a user access token. The request will fail if you use an app access token. The token may include any scopes.
+	 * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). Returns the subscriptions that use [webhooks](https://dev.twitch.tv/docs/eventsub/handling-webhook-events) or [conduits](https://dev.twitch.tv/docs/eventsub/handling-conduit-events/).
+	 * - A [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens). Returns the subscriptions that use [WebSockets](https://dev.twitch.tv/docs/eventsub/handling-websocket-events) and that the user created. The token may include any scopes.
 
 	 * For example: `"cfabdegwdoklmawdzdo98xt2fo512y"`
 	 */
@@ -28,8 +28,9 @@ export interface RequestQueryParameters {
 	 * - notification_failures_exceeded — The notification delivery failure rate was too high.
 	 * - authorization_revoked — The authorization was revoked for one or more users specified in the **Condition** object.
 	 * - moderator_removed — The moderator that authorized the subscription is no longer one of the broadcaster's moderators.
+	 * - guest_star_moderator_removed — The [Guest Star moderator](https://help.twitch.tv/s/article/stream-together#settings:~:text=Stream%20Together%20mods%20can%20take%20actions%20like%20inviting%20guests%2C%20reporting%20guests%2C%20removing%20guests%2C%20muting%20guests%2C%20and%20turning%20off%20guests%20video.) that authorized the subscription is no longer one of the broadcaster's Guest Star moderators.
 	 * - user_removed — One of the users specified in the **Condition** object was removed.
-	 * - chat_user_banned - The user specified in the **Condition** object was banned from the broadcaster's chat.
+	 * - chat_user_banned — The user specified in the Condition object was banned from the broadcaster's chat.
 	 * - version_removed — The subscription to subscription type and version is no longer supported.
 	 * - beta_maintenance — The subscription to the beta subscription type was removed due to maintenance.
 	 * - websocket_disconnected — The client closed the connection.
@@ -42,13 +43,14 @@ export interface RequestQueryParameters {
 	 * - websocket_failed_to_reconnect - The client failed to reconnect to the Twitch WebSocket server within the required time after a Reconnect Message.
 	 * - conduit_deleted - The conduit associated with the subscription was deleted.
 	 */
-	status?:
+	status:
 	| "enabled"
 	| "webhook_callback_verification_pending"
 	| "webhook_callback_verification_failed"
 	| "notification_failures_exceeded"
 	| "authorization_revoked"
 	| "moderator_removed"
+	| "guest_star_moderator_removed"
 	| "user_removed"
 	| "chat_user_banned"
 	| "version_removed"
@@ -103,7 +105,9 @@ export interface Subscription {
 	 * - notification_failures_exceeded — The notification delivery failure rate was too high.
 	 * - authorization_revoked — The authorization was revoked for one or more users specified in the **Condition** object.
 	 * - moderator_removed — The moderator that authorized the subscription is no longer one of the broadcaster's moderators.
+	 * - guest_star_moderator_removed — The [Guest Star moderator](https://help.twitch.tv/s/article/stream-together#settings:~:text=Stream%20Together%20mods%20can%20take%20actions%20like%20inviting%20guests%2C%20reporting%20guests%2C%20removing%20guests%2C%20muting%20guests%2C%20and%20turning%20off%20guests%20video.) that authorized the subscription is no longer one of the broadcaster's Guest Star moderators.
 	 * - user_removed — One of the users specified in the **Condition** object was removed.
+	 * - chat_user_banned — The user specified in the Condition object was banned from the broadcaster's chat.
 	 * - version_removed — The subscription to subscription type and version is no longer supported.
 	 * - beta_maintenance — The subscription to the beta subscription type was removed due to maintenance.
 	 * - websocket_disconnected — The client closed the connection.
@@ -113,6 +117,8 @@ export interface Subscription {
 	 * - websocket_internal_error — The Twitch WebSocket server experienced an unexpected error.
 	 * - websocket_network_timeout — The Twitch WebSocket server timed out writing the message to the client.
 	 * - websocket_network_error — The Twitch WebSocket server experienced a network error writing the message to the client.
+	 * - websocket_failed_to_reconnect - The client failed to reconnect to the Twitch WebSocket server within the required time after a Reconnect Message.
+	 * - conduit_deleted - The conduit associated with the subscription was deleted.
 	 */
 	status:
 	| "enabled"
@@ -121,7 +127,9 @@ export interface Subscription {
 	| "notification_failures_exceeded"
 	| "authorization_revoked"
 	| "moderator_removed"
+	| "guest_star_moderator_removed"
 	| "user_removed"
+	| "chat_user_banned"
 	| "version_removed"
 	| "beta_maintenance"
 	| "websocket_disconnected"
@@ -130,12 +138,14 @@ export interface Subscription {
 	| "websocket_connection_unused"
 	| "websocket_internal_error"
 	| "websocket_network_timeout"
-	| "websocket_network_error";
+	| "websocket_network_error"
+	| "websocket_failed_to_reconnect"
+	| "conduit_deleted";
 	/** The subscription's type. See [Subscription Types](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types#subscription-types). */
 	type: string;
 	/** The version number that identifies this definition of the subscription's data. */
 	version: string;
-	/** The subscription's parameter values. This is a string-encoded JSON object whose contents are determined by the subscription type. */
+	/** The subscription's parameter values. This is a JSON object whose contents are determined by the subscription type. */
 	condition: object;
 	/** The date and time (in RFC3339 format) of when the subscription was created. */
 	created_at: string;
@@ -143,6 +153,8 @@ export interface Subscription {
 	transport: TransportConduit | TransportWebHook | PayloadEventTransportWebSocket;
 	/** **Integer**. The amount that the subscription counts against your limit. [Learn More](https://dev.twitch.tv/docs/eventsub/manage-subscriptions/#subscription-limits) */
 	cost: number;
+	/** Whether notifications are batched. Included only if **true**, which is the case for {@link Main.EventSub.DropEntitlementGrant | drop.entitlement.grant} subscriptions. */
+	is_batching_enabled?: true;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;

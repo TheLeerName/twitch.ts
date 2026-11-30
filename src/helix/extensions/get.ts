@@ -70,25 +70,25 @@ export interface Extension {
 	/**
 	 * The extension’s state. Possible values are:
 	 * - Approved
-	 * - AssetsUploaded
+	 * - Assets Uploaded
 	 * - Deleted
 	 * - Deprecated
-	 * - InReview
-	 * - InTest
-	 * - PendingAction
+	 * - In Review
+	 * - Pending Action
 	 * - Rejected
 	 * - Released
+	 * - Testing
 	 */
 	state:
 	| "Approved"
-	| "AssetsUploaded"
+	| "Assets Uploaded"
 	| "Deleted"
 	| "Deprecated"
-	| "InReview"
-	| "InTest"
-	| "PendingAction"
+	| "In Review"
+	| "Pending Action"
 	| "Rejected"
-	| "Released";
+	| "Released"
+	| "Testing";
 	/**
 	 * Indicates whether the extension can view the user’s subscription level on the channel that the extension is installed on. Possible values are:
 	 * - none — The extension can't view the user’s subscription level.
@@ -122,6 +122,8 @@ export interface Views {
 	component: ViewComponent;
 	/** Describes the view that is shown to broadcasters while they are configuring your extension within the Extension Manager. */
 	config: ViewConfig;
+	/** Describes the view that is shown to broadcasters in the Live module of the dashboard. */
+	live_config: ViewLiveConfig;
 }
 
 export interface ViewMobile {
@@ -169,6 +171,13 @@ export interface ViewConfig {
 	can_link_external_content: boolean;
 }
 
+export interface ViewLiveConfig {
+	/** The HTML file that is shown to broadcasters in the Live module of the dashboard. It's used for actions that broadcasters take while the extension is active, such as creating a new poll. */
+	viewer_url: string;
+	/** A Boolean value that determines whether the extension can link to non-Twitch domains. */
+	can_link_external_content: boolean;
+}
+
 export type ResponseBodyError = Main.ResponseBodyError;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
@@ -200,8 +209,10 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 401 Unauthorized|The request must specify the Authorization header.
  * ㅤ|The Authorization header is required and must specify a JWT token.
  * ㅤ|The JWT token is not valid.
+ * ㅤ|The version in `extension_version` isn't released, and the user in the JWT's `user_id` field isn't allowed to get it.
  * ㅤ|The request must specify the Client-Id header.
  * 404 Not Found|The extension in the `extension_id` query parameter was not found.
+ * ㅤ|The `extension_version` query parameter isn't specified, and the extension doesn't have a released version.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

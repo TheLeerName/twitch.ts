@@ -22,9 +22,9 @@ export interface RequestQueryParameters {
 	/** The cursor used to get the next page of results. The Pagination object in the response contains the cursor’s value. */
 	after?: string;
 	/**
-	 * The User ID of a broadcaster you wish to get follower emotes of. Using this query parameter will guarantee inclusion of the broadcaster’s follower emotes in the response body.  
+	 * The User ID of a broadcaster you wish to get follower emotes of. Using this query parameter adds the broadcaster's follower emotes to the first page of results, if the user has access to them, for example, because the user follows the broadcaster.
 
-	 * **NOTE:** If the user specified in `user_id` is subscribed to the broadcaster specified, their follower emotes will appear in the response body regardless if this query parameter is used.
+	 * **NOTE:** The response includes a broadcaster's follower emotes only if you specify that broadcaster in this parameter. Subscribing to the broadcaster doesn't add them.
 	 */
 	broadcaster_id?: string;
 }
@@ -82,6 +82,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved the emotes.
  * 400 Bad Request|The `user_id` query parameter is required.
  * ㅤ|The ID in the `user_id` query parameter is not valid.
+ * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The ID in `user_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **user:read:emotes** scope.

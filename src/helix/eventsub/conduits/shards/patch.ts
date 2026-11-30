@@ -55,18 +55,27 @@ export interface ResponseBody {
 		/** Shard ID. */
 		id: string;
 		/**
-		 * The error that occurred while updating the shard. Possible errors: 
-		 * - The length of the string in the secret field is not valid.
-		 * - The URL in the transport's callback field is not valid. The URL must use the HTTPS protocol and the 443 port number.
-		 * - The value specified in the method field is not valid.
-		 * - The callback field is required if you specify the webhook transport method.
-		 * - The session_id field is required if you specify the WebSocket transport method.
-		 * - The websocket session is not connected.
-		 * - The shard id is outside of the conduit's range.
+		 * The error that occurred while updating the shard.
+		 * Value|Description
+		 * -|-
+		 * `invalid shard id, must be a number greater or equal to 0 and less than N`|The shard ID must be a number from 0 through N - 1, where N is the conduit's shard count.
+		 * `failed webhook transport validation: callback, must provide valid https callback with standard port in creation request`|The URL in the callback field must use the HTTPS protocol and port 443.
+		 * `failed webhook transport validation: secret, must be between 10 and 100 characters`|
+		 * `failed websocket transport validation: session_id, websocket transport session does not exist or has already disconnected`|
+		 * `Duplicate shards in request`|The request specifies the shard ID more than once. None of the entries for that shard are applied.
+		 * `Internal error`|An internal error occurred while updating the shard. Try again later.
 		 */
 		message: string;
-		/** Error codes used to represent a specific error condition while attempting to update shards. */
-		code: string;
+		/**
+		 * Error codes used to represent a specific error condition while attempting to update shards.
+		 * Value|Description
+		 * -|-
+		 * `invalid_parameter`|The shard ID or transport isn't valid, or the request specifies the shard ID more than once.
+		 * `internal_error`|An internal error occurred. Try again later.
+		 */
+		code:
+		| "invalid_parameter"
+		| "internal_error";
 	}[];
 }
 
@@ -103,6 +112,14 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 202 Accepted|Successfully updated shards.
  * 400 Bad Request|The `conduit_id` query parameter is required.
+ * ㅤ|The `shards` field is required.
+ * ㅤ|The `shards` field contains more than 100 shards.
+ * ㅤ|The `shards` field contains more entries than the conduit's shard count.
+ * ㅤ|The value specified in a shard's `method` field is not valid.
+ * ㅤ|The `callback` field is required if you specify the webhook transport method.
+ * ㅤ|The `session_id` field is required if you specify the websocket transport method.
+ * ㅤ|Do not specify the `session_id` field if you specify the webhook transport method.
+ * ㅤ|Do not specify the `callback` or `secret` fields if you specify the websocket transport method.
  * 401 Unauthenticated|Authorization header requires using an App Access Token for this request.
  * 404 Not Found|The specified `conduit_id` does not exist.
  * ㅤ|Conduit's owner must match the Client ID in the access token.

@@ -75,16 +75,19 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
 /**
  * ## [Get Guest Star Invites](https://dev.twitch.tv/docs/api/reference/#get-guest-star-invites)
- * Provides the caller with a list of pending invites to a Guest Star session, including the invitee’s ready status while joining the waiting room.
+ * Provides the caller with a list of pending invites to a Guest Star session.
 
  * ### Response Codes
  * Code|Meaning
  * -|-
  * 200 OK|Successfully retrieved the broadcaster’s Guest Star invites.
  * 400 Bad Request|Missing `broadcaster_id` 
+ * ㅤ|Missing `moderator_id`
  * ㅤ|Missing `session_id`
- * 403 Forbidden|The user specified in the `moderator_id` is not permitted to view the broadcaster’s invites.
- * 404 Not Found|Invalid `session_id`
+ * ㅤ|Invalid `session_id`
+ * 401 Uauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **channel:read:guest_star** or **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:read:guest_star** or **moderator:manage:guest_star** scope if it doesn't.
+ * 403 Forbidden|The user specified in the `moderator_id` is not permitted to view the broadcaster's invites.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

@@ -89,8 +89,10 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `data` field is required and the list must contain one or more messages to check.
  * ㅤ|The `msg_id` field is required.
  * ㅤ|The `msg_text` field is required.
+ * ㅤ|The text in the `msg_text` field is too long.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderation:read** scope.
+ * ㅤ|If you use an app access token, the user in `broadcaster_id` must have authorized your app with the **moderation:read** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The ID in `broadcaster_id` must match the user ID in the user access token.

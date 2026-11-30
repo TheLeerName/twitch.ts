@@ -73,10 +73,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * ㅤ|The `moderator_id` query parameter is required.
  * ㅤ|The ID in the `moderator_id` query parameter is not valid.
- * ㅤ|The pagination cursor is not valid.
- * ㅤ|The broadcaster is not receiving unban requests
+ * ㅤ|The `unban_request_id` query parameter is required.
+ * ㅤ|The `status` query parameter is required.
+ * ㅤ|The value in the `status` query parameter is not valid.
  * ㅤ|Invalid requested update
  * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user in `moderator_id` is not the broadcaster or a moderator with permission to resolve the broadcaster's unban requests.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **moderator:manage:unban_requests** scope.
  * ㅤ|The access token is not valid.

@@ -27,7 +27,7 @@ export interface RequestBody {
 	/** The time zone where the broadcast takes place. Specify the time zone using [IANA time zone database](https://www.iana.org/time-zones) format (for example, America/New_York). */
 	timezone: string;
 	/** The length of time, in minutes, that the broadcast is scheduled to run. The duration must be in the range 30 through 1380 (23 hours). */
-	duration: string;
+	duration: number;
 	/** A Boolean value that determines whether the broadcast recurs weekly. Is **true** if the broadcast recurs weekly. Only partners and affiliates may add non-recurring broadcasts. */
 	is_recurring?: boolean;
 	/** The ID of the category that best represents the broadcast’s content. To get the category ID, use the {@link Helix.SearchCategories | Search Categories} endpoint. */
@@ -96,6 +96,9 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The value in the `duration` field is not valid.
  * ㅤ|The ID in the `category_id` field is not valid.
  * ㅤ|The string in the `title` field is too long.
+ * ㅤ|The `title` field failed AutoMod checks.
+ * ㅤ|The broadcast segment overlaps another segment in the broadcaster's schedule.
+ * ㅤ|The broadcaster's schedule already contains the maximum of 365 segments.
  * 401 Unauthorized|The ID in the `broadcaster_id` query parameter must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:schedule** scope.

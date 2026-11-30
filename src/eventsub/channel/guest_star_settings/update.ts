@@ -2,10 +2,14 @@ import * as Main from "../../..";
 
 /**
  * ## [channel.guest_star_settings.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelguest_star_settingsupdate)
- * Sends a notification when the host preferences for Guest Star have been updated.
+ * Sends a notification each time the broadcaster saves their Guest Star preferences.
+
+ * **NOTE:** The event contains the current value of each setting, not only the ones that changed. Twitch sends the notification even if none of these values changed, for example when the broadcaster saves a Guest Star preference that this event doesn't include.
 
  * ### Authorization
- * Must have `channel:read:guest_star`, `channel:manage:guest_star`, `moderator:read:guest_star` or `moderator:manage:guest_star` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:guest_star`, `channel:manage:guest_star`, `moderator:read:guest_star` or `moderator:manage:guest_star` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:guest_star`, `channel:manage:guest_star`, `moderator:read:guest_star` or `moderator:manage:guest_star` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.guest_star_settings.update";
@@ -26,10 +30,14 @@ export interface Condition {
 
 /**
  * ## [channel.guest_star_settings.update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelguest_star_settingsupdate)
- * Sends a notification when the host preferences for Guest Star have been updated.
+ * Sends a notification each time the broadcaster saves their Guest Star preferences.
+
+ * **NOTE:** The event contains the current value of each setting, not only the ones that changed. Twitch sends the notification even if none of these values changed, for example when the broadcaster saves a Guest Star preference that this event doesn't include.
 
  * ### Authorization
- * Must have `channel:read:guest_star`, `channel:manage:guest_star`, `moderator:read:guest_star` or `moderator:manage:guest_star` scope.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `channel:read:guest_star`, `channel:manage:guest_star`, `moderator:read:guest_star` or `moderator:manage:guest_star` scope. The User ID associated with the token must match the `moderator_user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the `channel:read:guest_star`, `channel:manage:guest_star`, `moderator:read:guest_star` or `moderator:manage:guest_star` scope for the user represented by the `moderator_user_id` event condition.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

@@ -57,10 +57,13 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Meaning
  * -|-
  * 204 No Content|Successfully deleted the Guest Star invite
- * 400 Bad Request|Missing `broadcaster_id` 
- * ㅤ|Missing `session_id` 
- * ㅤ|Missing `guest_id` 
+ * 400 Bad Request|Missing `broadcaster_id`
+ * ㅤ|Missing `moderator_id`
+ * ㅤ|Missing `session_id`
+ * ㅤ|Missing `guest_id`
  * ㅤ|Invalid `session_id`
+ * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
+ * ㅤ|The user access token must include the **channel:manage:guest_star** scope if `moderator_id` matches `broadcaster_id`, or the **moderator:manage:guest_star** scope if it doesn't.
  * 403 Forbidden|The user specified in `moderator_id` is not permitted to delete invites for the broadcaster.
  * 404 Not Found|No invite exists for specified `guest_id`
  */

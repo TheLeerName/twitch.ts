@@ -64,12 +64,6 @@ export interface Poll {
 	votes: number;
 	/** **Integer**. The number of votes cast using Channel Points. */
 	channel_points_votes: number;
-	/** **Integer**. Not used; will be set to 0. */
-	bits_votes: 0;
-	/** Not used; will be set to **false**. */
-	bits_voting_enabled: false;
-	/** **Integer**. Not used; will be set to 0. */
-	bits_per_vote: 0;
 	/** A Boolean value that indicates whether viewers may cast additional votes using Channel Points. For information about Channel Points, see [Channel Points Guide](https://help.twitch.tv/s/article/channel-points-guide). */
 	channel_points_voting_enabled: boolean;
 	/** **Integer**. The number of points the viewer must spend to cast one additional vote. */
@@ -80,16 +74,15 @@ export interface Poll {
 	 * - COMPLETED — The poll ended on schedule (see the `duration` field).
 	 * - TERMINATED — The poll was terminated before its scheduled end.
 	 * - ARCHIVED — The poll has been archived and is no longer visible on the channel.
-	 * - MODERATED — The poll was deleted.
 	 * - INVALID — Something went wrong while determining the state.
 	 */
-	status: "ACTIVE" | "COMPLETED" | "TERMINATED" | "ARCHIVED" | "MODERATED" | "INVALID";
+	status: "ACTIVE" | "COMPLETED" | "TERMINATED" | "ARCHIVED" | "INVALID";
 	/** **Integer**. The length of time (in seconds) that the poll will run for. */
 	duration: number;
 	/** The UTC date and time (in RFC3339 format) of when the poll began. */
 	started_at: string;
-	/** The UTC date and time (in RFC3339 format) of when the poll ended. If `status` is ACTIVE, this field is set to **null**. */
-	ended_at: string | null;
+	/** The UTC date and time (in RFC3339 format) of when the poll ended. If `status` is ACTIVE, the object doesn't include this field. */
+	ended_at?: string;
 }
 
 export type ResponseBodyError = Main.ResponseBodyError;
@@ -124,6 +117,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the broadcaster's polls.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token is missing the **channel:read:polls** scope.

@@ -94,9 +94,11 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved the list of blocked terms.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
  * ㅤ|The `moderator_id` query parameter is required.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthorized|The ID in `moderator_id` must match the user ID in the user access token.
  * ㅤ|The Authorization header must contain a user access token.
- * ㅤ|The user access token must include the **moderator:read:blocked_terms** scope.
+ * ㅤ|The user access token must include the **moderator:read:blocked_terms** or **moderator:manage:blocked_terms** scope.
+ * ㅤ|If you use an app access token, the user in `moderator_id` must have authorized your app with the **moderator:read:blocked_terms** or **moderator:manage:blocked_terms** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user in `moderator_id` is not one of the broadcaster's moderators.

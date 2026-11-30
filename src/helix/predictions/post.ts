@@ -26,7 +26,7 @@ export interface RequestBody {
 		/** The text of one of the outcomes that the viewer may select. The title is limited to a maximum of 25 characters. */
 		title: string;
 	}[];
-	/** **Integer**. The length of time (in seconds) that the prediction will run for. The minimum is 30 seconds and the maximum is 1800 seconds (30 minutes). */
+	/** **Integer**. The length of time (in seconds) that the prediction will run for. The minimum is 1 second and the maximum is 1800 seconds (30 minutes). */
 	prediction_window: number;
 }
 
@@ -77,9 +77,11 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `prediction_window` field is required.
  * ㅤ|The value in `prediction_window` is outside the allowed range of values.
  * ㅤ|The prediction's `title` is too long.
+ * ㅤ|The outcome's `title` field is required.
  * ㅤ|The outcome's `title` is too long.
  * ㅤ|The outcome's `title` failed AutoMod checks.
- * ㅤ|There must be 2 outcomes in the prediction.
+ * ㅤ|The number of outcomes in the prediction may not be less than 2 or greater than 10.
+ * ㅤ|The broadcaster must have Channel Points enabled.
  * ㅤ|The broadcaster already has a prediction that's running; you may not create another prediction until the current prediction is resolved or canceled.
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the access token.
  * ㅤ|The Authorization header is required and must contain a user access token.

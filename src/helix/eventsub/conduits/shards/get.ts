@@ -20,8 +20,36 @@ export interface Authorization {
 export interface RequestQueryParameters {
 	/** Conduit ID. */
 	conduit_id: string;
-	/** Status to filter by. */
-	status?: string;
+	/**
+	 * Status to filter by.
+	 * Value|Description
+	 * -|-
+	 * `enabled`|The shard is enabled.
+	 * `webhook_callback_verification_pending`|The shard is pending verification of the specified callback URL.
+	 * `webhook_callback_verification_failed`|The specified callback URL failed verification.
+	 * `notification_failures_exceeded`|The notification delivery failure rate was too high.
+	 * `websocket_disconnected`|The client closed the connection.
+	 * `websocket_failed_ping_pong`|The client failed to respond to a ping message.
+	 * `websocket_received_inbound_traffic`|The client sent a non-pong message. Clients may only send pong messages (and only in response to a ping message).
+	 * `websocket_connection_unused`|The client failed to subscribe to events within the required time.
+	 * `websocket_internal_error`|The Twitch WebSocket server experienced an unexpected error.
+	 * `websocket_network_timeout`|The Twitch WebSocket server timed out writing the message to the client.
+	 * `websocket_network_error`|The Twitch WebSocket server experienced a network error writing the message to the client.
+	 * `websocket_failed_to_reconnect`|The client failed to reconnect to the Twitch WebSocket server within the required time after a Reconnect Message.
+	 */
+	status?:
+	| "enabled"
+	| "webhook_callback_verification_pending"
+	| "webhook_callback_verification_failed"
+	| "notification_failures_exceeded"
+	| "websocket_disconnected"
+	| "websocket_failed_ping_pong"
+	| "websocket_received_inbound_traffic"
+	| "websocket_connection_unused"
+	| "websocket_internal_error"
+	| "websocket_network_timeout"
+	| "websocket_network_error"
+	| "websocket_failed_to_reconnect";
 	/** The cursor used to get the next page of results. The pagination object in the response contains the cursor’s value. */
 	after?: string;
 }
@@ -101,7 +129,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Meaning
  * -|-
  * 200 OK|Successfully retrieved shards.
- * 400 Bad Request|The id query parameter is required.
+ * 400 Bad Request|The `conduit_id` query parameter is required.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
  * 401 Unauthenticated|Authorization header required with an app access token.
  * 404 Not Found|Conduit not found.
  * ㅤ|Conduit’s owner must match the client ID in the access token.

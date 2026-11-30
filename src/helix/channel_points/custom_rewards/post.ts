@@ -24,9 +24,9 @@ export interface RequestQueryParameters {
 export interface RequestBody {
 	/** The custom reward’s title. The title may contain a maximum of 45 characters and it must be unique amongst all of the broadcaster’s custom rewards. */
 	title: string;
-	/** **64-bit Integer**. The cost of the reward, in Channel Points. The minimum is 1 point. */
+	/** **64-bit Integer**. The cost of the reward, in Channel Points. The minimum is 1 point and the maximum is 1,000,000,000 points. */
 	cost: number;
-	/** The prompt shown to the viewer when they redeem the reward. Specify a prompt if `is_user_input_required` is **true**. The prompt is limited to a maximum of 200 characters. */
+	/** The prompt shown to the viewer when they redeem the reward. Specify a prompt if `is_user_input_required` is **true**. */
 	prompt?: string;
 	/** A Boolean value that determines whether the reward is enabled. Viewers see only enabled rewards. The default is **true**. */
 	is_enabled?: boolean;
@@ -108,12 +108,14 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `title` must be unique amongst all of the broadcaster's custom rewards.
  * ㅤ|The `cost` field is required.
  * ㅤ|The `cost` field must contain a minimum of 1 point.
- * ㅤ|The `prompt` field is limited to a maximum of 200 characters.
+ * ㅤ|The `background_color` must be in Hex format (for example, #9147FF).
+ * ㅤ|AutoMod rejected the content in the title or prompt field.
  * ㅤ|If `is_max_per_stream_enabled` is **true**, the minimum value for `max_per_stream` is 1.
  * ㅤ|If `is_max_per_user_per_stream_enabled` is **true**, the minimum value for `max_per_user_per_stream` is 1.
  * ㅤ|If `is_global_cooldown_enabled` is **true**, the minimum value for `global_cooldown_seconds` is 1.
  * 401 Unauthorized|The Authorization header is required and must specify a user access token.
  * ㅤ|The user access token is missing the **channel:manage:redemptions** scope.
+ * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.
  * 403 Forbidden|The broadcaster is not a partner or affiliate.

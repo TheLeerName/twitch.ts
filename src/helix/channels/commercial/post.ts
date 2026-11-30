@@ -74,14 +74,15 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The `length` query parameter is required.
  * ㅤ|The ID in `broadcaster_id` is not valid.
  * ㅤ|To start a commercial, the broadcaster must be streaming live.
- * ㅤ|The broadcaster may not run another commercial until the cooldown period expires. The `retry_after` field in the previous start commercial response specifies the amount of time the broadcaster must wait between running commercials.
- * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID found in the request’s OAuth token.
- * ㅤ|The Authorization header is required and must contain a user access token.
+ * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header is required and must contain a user access token or an app access token.
  * ㅤ|The user access token must include the **channel:edit:commercial** scope.
- * ㅤ|The OAuth token is not valid.
- * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.
+ * ㅤ|If you use an app access token, the user in `broadcaster_id` must have authorized your app with the **channel:edit:commercial** scope.
+ * ㅤ|The access token is not valid.
+ * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 404 Not Found|The ID in `broadcaster_id` was not found.
  * 429 Too Many Requests|The broadcaster may not run another commercial until the cooldown period expires. The `retry_after` field in the previous start commercial response specifies the amount of time the broadcaster must wait between running commercials.
+ * ㅤ|Another ad or snooze request for the channel is in progress. Try again shortly.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

@@ -16,11 +16,7 @@ export interface Authorization {
 }
 
 export interface RequestQueryParameters {
-	/**
-	 * The list of videos to delete. You can delete a maximum of 5 videos per request. Ignores invalid video IDs.
-
-	 * If the user doesn’t have permission to delete one of the videos in the list, none of the videos are deleted.
-	 */
+	/** The list of videos to delete. You can delete a maximum of 5 videos per request. If the user doesn’t have permission to delete one of the videos in the list, none of the videos are deleted. */
 	id: string | string[];
 }
 
@@ -51,7 +47,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
 /**
  * ## [Delete Videos](https://dev.twitch.tv/docs/api/reference/#delete-videos)
- * Deletes one or more videos. You may delete past broadcasts, highlights, or uploads.
+ * You may delete past broadcasts, highlights, or uploads. The user in the access token must own the videos or be an editor for the channel that owns them.
 
  * ### Response Codes
  * Code|Description
@@ -59,7 +55,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully deleted the list of videos.
  * 400 Bad Request|The `id` query parameter is required.
  * ㅤ|The request exceeded the number of allowed `id` query parameters.
- * 401 Unauthorized|The caller is not authorized to delete the specified video.
+ * 401 Unauthorized|The caller is not authorized to delete one of the specified videos, or one of the IDs doesn't identify a video.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:videos** scope.
  * ㅤ|The access token is not valid.

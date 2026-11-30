@@ -3,7 +3,7 @@ import { Participant } from "./begin";
 
 /**
  * ## [channel.shared_chat.end](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelshared_chatend)
- * Sends a notification when a channel leaves a shared chat session or the session ends.
+ * Sends a notification when the channel in `broadcaster_user_id` stops being active in an active shared chat session, either because it left or was removed from the session, or because the session ended. When the session ends (for example, because the host left), every channel that was active in it receives this notification, the host included. Channels that were only invited don't receive it, and a session that ends before it becomes active sends no notifications.
 
  * ### Authorization
  * No authorization required.
@@ -25,7 +25,7 @@ export interface Condition {
 
 /**
  * ## [channel.shared_chat.end](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelshared_chatend)
- * Sends a notification when a channel leaves a shared chat session or the session ends.
+ * Sends a notification when the channel in `broadcaster_user_id` stops being active in an active shared chat session, either because it left or was removed from the session, or because the session ended. When the session ends (for example, because the host left), every channel that was active in it receives this notification, the host included. Channels that were only invited don't receive it, and a session that ends before it becomes active sends no notifications.
 
  * ### Authorization
  * No authorization required.

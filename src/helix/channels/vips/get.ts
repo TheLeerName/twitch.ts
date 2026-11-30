@@ -77,8 +77,11 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 200 OK|Successfully retrieved the broadcaster’s list of VIPs.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
+ * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
  * ㅤ|The ID in the `user_id` query parameter is not valid.
  * ㅤ|The number of `user_id` query parameters exceeds the maximum allowed.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The pagination cursor is not valid.
  * 401 Unauthorized|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:read:vips**  or **channel:manage:vips** scope.
  * ㅤ|The OAuth token is not valid.

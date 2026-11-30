@@ -85,8 +85,10 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 401 Unauthorized|The ID in `user_id` must match the user ID found in the request’s OAuth token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **user:read:subscriptions** scope.
+ * ㅤ|If you use an app access token, the user in `user_id` must have authorized your app with the **user:read:subscriptions** scope.
  * ㅤ|The access token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
+ * 403 Forbidden|Access to this subscription is blocked. Some Twitch subscription products aren't available through the API.
  * 404 Not Found|The user in `user_id` does not subscribe to the broadcaster in `broadcaster_id`.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {

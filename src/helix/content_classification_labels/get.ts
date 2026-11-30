@@ -16,10 +16,16 @@ export interface Authorization {
 }
 
 export interface RequestQueryParameters {
-	/** Locale for the Content Classification Labels. Default: "en-US".
-Supported locales: "bg-BG", "cs-CZ", "da-DK", "da-DK", "de-DE", "el-GR", "en-GB", "en-US", "es-ES", "es-MX", "fi-FI", "fr-FR", "hu-HU", "it-IT", "ja-JP", "ko-KR", "nl-NL", "no-NO", "pl-PL", "pt-BT", "pt-PT", "ro-RO", "ru-RU", "sk-SK", "sv-SE", "th-TH", "tr-TR", "vi-VN", "zh-CN", "zh-TW". */
+	/**
+	 * Locale for the Content Classification Labels. You may specify a maximum of 1 locale. Default: '"en-US"'
+
+	 * Supported locales: `ar-SA`, `bg-BG`, `cs-CZ`, `da-DK`, `de-DE`, `el-GR`, `en-GB`, `en-US`, `es-ES`, `es-MX`, `fi-FI`, `fr-FR`, `hu-HU`, `it-IT`, `ja-JP`, `ko-KR`, `nl-NL`, `no-NO`, `pl-PL`, `pt-BR`, `pt-PT`, `ro-RO`, `ru-RU`, `sk-SK`, `sv-SE`, `th-TH`, `tr-TR`, `uk-UA`, `vi-VN`, `zh-CN`, `zh-TW`
+
+	 * If the locale isn't supported, the closest supported locale is used, or `en-US` if none is close.
+	 */
 	locale?:
 	| "en-US"
+	| "ar-SA"
 	| "bg-BG"
 	| "cs-CZ"
 	| "da-DK"
@@ -37,7 +43,7 @@ Supported locales: "bg-BG", "cs-CZ", "da-DK", "da-DK", "de-DE", "el-GR", "en-GB"
 	| "nl-NL"
 	| "no-NO"
 	| "pl-PL"
-	| "pt-BT"
+	| "pt-BR"
 	| "pt-PT"
 	| "ro-RO"
 	| "ru-RU"
@@ -45,6 +51,7 @@ Supported locales: "bg-BG", "cs-CZ", "da-DK", "da-DK", "de-DE", "el-GR", "en-GB"
 	| "sv-SE"
 	| "th-TH"
 	| "tr-TR"
+	| "uk-UA"
 	| "vi-VN"
 	| "zh-CN"
 	| "zh-TW";

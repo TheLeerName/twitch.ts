@@ -5,14 +5,23 @@ import * as Main from "../..";
  * Sends a notification when a moderator performs a moderation action in a channel. Some of these actions affect chatters in other channels during Shared Chat.
 
  * ### Authorization
- * Must have all of the following scopes:
- * - `moderator:read:blocked_terms` OR `moderator:manage:blocked_terms`
- * - `moderator:read:chat_settings` OR `moderator:manage:chat_settings`
- * - `moderator:read:unban_requests` OR `moderator:manage:unban_requests`
- * - `moderator:read:banned_users` OR `moderator:manage:banned_users`
- * - `moderator:read:chat_messages` OR `moderator:manage:chat_messages`
- * - `moderator:read:moderators`
- * - `moderator:read:vips`
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens). The User ID associated with the token must match the `moderator_user_id` in the event's condition. Token must include all of following scopes:
+ *   - `moderator:read:blocked_terms` OR `moderator:manage:blocked_terms`
+ *   - `moderator:read:chat_settings` OR `moderator:manage:chat_settings`
+ *   - `moderator:read:unban_requests` OR `moderator:manage:unban_requests`
+ *   - `moderator:read:banned_users` OR `moderator:manage:banned_users`
+ *   - `moderator:read:chat_messages` OR `moderator:manage:chat_messages`
+ *   - `moderator:read:moderators`
+ *   - `moderator:read:vips`
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the all of following scopes for the user represented by the `broadcaster_user_id` event condition:
+ *   - `moderator:read:blocked_terms` OR `moderator:manage:blocked_terms`
+ *   - `moderator:read:chat_settings` OR `moderator:manage:chat_settings`
+ *   - `moderator:read:unban_requests` OR `moderator:manage:unban_requests`
+ *   - `moderator:read:banned_users` OR `moderator:manage:banned_users`
+ *   - `moderator:read:chat_messages` OR `moderator:manage:chat_messages`
+ *   - `moderator:read:moderators`
+ *   - `moderator:read:vips`
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.moderate";
@@ -36,15 +45,23 @@ export interface Condition {
  * Sends a notification when a moderator performs a moderation action in a channel. Some of these actions affect chatters in other channels during Shared Chat.
 
  * ### Authorization
- * Must have all of the following scopes:
- * - `moderator:read:blocked_terms` OR `moderator:manage:blocked_terms`
- * - `moderator:read:chat_settings` OR `moderator:manage:chat_settings`
- * - `moderator:read:unban_requests` OR `moderator:manage:unban_requests`
- * - `moderator:read:banned_users` OR `moderator:manage:banned_users`
- * - `moderator:read:chat_messages` OR `moderator:manage:chat_messages`
- * - `moderator:read:warnings` OR `moderator:manage:warnings`
- * - `moderator:read:moderators`
- * - `moderator:read:vips`
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens). The User ID associated with the token must match the `moderator_user_id` in the event's condition. Token must include all of following scopes:
+ *   - `moderator:read:blocked_terms` OR `moderator:manage:blocked_terms`
+ *   - `moderator:read:chat_settings` OR `moderator:manage:chat_settings`
+ *   - `moderator:read:unban_requests` OR `moderator:manage:unban_requests`
+ *   - `moderator:read:banned_users` OR `moderator:manage:banned_users`
+ *   - `moderator:read:chat_messages` OR `moderator:manage:chat_messages`
+ *   - `moderator:read:moderators`
+ *   - `moderator:read:vips`
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted the all of following scopes for the user represented by the `moderator_user_id` event condition:
+ *   - `moderator:read:blocked_terms` OR `moderator:manage:blocked_terms`
+ *   - `moderator:read:chat_settings` OR `moderator:manage:chat_settings`
+ *   - `moderator:read:unban_requests` OR `moderator:manage:unban_requests`
+ *   - `moderator:read:banned_users` OR `moderator:manage:banned_users`
+ *   - `moderator:read:chat_messages` OR `moderator:manage:chat_messages`
+ *   - `moderator:read:moderators`
+ *   - `moderator:read:vips`
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */
@@ -102,12 +119,12 @@ export interface _PayloadEvent {
 	broadcaster_user_login: string;
 	/** The user name of the broadcaster. */
 	broadcaster_user_name: string;
-	/** The channel in which the action originally occurred. Is the same as the `broadcaster_user_id` if not in shared chat. */
-	source_broadcaster_user_id: string;
-	/** The channel in which the action originally occurred. Is the same as the `broadcaster_user_login` if not in shared chat. */
-	source_broadcaster_user_login: string;
-	/** The channel in which the action originally occurred. Is `null` when the moderator action happens in the same channel as the broadcaster. Is not `null` when in a shared chat session, and the action happens in the channel of a participant other than the broadcaster. */
-	source_broadcaster_user_name: string;
+	/** The ID of the channel where the action originally took place. Is **null** unless action is one of the `shared_chat_` actions. */
+	source_broadcaster_user_id: string | null;
+	/** The login of the channel where the action originally took place. Is **null** unless action is one of the `shared_chat_` actions. */
+	source_broadcaster_user_login: string | null;
+	/** The display name of the channel where the action originally took place. Is **null** unless action is one of the `shared_chat_` actions. */
+	source_broadcaster_user_name: string | null;
 	/** The ID of the moderator who performed the action. */
 	moderator_user_id: string;
 	/** The login of the moderator. */
@@ -119,6 +136,9 @@ export interface _PayloadEvent {
 }
 
 export interface PayloadEventBan extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is being banned, metadata is in `ban` field. */
 	action: "ban";
 	/** Optional. Metadata associated with the ban command. */
@@ -135,6 +155,9 @@ export interface PayloadEventBan extends _PayloadEvent {
 }
 
 export interface PayloadEventUnban extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is being unbanned, metadata is in `unban` field. */
 	action: "unban";
 	/** Metadata associated with the unban command. */
@@ -149,6 +172,9 @@ export interface PayloadEventUnban extends _PayloadEvent {
 }
 
 export interface PayloadEventTimeout extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is being timed out, metadata is in `timeout` field. */
 	action: "timeout";
 	/** Metadata associated with the timeout command. */
@@ -167,6 +193,9 @@ export interface PayloadEventTimeout extends _PayloadEvent {
 }
 
 export interface PayloadEventUntimeout extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is being untimed out, metadata is in `untimeout` field. */
 	action: "untimeout";
 	/** Metadata associated with the untimeout command. */
@@ -181,20 +210,32 @@ export interface PayloadEventUntimeout extends _PayloadEvent {
 }
 
 export interface PayloadEventClear extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being cleared. */
 	action: "clear";
 }
 
 export interface PayloadEventEmoteOnly extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being set to emote-only mode. */
 	action: "emoteonly";
 }
 export interface PayloadEventEmoteOnlyOff extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being unset from emote-only mode. */
 	action: "emoteonlyoff";
 }
 
 export interface PayloadEventFollowers extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being set to follower-only mode, metadata is in `followers` field. */
 	action: "followers";
 	/** Metadata associated with the followers command. */
@@ -204,20 +245,32 @@ export interface PayloadEventFollowers extends _PayloadEvent {
 	};
 }
 export interface PayloadEventFollowersOff extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being unset from follower-only mode. */
 	action: "followersoff";
 }
 
 export interface PayloadEventUniqueChat extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being set to unique message mode. */
 	action: "uniquechat";
 }
 export interface PayloadEventUniqueChatOff extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being unset from unique message mode. */
 	action: "uniquechatoff";
 }
 
 export interface PayloadEventSlow extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being set to slow mode, metadata is in `slow` field. */
 	action: "slow";
 	/** Metadata associated with the slow command. */
@@ -227,20 +280,32 @@ export interface PayloadEventSlow extends _PayloadEvent {
 	};
 }
 export interface PayloadEventSlowOff extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being unset from slow mode. */
 	action: "slowoff";
 }
 
 export interface PayloadEventSubscribers extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being set to subscriber-only mode. */
 	action: "subscribers";
 }
 export interface PayloadEventSubscribersOff extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is chat is being unset from subscriber-only mode. */
 	action: "subscribersoff";
 }
 
 export interface PayloadEventDelete extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is message is being deleted, metadata is in `delete` field. */
 	action: "delete";
 	/** Metadata associated with the delete command. */
@@ -259,6 +324,9 @@ export interface PayloadEventDelete extends _PayloadEvent {
 }
 
 export interface PayloadEventVip extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is gaining VIP status, metadata is in `vip` field. */
 	action: "vip";
 	/** Metadata associated with the vip command. */
@@ -273,6 +341,9 @@ export interface PayloadEventVip extends _PayloadEvent {
 }
 
 export interface PayloadEventUnvip extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is losing their VIP status, metadata is in `unvip` field. */
 	action: "unvip";
 	/** Metadata associated with the unvip command. */
@@ -287,6 +358,9 @@ export interface PayloadEventUnvip extends _PayloadEvent {
 }
 
 export interface PayloadEventRaid extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is being raided, metadata is in `raid` field. */
 	action: "raid";
 	/** Metadata associated with the raid command. */
@@ -303,6 +377,9 @@ export interface PayloadEventRaid extends _PayloadEvent {
 }
 
 export interface PayloadEventUnraid extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is no longer being raided, metadata is in `unraid` field. */
 	action: "unraid";
 	/** Metadata associated with the unraid command. */
@@ -317,6 +394,9 @@ export interface PayloadEventUnraid extends _PayloadEvent {
 }
 
 export interface PayloadEventAddBlockedTerm extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is AutoMod blocked term is being added, metadata is in `add_blocked_term` field. */
 	action: "add_blocked_term";
 	/** Metadata associated with the automod terms changes. */
@@ -331,6 +411,9 @@ export interface PayloadEventAddBlockedTerm extends _PayloadEvent {
 }
 
 export interface PayloadEventAddPermittedTerm extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is AutoMod permitted term is being added, metadata is in `add_permitted_term` field. */
 	action: "add_permitted_term";
 	/** Metadata associated with the automod terms changes. */
@@ -345,6 +428,9 @@ export interface PayloadEventAddPermittedTerm extends _PayloadEvent {
 }
 
 export interface PayloadEventRemoveBlockedTerm extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is AutoMod blocked term is being removed, metadata is in `remove_blocked_term` field. */
 	action: "remove_blocked_term";
 	/** Metadata associated with the automod terms changes. */
@@ -359,6 +445,9 @@ export interface PayloadEventRemoveBlockedTerm extends _PayloadEvent {
 }
 
 export interface PayloadEventRemovePermittedTerm extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is AutoMod permitted term is being removed, metadata is in `remove_permitted_term` field. */
 	action: "remove_permitted_term";
 	/** Metadata associated with the automod terms changes. */
@@ -373,6 +462,9 @@ export interface PayloadEventRemovePermittedTerm extends _PayloadEvent {
 }
 
 export interface PayloadEventMod extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is gaining moderator status, metadata is in `mod` field. */
 	action: "mod";
 	/** Metadata associated with the mod command. */
@@ -387,6 +479,9 @@ export interface PayloadEventMod extends _PayloadEvent {
 }
 
 export interface PayloadEventUnmod extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is losing their moderator status, metadata is in `unmod` field. */
 	action: "unmod";
 	/** Metadata associated with the unmod command. */
@@ -401,6 +496,9 @@ export interface PayloadEventUnmod extends _PayloadEvent {
 }
 
 export interface PayloadEventApproveUnbanRequest extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is unban request is being approved, metadata is in `approve_unban_request` field. */
 	action: "approve_unban_request";
 	/** Metadata associated with an unban request. */
@@ -418,6 +516,9 @@ export interface PayloadEventApproveUnbanRequest extends _PayloadEvent {
 }
 
 export interface PayloadEventDenyUnbanRequest extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is unban request is being denied, metadata is in `deny_unban_request` field. */
 	action: "deny_unban_request";
 	/** Metadata associated with an unban request. */
@@ -435,6 +536,9 @@ export interface PayloadEventDenyUnbanRequest extends _PayloadEvent {
 }
 
 export interface PayloadEventWarn extends _PayloadEvent {
+	source_broadcaster_user_id: null;
+	source_broadcaster_user_login: null;
+	source_broadcaster_user_name: null;
 	/** The action performed. Currently it is user is being warned, metadata is in `warn` field. */
 	action: "warn";
 	/** Metadata associated with the warn command. */
@@ -453,6 +557,9 @@ export interface PayloadEventWarn extends _PayloadEvent {
 }
 
 export interface PayloadEventSharedChatBan extends _PayloadEvent {
+	source_broadcaster_user_id: string;
+	source_broadcaster_user_login: string;
+	source_broadcaster_user_name: string;
 	/** The action performed. Currently it is user is being banned in channel other than the broadcaster in the subscription condition, metadata is in `shared_chat_ban` field. */
 	action: "shared_chat_ban";
 	/** This field has the same information as the `ban` field but for a action that happened for a channel in a shared chat session other than the broadcaster in the subscription condition. */
@@ -460,6 +567,9 @@ export interface PayloadEventSharedChatBan extends _PayloadEvent {
 }
 
 export interface PayloadEventSharedChatUnban extends _PayloadEvent {
+	source_broadcaster_user_id: string;
+	source_broadcaster_user_login: string;
+	source_broadcaster_user_name: string;
 	/** The action performed. Currently it is user is being unbanned in channel other than the broadcaster in the subscription condition, metadata is in `shared_chat_unban` field. */
 	action: "shared_chat_unban";
 	/** This field has the same information as the `ban` field but for a action that happened for a channel in a shared chat session other than the broadcaster in the subscription condition. */
@@ -467,6 +577,9 @@ export interface PayloadEventSharedChatUnban extends _PayloadEvent {
 }
 
 export interface PayloadEventSharedChatTimeout extends _PayloadEvent {
+	source_broadcaster_user_id: string;
+	source_broadcaster_user_login: string;
+	source_broadcaster_user_name: string;
 	/** The action performed. Currently it is user is being timed out in channel other than the broadcaster in the subscription condition, metadata is in `shared_chat_timeout` field. */
 	action: "shared_chat_timeout";
 	/** This field has the same information as the `ban` field but for a action that happened for a channel in a shared chat session other than the broadcaster in the subscription condition. */
@@ -474,6 +587,9 @@ export interface PayloadEventSharedChatTimeout extends _PayloadEvent {
 }
 
 export interface PayloadEventSharedChatUntimeout extends _PayloadEvent {
+	source_broadcaster_user_id: string;
+	source_broadcaster_user_login: string;
+	source_broadcaster_user_name: string;
 	/** The action performed. Currently it is user is being untimed out in channel other than the broadcaster in the subscription condition, metadata is in `shared_chat_untimeout` field. */
 	action: "shared_chat_timeout";
 	/** This field has the same information as the `ban` field but for a action that happened for a channel in a shared chat session other than the broadcaster in the subscription condition. */
@@ -481,6 +597,9 @@ export interface PayloadEventSharedChatUntimeout extends _PayloadEvent {
 }
 
 export interface PayloadEventSharedChatDelete extends _PayloadEvent {
+	source_broadcaster_user_id: string;
+	source_broadcaster_user_login: string;
+	source_broadcaster_user_name: string;
 	/** The action performed. Currently it is message is being deleted in channel other than the broadcaster in the subscription condition, metadata is in `shared_chat_delete` field. */
 	action: "shared_chat_delete";
 	/** This field has the same information as the `delete` field but for a action that happened for a channel in a shared chat session other than the broadcaster in the subscription condition. */

@@ -70,10 +70,14 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Description
  * -|-
  * 200 OK|Successfully retrieved the clip download URL(s).
- * 400 Bad Request|The ID in the broadcaster_id, editor_id, or clip_id query parameter is not valid.
+ * 400 Bad Request|The `editor_id` query parameter is required.
+ * ㅤ|The `broadcaster_id` query parameter is required.
+ * ㅤ|The request must include from 1 through 10 `clip_id` query parameters.
+ * ㅤ|The ID in `editor_id` must match the user ID in the user access token.
  * 401 Unauthorized|The OAuth token is not valid.
  * ㅤ|The Authorization header is required and must contain a user access token or app access token.
- * ㅤ|The access token must include the editor:manage:clips or channel:manage:clips scope
+ * ㅤ|The user access token must include the **editor:manage:clips** or **channel:manage:clips** scope.
+ * ㅤ|If you use an app access token, the user in `editor_id` must have authorized your app with the **editor:manage:clips** or **channel:manage:clips** scope.
  * ㅤ|The access token is not valid
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 403 Forbidden|The user is not an editor for the specified broadcaster.

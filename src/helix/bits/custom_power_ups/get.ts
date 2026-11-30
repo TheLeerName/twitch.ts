@@ -135,7 +135,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved the broadcaster’s list of custom Power-ups.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
  * ㅤ|The request exceeds the maximum number of `id` query parameters that you may specify.
- * 401 Unauthorized|The Authorization header must specify a user access token.
+ * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
+ * ㅤ|The Authorization header must specify a user access token.
  * ㅤ|The user access token must include the **bits:read** scope.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The ID in the Client-Id header must match the Client ID in the OAuth token.

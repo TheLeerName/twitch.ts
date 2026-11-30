@@ -29,8 +29,6 @@ export interface RequestQueryParameters {
 	ended_at?: string;
 	/** **Integer**. The maximum number of clips to return per page in the response. The minimum page size is 1 clip per page and the maximum is 100. The default is 20. */
 	first?: number;
-	/** The cursor used to get the previous page of results. The **Pagination** object in the response contains the cursor’s value. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
-	before?: string;
 	/** The cursor used to get the next page of results. The **Pagination** object in the response contains the cursor’s value. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	after?: string;
 	/** A Boolean value that determines whether the response includes featured clips. If **true**, returns only clips that are featured. If **false**, returns only clips that aren’t featured. All clips are returned if this parameter is not present. */
@@ -40,7 +38,7 @@ export interface RequestQueryParameters {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
 export interface ResponseBody {
-	/** The list of video clips. For clips returned by `game_id` or `broadcaster_id`, the list is in descending order by view count. For lists returned by `id`, the list is in the same order as the input IDs. */
+	/** The list of video clips. For clips returned by `game_id` or `broadcaster_id`, the list is in descending order by view count. For lists returned by `id`, the order isn't guaranteed to match the order of the input IDs. The list is always empty if the request comes from a region where videos aren't available. */
 	data: Clip[];
 	/** The information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
@@ -108,7 +106,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 			started_at: params.started_at,
 			ended_at: params.ended_at,
 			first: params.first,
-			before: params.before,
 			after: params.after,
 			is_featured: params.is_featured,
 		},
@@ -130,6 +127,12 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved the list of video clips.
  * 400 Bad Request|The `id` or `game_id` or `broadcaster_id` query parameter is required.
  * ㅤ|The `id`, `game_id`, and `broadcaster_id` query parameters are mutually exclusive; you may specify only one of them.
+ * ㅤ|Every `id` query parameter is an empty string.
+ * ㅤ|The number of `id` query parameters exceeds the maximum allowed.
+ * ㅤ|The ID in `game_id` is not valid.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The cursor specified in the `after` query parameter is not valid.
+ * ㅤ|The `started_at` or `ended_at` query parameter isn't in RFC3339 format.
  * 401 Unauthorized|The Authorization header is required and must contain an app access token or user access token.
  * ㅤ|The OAuth token is not valid.
  * ㅤ|The client ID specified in the Client-Id header does not match the client ID specified in the OAuth token.

@@ -17,7 +17,7 @@ export interface Authorization {
 }
 
 export interface RequestBody {
-	/** **Integer**. The number of shards to create for this conduit. */
+	/** **Integer**. The number of shards to create for this conduit. The minimum is 1 and the maximum is 20,000. */
 	shard_count: number;
 }
 
@@ -57,7 +57,8 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Meaning
  * -|-
  * 200 OK|Conduit created.
- * 400 Bad Request|Invalid shard count.
+ * 400 Bad Request|The `shard_count` field is required.
+ * ㅤ|The value in `shard_count` must be from 1 through 20,000.
  * 401 Unauthenticated|Authorization header required with an app access token.
  * 429 Too Many Requests|Conduit limit reached.
  */

@@ -48,7 +48,7 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * Code|Meaning
  * -|-
  * 204 No Content|Successfully deleted the conduit.
- * 400 Bad Request|The id query parameter is required.
+ * 400 Bad Request|The `id` query parameter is required.
  * 401 Unauthenticated|Authorization header required with an app access token.
  * 404 Not Found|Conduit not found.
  * ㅤ|Conduit’s owner must match the client ID in the access token.

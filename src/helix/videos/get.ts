@@ -141,8 +141,10 @@ export interface Video {
 	 * - archive — An on-demand video (VOD) of one of the broadcaster's past streams.
 	 * - highlight — A highlight reel of one of the broadcaster's past streams. See [Creating Highlights](https://help.twitch.tv/s/article/creating-highlights-and-stream-markers).
 	 * - upload — A video that the broadcaster uploaded to their video library. See Upload under [Video Producer](https://help.twitch.tv/s/article/video-on-demand?language=en_US#videoproducer).
+	 * - past_premiere — A past Premiere. Returned only when you get videos by `id`.
+	 * - premiere_upload — A video uploaded for a Premiere. Returned only when you get videos by `id`.
 	 */
-	type: "archive" | "highlight" | "upload";
+	type: "archive" | "highlight" | "upload" | "past_premiere" | "premiere_upload";
 	/** The video's length in ISO 8601 duration format. For example, 3m21s represents 3 minutes, 21 seconds. */
 	duration: string;
 	/** The segments that Twitch Audio Recognition muted; otherwise, **null**. */
@@ -200,11 +202,15 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The value in the `type` query parameter is not valid.
  * ㅤ|The value in the `period` query parameter is not valid.
  * ㅤ|The value in the `sort` query parameter is not valid.
+ * ㅤ|The ID in the `user_id` query parameter is not valid.
+ * ㅤ|The `first` query parameter is outside the allowed range of values.
+ * ㅤ|The cursor specified in the `after` or `before` query parameter is not valid.
+ * ㅤ|The request may specify either the `after` or `before` query parameter but not both.
  * 401 Unauthorized|The Authorization header is required and must contain an app access token or user access token.
  * ㅤ|The access token is not valid.
  * ㅤ|The ID specified in the Client-Id header does not match the client ID specified in the access token.
  * 404 Not Found|The ID in the `game_id` query parameter was not found.
- * ㅤ|The ID in the `id` query parameter was not found. Returned only if all the IDs were not found; otherwise, the ID is ignored.
+ * 503 Service Unavailable|The API couldn't get the videos. Try the request again.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
 	return Main.axiosRequest(prepareAxiosConfig(params));

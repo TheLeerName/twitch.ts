@@ -3,10 +3,20 @@ import { MessageFragment } from "./message";
 
 /**
  * ## [channel.chat.user_message_update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchatuser_message_update)
- * Notifies a user if their message’s automod status is updated.
+ * Notifies a user when a moderator approves or denies their message that AutoMod is holding for review. Messages held because they contain a private blocked term don't trigger notifications.
+
+ * **NOTE:** If the user in `user_id` isn't already joined to the chat room, this subscription counts toward that user's [chat join limits](https://dev.twitch.tv/docs/chat/#concurrent-join-limits).
+
+ * **NOTE:** The user in `user_id` must be able to join the broadcaster's chat room. If that user is banned from the channel, or either account is suspended, the subscription request fails with **403 Forbidden**, and an existing subscription is revoked.
+
+ * **NOTE:** Twitch doesn't send a notification when a held message expires without a moderator acting on it. A moderator can still deny the message after it expires, but can't approve it.
 
  * ### Authorization
- * Requires `user:read:chat` scope from chatting user. If app access token used, then additionally requires `user:bot` scope from chatting user.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `user:read:chat` scope. The User ID associated with the token must match the `user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted:
+ *   - The `user:read:chat`, `user:bot` scopes for the user represented by the `user_id` event condition.
+ *   - The `channel:bot` scope for the user represented by the `broadcaster_user_id` event condition. Not required if the user in `user_id` is the broadcaster or already has moderator status.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.chat.user_message_update";
@@ -27,10 +37,20 @@ export interface Condition {
 
 /**
  * ## [channel.chat.user_message_update](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#channelchatuser_message_update)
- * Notifies a user if their message’s automod status is updated.
+ * Notifies a user when a moderator approves or denies their message that AutoMod is holding for review. Messages held because they contain a private blocked term don't trigger notifications.
+
+ * **NOTE:** If the user in `user_id` isn't already joined to the chat room, this subscription counts toward that user's [chat join limits](https://dev.twitch.tv/docs/chat/#concurrent-join-limits).
+
+ * **NOTE:** The user in `user_id` must be able to join the broadcaster's chat room. If that user is banned from the channel, or either account is suspended, the subscription request fails with **403 Forbidden**, and an existing subscription is revoked.
+
+ * **NOTE:** Twitch doesn't send a notification when a held message expires without a moderator acting on it. A moderator can still deny the message after it expires, but can't approve it.
 
  * ### Authorization
- * Requires `user:read:chat` scope from chatting user. If app access token used, then additionally requires `user:bot` scope from chatting user.
+ * Requires one of the following:
+ * - An [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the `user:read:chat` scope. The User ID associated with the token must match the `user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted:
+ *   - The `user:read:chat`, `user:bot` scopes for the user represented by the `user_id` event condition.
+ *   - The `channel:bot` scope for the user represented by the `broadcaster_user_id` event condition. Not required if the user in `user_id` is the broadcaster or already has moderator status.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

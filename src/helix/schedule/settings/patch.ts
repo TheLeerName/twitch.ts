@@ -62,9 +62,13 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 204 No Content|Successfully updated the broadcaster’s schedule settings.
  * 400 Bad Request|The `broadcaster_id` query parameter is required.
  * ㅤ|The ID in the `broadcaster_id` query parameter is not valid.
+ * ㅤ|The `vacation_start_time` and `vacation_end_time` query parameters are required if `is_vacation_enabled` is **true**.
+ * ㅤ|The `timezone` query parameter is required if `is_vacation_enabled` is **true**.
  * ㅤ|The format of the string in `vacation_start_time` is not valid.
  * ㅤ|The format of the string in `vacation_end_time` is not valid.
  * ㅤ|The date in `vacation_end_time` must be later than the date in `vacation_start_time`.
+ * ㅤ|The date in `vacation_end_time` is more than 5 years in the future.
+ * ㅤ|The time zone in `timezone` is not valid.
  * 401 Unauthorized|The ID in the `broadcaster_id` query parameter must match the user ID in the user access token.
  * ㅤ|The Authorization header is required and must contain a user access token.
  * ㅤ|The user access token must include the **channel:manage:schedule** scope.

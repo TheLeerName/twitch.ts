@@ -4,10 +4,10 @@ import * as Main from "../../..";
  * ## [extension.bits_transaction.create](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#extensionbits_transactioncreate)
  * Sends a notification when a new transaction is created for a Twitch Extension.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
+ * **NOTE:** This subscription cannot be created with the WebSocket transport. Through a conduit, notifications are delivered to the conduit's shards, including WebSocket shards.
 
  * ### Authorization
- * The OAuth token client ID must match the Extension client ID.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The OAuth token client ID must match the Extension client ID.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "extension.bits_transaction.create";
@@ -28,10 +28,10 @@ export interface Condition {
  * ## [extension.bits_transaction.create](https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/#extensionbits_transactioncreate)
  * Sends a notification when a new transaction is created for a Twitch Extension.
 
- * **NOTE:** This subscription type is only supported by webhooks and conduits, and cannot be used with WebSockets.
+ * **NOTE:** This subscription cannot be created with the WebSocket transport. Through a conduit, notifications are delivered to the conduit's shards, including WebSocket shards.
 
  * ### Authorization
- * The OAuth token client ID must match the Extension client ID.
+ * An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The OAuth token client ID must match the Extension client ID.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

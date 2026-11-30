@@ -25,7 +25,7 @@ export interface RequestBody {
 	 * If `is_global_broadcast` is **true**, you must set this field to global. The broadcast and global values are mutually exclusive; specify only one of them.
 	 */
 	target: string[];
-	/** The ID of the broadcaster to send the message to. Don’t include this field if `is_global_broadcast` is set to **true**. */
+	/** The ID of the broadcaster to send the message to. This field is required if `is_global_broadcast` is **false**. Don't include this field if `is_global_broadcast` is set to **true**. */
 	broadcaster_id?: string;
 	/** A Boolean value that determines whether the message should be sent to all channels where your extension is active. Set to **true** if the message should be sent to all channels. The default is **false**. */
 	is_global_broadcast?: boolean;
@@ -68,11 +68,18 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * -|-
  * 204 No Content|Successfully sent the message.
  * 400 Bad Request|The `broadcaster_id` field in the request's body may only be set if the `is_global_broadcast` field is set to **false**.
+ * ㅤ|The `broadcaster_id` field in the request's body is required if the `is_global_broadcast` field is set to **false**.
+ * ㅤ|The `message` field in the request's body is required.
+ * ㅤ|The `target` field in the request's body is required.
+ * ㅤ|The JWT must include the `pubsub_perms` field.
+ * ㅤ|The `role` field in the JWT is not valid.
  * 401 Unauthorized|The Authorization header is required and must specify a JWT token.
- * ㅤ|The JWT token is not valid.
  * ㅤ|The Client-Id header is required.
- * 403 Forbidden|The channel found in the JWT provided is not the same as the channel specfieid in `broadcaster_id`
+ * 403 Forbidden|The `channel_id` field in the JWT must match the ID in `broadcaster_id`, or must be set to all if `is_global_broadcast` is **true**.
  * ㅤ|JWT could not be verified
+ * ㅤ|The JWT has expired.
+ * ㅤ|The `pubsub_perms.send` field in the JWT must allow every target in the `target` field.
+ * 404 Not Found|The extension in the Client-Id header was not found.
  * 422 Unprocessable Entity|The message is too large.
  */
 export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
