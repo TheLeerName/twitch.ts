@@ -27,7 +27,7 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains the single subscription that you created. */
 	data: [Subscription];
 	/** **Integer**. The total number of subscriptions you’ve created. */
@@ -38,7 +38,7 @@ export interface ResponseBody {
 	max_total_cost: number;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -100,6 +100,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The WebSocket connection already has the maximum of 300 subscriptions.
  * ㅤ|The subscription would exceed the WebSocket `max_total_cost` of **10**.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

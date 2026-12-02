@@ -53,7 +53,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list of reports. The reports are returned in no particular order; however, the data within each report is in ascending order by date (newest first). The report contains one row of data per day of the reporting window; the report contains rows for only those days that the extension was used. The array is empty if there are no reports. */
 	data: ExtensionReport[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
@@ -81,7 +81,7 @@ export interface DateRange {
 	ended_at: string;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -126,6 +126,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The user in the access token doesn't have permission to view the analytics of the extension specified in the extension_id query parameter.
  * 404 Not Found|The extension specified in the `extension_id` query parameter has no analytics data for the reporting window.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

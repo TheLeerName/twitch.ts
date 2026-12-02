@@ -46,8 +46,8 @@ export interface RequestBody {
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters & RequestBody;
-
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Data = Main.Data;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -101,6 +101,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 403 Forbidden|The user in `moderator_id` does not have permission to send announcements in the broadcaster's chat room.
  * 429 Too Many Requests|The broadcaster's chat room exceeded the number of announcements it may receive within a given window, no matter who sent them.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

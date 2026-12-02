@@ -38,14 +38,14 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains the single prediction that you updated. */
 	data: [Prediction];
 }
 
 export { Prediction };
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -91,6 +91,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 404 Not Found|The prediction in the `id` field was not found.
  * ㅤ|The outcome in the `winning_outcome_id` field was not found.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

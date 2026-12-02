@@ -24,7 +24,7 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** An array that contains a single object with the status of your start commercial request. */
 	data: [Commercial];
 }
@@ -38,7 +38,7 @@ export interface Commercial {
 	retry_after: number;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -84,6 +84,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 429 Too Many Requests|The broadcaster may not run another commercial until the cooldown period expires. The `retry_after` field in the previous start commercial response specifies the amount of time the broadcaster must wait between running commercials.
  * ㅤ|Another ad or snooze request for the channel is in progress. Try again shortly.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

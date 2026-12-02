@@ -22,7 +22,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains information related to the channel’s Hype Train. */
 	data: [HypeTrainInfo];
 }
@@ -116,7 +116,7 @@ export interface SharedHypeTrainParticipant {
 	broadcaster_user_name: string;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -149,6 +149,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in `broadcaster_id` must match the user ID in the user access token.
  * 500 Internal Error|Internal Server Error.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

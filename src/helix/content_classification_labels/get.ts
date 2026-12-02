@@ -59,7 +59,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains information about the available content classification labels. */
 	data: ContentClassificationLabel[];
 }
@@ -73,7 +73,7 @@ export interface ContentClassificationLabel {
 	name: string;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -95,6 +95,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Get Content Classification Labels](https://dev.twitch.tv/docs/api/reference/#get-content-classification-labels)
  * Gets information about Twitch content classification labels.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

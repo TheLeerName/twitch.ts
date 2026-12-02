@@ -42,7 +42,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list of leaderboard leaders. The leaders are returned in rank order by how much they’ve cheered. The array is empty if nobody has cheered bits. */
 	data: LeaderboardLeader[];
 	/** The reporting window’s start and end dates, in RFC3339 format. The dates are calculated by using the `started_at` and `period` query parameters. If you don’t specify the `started_at` query parameter, the fields contain empty strings. */
@@ -66,7 +66,7 @@ export interface LeaderboardLeader {
 
 export { DateRange };
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -103,6 +103,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The access token is not valid.
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

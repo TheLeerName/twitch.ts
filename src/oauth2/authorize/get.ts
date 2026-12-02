@@ -15,8 +15,8 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & RequestQueryParameters;
 
-export type ResponseBody = ResponseBody.OK | ResponseBody.NotOK;
-export namespace ResponseBody {
+export type Data = Data.OK | Data.NotOK;
+export namespace Data {
 	export interface OK {
 		error: undefined;
 		error_description: undefined;
@@ -49,7 +49,7 @@ export function makeURL(params: RequestParameters) {
 	return url;
 }
 
-export function parseRedirectURL(url: string | URL): ResponseBody {
+export function parseRedirectURL(url: string | URL): Data {
 	if (typeof url === "string")
 		url = new URL(url);
 	const obj: any = Object.fromEntries(url.searchParams);

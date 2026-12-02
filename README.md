@@ -4,7 +4,7 @@
 - using [ReconnectingWebSocket](https://github.com/joewalnes/reconnecting-websocket) to do WebSocket connections
 
 ## Install
-- `npm i --allow-git=all github:TheLeerName/twitch.ts#v2.0.9`
+- `npm i --allow-git=all github:TheLeerName/twitch.ts#v2.0.10`
 
 ## Examples
 - Getting data of current livestream on ironmouse channel

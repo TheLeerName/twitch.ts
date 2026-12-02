@@ -39,7 +39,7 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	data: [];
 }
 
@@ -99,7 +99,7 @@ export interface DropReason {
 	message: string;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -157,6 +157,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 422 Unprocessable Entity|The message is too large.
  * 429 Too Many Requests|The rate limit has been exceeded.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

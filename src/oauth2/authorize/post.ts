@@ -13,7 +13,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	access_token: string;
 	/** Empty string. */
 	refresh_token: "";
@@ -22,6 +22,7 @@ export interface ResponseBody {
 	scope?: string[];
 	token_type: "bearer";
 }
+export type Error = Main.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -43,6 +44,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ## [Getting a user access token](https://dev.twitch.tv/docs/cli/mock-api-command/#getting-a-user-access-token)
  * **NOTE:** This endpoint can be used only on mock API of [Twitch CLI](https://dev.twitch.tv/docs/cli/). For getting user access token on real API, check test with Getting user access token via Authorization Code.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, Main.ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

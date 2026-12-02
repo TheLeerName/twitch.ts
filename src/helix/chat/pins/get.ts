@@ -26,7 +26,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** Pinned messages. Empty if none pinned. */
 	data: PinnedMessage[];
 }
@@ -65,7 +65,7 @@ export interface PinnedMessage {
 
 export { MessageFragmentCheermote, MessageFragmentEmote, MessageFragmentMention, MessageFragmentText };
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -101,6 +101,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 403 Forbidden|The user in `moderator_id` doesn't have permission to pin messages in the broadcaster's chat room.
  * 500 Internal Server Error|An unexpected error occurred.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

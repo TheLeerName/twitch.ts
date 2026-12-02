@@ -31,7 +31,7 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains information about the warning. */
 	data: [WarnedUser];
 }
@@ -47,7 +47,7 @@ export interface WarnedUser {
 	reason: string;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -100,6 +100,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 429 Too Many Requests|The app has exceeded the number of requests it may make per minute for this broadcaster.
  * 500 Internal Server Error|Internal Server Error.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

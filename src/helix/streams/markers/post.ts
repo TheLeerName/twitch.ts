@@ -24,7 +24,7 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains the single marker that you added. */
 	data: [Marker];
 }
@@ -40,7 +40,7 @@ export interface Marker {
 	description: string;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -83,6 +83,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The user hasn't enabled video on demand (VOD).
  * ㅤ|Markers aren't available during the first few seconds of a stream. Wait a few seconds and try again.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

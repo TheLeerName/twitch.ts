@@ -28,8 +28,8 @@ export interface RequestQueryParameters {
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
-
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Data = Main.Data;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -70,6 +70,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 409 Conflict|The message is already pinned.
  * 429 Too Many Requests|The rate limit for pinning messages has been exceeded.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

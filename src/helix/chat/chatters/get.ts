@@ -28,7 +28,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** The list of users that are connected to the broadcaster’s chat room. The list is empty if no users are connected to the chat room. */
 	data: Chatter[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
@@ -49,7 +49,7 @@ export interface Chatter {
 	user_name: string;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -96,6 +96,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 403 Forbidden|The user in the `moderator_id` query parameter is not one of the broadcaster's moderators.
  * 404 Not Found|The ID in the `broadcaster_id` query parameter was not found.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

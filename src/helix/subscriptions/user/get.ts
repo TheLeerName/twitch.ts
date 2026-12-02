@@ -24,7 +24,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains a single object with information about the user’s subscription. */
 	data: [Subscription];
 }
@@ -53,7 +53,7 @@ export interface Subscription {
 	tier: "1000" | "2000" | "3000";
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -91,6 +91,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 403 Forbidden|Access to this subscription is blocked. Some Twitch subscription products aren't available through the API.
  * 404 Not Found|The user in `user_id` does not subscribe to the broadcaster in `broadcaster_id`.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

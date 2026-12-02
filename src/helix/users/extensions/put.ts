@@ -27,7 +27,7 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** The extensions that the broadcaster updated. */
 	data: {
 		/** A dictionary that contains the data for a panel extension. The dictionary’s key is a sequential number beginning with 1. The following fields contain the panel’s data for each key. */
@@ -39,7 +39,7 @@ export interface ResponseBody {
 	};
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -83,6 +83,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 409 Conflict|The extension that you're activating isn't installed on the broadcaster's channel.
  * 422 Unprocessable Entity|The extension can't be activated as the specified extension type (panel, overlay, or component).
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

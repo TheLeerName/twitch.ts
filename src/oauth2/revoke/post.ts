@@ -13,7 +13,9 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & RequestQueryParameters;
 
-export interface ResponseBodyError extends Main.ResponseBodyError {
+export type Data = Main.Data;
+
+export interface Error extends Main.Error {
 	/**
 	 * HTTP error message. Can be:
 	 * Value|Reason
@@ -52,6 +54,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
  * **NOTE:** This endpoint cant be used on mock API of [Twitch CLI](https://dev.twitch.tv/docs/cli/).
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

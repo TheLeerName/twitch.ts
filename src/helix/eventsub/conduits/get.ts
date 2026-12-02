@@ -17,7 +17,7 @@ export interface Authorization {
 
 export type RequestParameters = Main.RequestParameters & Authorization;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** List of information about the client’s conduits. */
 	data: Conduit[];
 }
@@ -29,7 +29,7 @@ export interface Conduit {
 	shard_count: number;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -54,6 +54,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 200 OK|Successfully retrieved conduits.
  * 401 Unauthenticated|Authorization header required with an app access token.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

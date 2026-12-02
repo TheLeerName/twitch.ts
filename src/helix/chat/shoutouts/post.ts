@@ -26,8 +26,8 @@ export interface RequestQueryParameters {
 }
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
-
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Data = Main.Data;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -79,6 +79,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 429 Too Many Requests|The broadcaster exceeded the number of Shoutouts they may send within a given window. See the endpoint's Rate Limits.
  * ㅤ|The broadcaster exceeded the number of Shoutouts they may send the same broadcaster within a given window. See the endpoint's Rate Limits.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

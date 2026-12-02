@@ -13,7 +13,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	access_token: string;
 	/** in seconds */
 	expires_in: number;
@@ -30,7 +30,7 @@ export interface ResponseBody {
 	token_type: "bearer";
 }
 
-export interface ResponseBodyError extends Main.ResponseBodyError {
+export interface Error extends Main.Error {
 	/**
 	 * HTTP error message. Can be:
 	 * Value|Reason
@@ -80,6 +80,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
 
  * **NOTE:** This endpoint cant be used on mock API of [Twitch CLI](https://dev.twitch.tv/docs/cli/).
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

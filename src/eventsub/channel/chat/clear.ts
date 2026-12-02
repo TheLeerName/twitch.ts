@@ -11,7 +11,11 @@ import * as Main from "../../..";
  * **NOTE:** With an app access token, if the broadcaster hasn't granted **channel:bot** and the user in `user_id` is no longer one of the broadcaster's moderators, Twitch doesn't revoke the subscription right away. The next time the broadcaster's chat is cleared, Twitch revokes the subscription with status **authorization_revoked** (not **moderator_removed**) instead of sending the notification.
 
  * ### Authorization
- * Requires `user:read:chat` scope from chatting user. If app access token used, then additionally requires `user:bot` scope from chatting user, and either `channel:bot` scope from broadcaster or moderator status.
+ * Requires one of the following:
+ * - A [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the **user:read:chat** scope. The User ID associated with the token must match the `user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted:
+ *   - The `user:read:chat`, `user:bot` scopes for the user represented by the `user_id` event condition.
+ *   - The `channel:bot` scope for the user represented by the `broadcaster_user_id` event condition. Not required if the user in `user_id` is the broadcaster or already has moderator status.
  */
 export interface RequestBody extends Main.EventSub._RequestBody {
 	type: "channel.chat.clear";
@@ -35,7 +39,11 @@ export interface Condition {
  * Sends a notification when a moderator or bot clears all messages from the chat room.
 
  * ### Authorization
- * Requires `user:read:chat` scope from chatting user. If app access token used, then additionally requires `user:bot` scope from chatting user, and either `channel:bot` scope from broadcaster or moderator status.
+ * Requires one of the following:
+ * - A [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the **user:read:chat** scope. The User ID associated with the token must match the `user_id` in the event's condition.
+ * - An [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The application, through prior authorization, must have been granted:
+ *   - The `user:read:chat`, `user:bot` scopes for the user represented by the `user_id` event condition.
+ *   - The `channel:bot` scope for the user represented by the `broadcaster_user_id` event condition. Not required if the user in `user_id` is the broadcaster or already has moderator status.
  */
 export interface MessageNotification {
 	/** An object that identifies the message. */

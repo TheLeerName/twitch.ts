@@ -26,8 +26,8 @@ export interface RequestQueryParameters {
 }
 
 export type RequestParameters = Main.RequestParameters & Authentication & RequestQueryParameters;
-
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Data = Main.Data;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -71,6 +71,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 409 Conflict|You may not update the user's ban state while someone else is updating the state. For example, someone else is currently removing the ban or timeout, or they're moving the user from a timeout to a ban. Please retry your request.
  * 429 Too Many Requests|The app has exceeded the number of requests it may make per minute for this broadcaster.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<{}, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

@@ -17,7 +17,7 @@ export interface Authorization {
 
 export type RequestParameters = Main.RequestParameters & Authorization;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** The list of extensions that the user has installed. */
 	data: {
 		/** An ID that identifies the extension. */
@@ -39,7 +39,7 @@ export interface ResponseBody {
 	}[];
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -67,6 +67,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The access token is not valid.
  * ㅤ|The ID specified in the Client-Id header does not match the client ID specified in the access token.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

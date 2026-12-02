@@ -1,3 +1,6 @@
+import * as Main from "../index";
+import axios from "axios";
+
 export * as StartCommercial from "./channels/commercial/post";
 export * as GetAdSchedule from "./channels/ads/get";
 export * as SnoozeNextAd from "./channels/ads/schedule/snooze/post";
@@ -117,7 +120,6 @@ export * as EndPrediction from "./predictions/patch";
 export * as StartRaid from "./raids/post";
 export * as CancelRaid from "./raids/delete";
 export * as GetChannelStreamSchedule from "./schedule/get";
-export * as GetChannelICalendar from "./schedule/icalendar/get";
 export * as UpdateChannelStreamSchedule from "./schedule/settings/patch";
 export * as CreateChannelStreamScheduleSegment from "./schedule/segment/post";
 export * as UpdateChannelStreamScheduleSegment from "./schedule/segment/patch";
@@ -145,3 +147,8 @@ export * as UpdateUserExtensions from "./users/extensions/put";
 export * as GetVideos from "./videos/get";
 export * as DeleteVideos from "./videos/delete";
 export * as SendWhisper from "./whispers/post";
+
+export interface Error extends Main.Error {
+	/** Returned from Twitch API. Usually the same as {@link statusText}. Can be `undefined` due some connection timeouts or when Twitch API response doesnt have this field. */
+	error?: string;
+}

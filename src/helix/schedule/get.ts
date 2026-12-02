@@ -30,7 +30,7 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** The broadcaster’s streaming schedule. */
 	data: Schedule;
 	/** The information used to page through a list of results. The object is empty if there are no more pages left to page through. [Read more](https://dev.twitch.tv/docs/api/guide#pagination). */
@@ -82,7 +82,7 @@ export interface Segment {
 	is_recurring: boolean;
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -123,6 +123,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 404 Not Found|The broadcaster has not created a streaming schedule.
  * ㅤ|The broadcaster's streaming schedule doesn't contain any broadcast segments.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

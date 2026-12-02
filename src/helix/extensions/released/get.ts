@@ -25,14 +25,14 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains the specified extension. */
 	data: [Extension];
 }
 
 export { Extension, Views, ViewMobile, ViewPanel, ViewVideoOverlay, ViewComponent, ViewConfig };
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -67,6 +67,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 404 Not Found|The extension specified in the `extension_id` query parameter was not found or doesn't have a released version.
  * ㅤ|The version specified in the `extension_version` query parameter was not found or was deleted.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

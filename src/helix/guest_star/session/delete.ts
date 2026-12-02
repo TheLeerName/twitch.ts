@@ -25,14 +25,14 @@ export interface RequestQueryParameters {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** Summary of the session details when the session was ended. */
 	data: [Session];
 }
 
 export { Session, Guest, AudioSettings, VideoSettings };
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -65,6 +65,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 401 Unauthorized|The ID in `broadcaster_id` must match the user ID in the user access token.
  * 403 Forbidden|Insufficient authorization for ending session
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

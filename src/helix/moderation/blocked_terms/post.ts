@@ -36,14 +36,14 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** A list that contains the single blocked term that the broadcaster added. */
 	data: [BlockedTerm];
 }
 
 export { BlockedTerm };
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -88,6 +88,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * 403 Forbidden|The user in `moderator_id` is not one of the broadcaster's moderators.
  * 409 Conflict|The blocked term is currently being updated. Please retry your request.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

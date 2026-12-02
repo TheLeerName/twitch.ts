@@ -48,7 +48,7 @@ export interface RequestBody {
 
 export type RequestParameters = Main.RequestParameters & Authorization & RequestQueryParameters & RequestBody;
 
-export interface ResponseBody {
+export interface Data extends Main.Data {
 	/** The broadcaster’s streaming schedule. */
 	data: {
 		/** A list that contains the single broadcast segment that you updated. */
@@ -64,7 +64,7 @@ export interface ResponseBody {
 	};
 }
 
-export type ResponseBodyError = Main.ResponseBodyError;
+export type Error = Main.Helix.Error;
 
 export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequestConfig {
 	return {
@@ -124,6 +124,6 @@ export function prepareAxiosConfig(params: RequestParameters): Main.AxiosRequest
  * ㅤ|The ID in the Client-Id header must match the client ID in the access token.
  * 404 Not Found|The specified broadcast segment was not found.
  */
-export async function axiosRequest(params: RequestParameters): Promise<Main.Response<ResponseBody, ResponseBodyError>> {
-	return Main.axiosRequest(prepareAxiosConfig(params));
+export async function axiosRequest(params: RequestParameters) {
+	return Main.axiosRequest<Data, Error>(prepareAxiosConfig(params));
 }

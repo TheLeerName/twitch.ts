@@ -29,29 +29,45 @@ export interface RequestParameters {
 	config?: AxiosRequestConfig;
 }
 
-export interface ResponseBodyError extends Pick<axios.AxiosResponse, "headers" | "status"> {
-	/** HTTP error message. */
+export interface Data {
+	/** A boolean indicating whether the response was successful (status in the range `200` – `299`) or not. */
+	ok: true;
+	/** The HTTP status code of the response. */
+	status: number;
+	/** The status message corresponding to the status code. (e.g., `OK` for `200`). */
+	statusText: string;
+	/** HTTP response headers. */
+	headers: axios.AxiosResponse["headers"];
+}
+
+export interface Error extends Pick<axios.AxiosResponse, "headers" | "status"> {
+	/** A boolean indicating whether the response was successful (status in the range `200` – `299`) or not. */
+	ok: false;
+	/** The HTTP status code of the response. */
+	status: number;
+	/** The status message corresponding to the status code. (e.g., `OK` for `200`). */
+	statusText: string;
+	/** Returned from Twitch API detailed error message. */
 	message: string;
+	/** HTTP response headers. */
+	headers: axios.AxiosResponse["headers"];
 }
 
 export const axiosInstance = axios.create();
 
-export type Response<TData, TError extends ResponseBodyError> = 
-| (TData & {ok: true; status: number; headers: axios.AxiosResponse["headers"];})
-| (TError & {ok: false;});
-export async function axiosRequest<TData, TError extends ResponseBodyError>(config: AxiosRequestConfig): Promise<Response<TData, TError>> {
+export async function axiosRequest<TData extends Data, TError extends Error>(config: AxiosRequestConfig): Promise<TData | TError> {
 	try {
-		const response = await axiosInstance<TData>(config);
-		return {ok: true, status: response.status, headers: response.headers, ...response.data};
+		const response = await axiosInstance(config);
+		return {ok: true, status: response.status, statusText: response.status, headers: response.headers, ...response.data};
 	}
 	catch(error) {
 		if (axios.isAxiosError(error)) {
 			const axiosError = error as AxiosError;
 			if (!axiosError.response)
-				return {ok: false, status: 500, message: axiosError.message, headers: {}};
+				return {ok: false, status: 503, statusText: "Service Unavailable", message: axiosError.message, headers: {}} as TError;
 			if (typeof axiosError.response.data === "object")
-				return {ok: false, status: axiosError.response.status, message: axiosError.message, headers: axiosError.response.headers, ...axiosError.response.data};
-			return {ok: false, status: axiosError.response.status, message: `${axiosError.response.data}`, headers: axiosError.response.headers};
+				return {ok: false, status: axiosError.response.status, statusText: axiosError.response.statusText, message: axiosError.message, headers: axiosError.response.headers, ...axiosError.response.data} as TError;
+			return {ok: false, status: axiosError.response.status, statusText: axiosError.response.statusText, message: `${axiosError.response.data}`, headers: axiosError.response.headers} as TError;
 		}
 		throw error;
 	}
