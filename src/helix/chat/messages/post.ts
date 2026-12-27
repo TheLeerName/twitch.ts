@@ -40,7 +40,7 @@ export interface RequestBody {
 export type RequestParameters = Main.RequestParameters & Authorization & RequestBody;
 
 export interface Data extends Main.Data {
-	data: [];
+	data: Message[];
 }
 
 export interface Message {

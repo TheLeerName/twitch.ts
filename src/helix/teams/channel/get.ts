@@ -24,7 +24,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface Data extends Main.Data {
 	/** The list of teams that the broadcaster is a member of. Returns an empty array if the broadcaster is not a member of a team. */
-	data: [];
+	data: Team[];
 }
 
 export interface Team {

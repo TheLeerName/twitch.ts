@@ -30,7 +30,7 @@ export type RequestParameters = Main.RequestParameters & Authorization & Request
 
 export interface Data extends Main.Data {
 	/** The list of transactions. */
-	data: [];
+	data: Transaction[];
 	/** Contains the information used to page through the list of results. The object is empty if there are no more pages left to page through. [Read More](https://dev.twitch.tv/docs/api/guide#pagination) */
 	pagination?: {
 		/** The cursor used to get the next page of results. Use the cursor to set the request’s `after` query parameter. */
